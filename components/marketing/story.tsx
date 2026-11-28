@@ -382,13 +382,20 @@ export function CaseStudies() {
                 <h3 id={`case-${key}`} className="font-sans text-2xl font-bold">
                   {t(`items.${key}.name`)}
                 </h3>
-                <dl className="flex flex-col gap-5">
-                  {(["problem", "found", "action"] as const).map((step, i) => (
-                    <div key={step} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-1">
-                      <span aria-hidden className={cn("row-span-2 mt-0.5 flex size-8 items-center justify-center rounded-full font-display text-sm font-extrabold", ["bg-ember text-ink", "bg-zest text-ink", "bg-mint text-ink"][i])}>
+                <dl className="flex flex-col">
+                  {(["problem", "found", "action"] as const).map((step, i, all) => (
+                    <div key={step} className="relative grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 gap-y-1 pb-6 last:pb-0">
+                      {i < all.length - 1 && <span aria-hidden className="absolute top-9 bottom-1 start-[calc(0.875rem-0.5px)] w-px bg-ink-100" />}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "row-span-2 flex size-7 items-center justify-center rounded-full border font-display text-xs font-bold",
+                          i === all.length - 1 ? "border-ink bg-ink text-white" : "border-ink-200 bg-white text-ink-700",
+                        )}
+                      >
                         {formatCount(locale, i + 1)}
                       </span>
-                      <dt className="text-sm font-bold text-ink-500">{t(step)}</dt>
+                      <dt className="pt-0.5 text-sm font-semibold text-ink-500">{t(step)}</dt>
                       <dd className="text-[17px] leading-[1.75]">{t(`items.${key}.${step}`)}</dd>
                     </div>
                   ))}
