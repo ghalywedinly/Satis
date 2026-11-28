@@ -61,7 +61,7 @@ export function Problem() {
   const steps = [
     {
       key: "visit",
-      bg: "bg-zest",
+      bg: "bg-zest shade shade-zest",
       visual: (
         <>
           <CupObject className="size-[52%]" />
@@ -74,7 +74,7 @@ export function Problem() {
     },
     {
       key: "silent",
-      bg: "bg-ink-50",
+      bg: "bg-ink-50 shade shade-mist",
       visual: (
         <>
           <Image src="/characters/young-customer.png" alt="" width={1024} height={1536} sizes="220px" className="absolute -bottom-24 h-auto w-[56%]" />
@@ -86,7 +86,7 @@ export function Problem() {
     },
     {
       key: "gone",
-      bg: "bg-ember",
+      bg: "bg-ember shade shade-ember",
       visual: (
         <span className="flex w-[78%] rotate-2 flex-col gap-2.5 rounded-[20px] border-2 border-ink bg-white p-4 shadow-[8px_8px_0_#0B0D12]">
           <span className="flex items-center gap-2 text-xs text-ink-500">
@@ -223,7 +223,7 @@ export function Benefits() {
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         <Tile
           {...item("catch")}
-          bg="bg-ember"
+          bg="bg-ember shade shade-ember"
           className="lg:col-span-3"
           visual={
             <span className="relative w-full max-w-[340px]">
@@ -245,7 +245,7 @@ export function Benefits() {
         />
         <Tile
           {...item("branch")}
-          bg="bg-mint"
+          bg="bg-mint shade shade-mint"
           className="lg:col-span-3"
           visual={
             <span className="flex w-full max-w-[340px] flex-col gap-1 rounded-[20px] border-2 border-ink bg-white p-4 shadow-[8px_8px_0_#0B0D12]">
@@ -264,7 +264,7 @@ export function Benefits() {
         />
         <Tile
           {...item("winback")}
-          bg="bg-zest"
+          bg="bg-zest shade shade-zest"
           className="lg:col-span-2"
           visual={
             <span className="flex w-full max-w-[270px] -rotate-3 items-stretch overflow-hidden rounded-[18px] border-2 border-ink bg-white shadow-[8px_8px_0_#0B0D12]">
@@ -280,7 +280,7 @@ export function Benefits() {
         />
         <Tile
           {...item("prove")}
-          bg="bg-ultramarine"
+          bg="bg-ultramarine shade shade-ultra"
           className="lg:col-span-2"
           visual={
             <span className="flex w-full max-w-[270px] flex-col gap-3 rounded-[20px] border-2 border-ink bg-white p-4 shadow-[8px_8px_0_#0B0D12]">
@@ -303,7 +303,7 @@ export function Benefits() {
         />
         <Tile
           {...item("time")}
-          bg="bg-ink"
+          bg="bg-ink shade shade-ink"
           className="md:col-span-2 lg:col-span-2"
           visual={
             <span className="flex w-full max-w-[280px] flex-col gap-2.5 rounded-[20px] bg-white p-4 shadow-[8px_8px_0_#FFCF28]">
@@ -337,9 +337,9 @@ export function Benefits() {
 /* ───────── Worked examples ───────── */
 
 const CASES = [
-  { key: "cafe", bg: "bg-zest", Obj: CupObject, before: 3.6, after: 4.5, weeks: 6 },
-  { key: "clinic", bg: "bg-ultramarine", Obj: ClinicObject, before: 3.9, after: 4.6, weeks: 8 },
-  { key: "retail", bg: "bg-mint", Obj: ShoppingBagObject, before: 3.7, after: 4.4, weeks: 10 },
+  { key: "cafe", bg: "bg-zest shade shade-zest", Obj: CupObject, before: 3.6, after: 4.5, weeks: 6 },
+  { key: "clinic", bg: "bg-ultramarine shade shade-ultra", Obj: ClinicObject, before: 3.9, after: 4.6, weeks: 8 },
+  { key: "retail", bg: "bg-mint shade shade-mint", Obj: ShoppingBagObject, before: 3.7, after: 4.4, weeks: 10 },
 ] as const;
 
 export function CaseStudies() {
@@ -457,7 +457,7 @@ export function BadgeStory() {
             </span>
           </div>
           <div className="grid gap-6 p-5 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] sm:p-7">
-            <div className="flex aspect-square items-center justify-center rounded-[18px] bg-ember">
+            <div className="flex aspect-square items-center justify-center rounded-[18px] bg-ember shade shade-ember">
               <CupObject className="size-[62%]" />
             </div>
             <div className="flex flex-col gap-4">

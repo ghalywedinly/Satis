@@ -252,6 +252,29 @@
 @utility slice-sm { clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
 @utility slice-md { clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
 @utility slice-lg { clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+/* Shade: the darker slanted plane behind illustrations (the character cards' hard light).
+   Pair with a tone: shade-zest, shade-ember, shade-mint, shade-ultra, shade-ink, shade-mist. */
+@utility shade {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--shade, transparent);
+    clip-path: polygon(64% 0, 100% 0, 100% 100%, 46% 100%);
+  }
+  [dir="rtl"] &::before { clip-path: polygon(0 0, 36% 0, 54% 100%, 0 100%); }
+}
+@utility shade-zest { --shade: var(--color-zest-500); }
+@utility shade-ember { --shade: var(--color-ember-600); }
+@utility shade-mint { --shade: var(--color-mint-600); }
+@utility shade-ultra { --shade: var(--color-ultra-600); }
+@utility shade-ink { --shade: var(--color-ink-800); }
+@utility shade-mist { --shade: var(--color-ink-100); }
 @utility eyebrow {
   font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-eyebrow); color: var(--muted-foreground);
 }

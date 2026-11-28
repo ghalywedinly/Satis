@@ -97,7 +97,7 @@ export default async function ScoreDirectoryPage({ params, searchParams }: PageP
                 </p>
               )}
             </div>
-            <div aria-hidden className="relative min-h-[360px] sm:min-h-[460px]">
+            <div aria-hidden className="relative min-h-[360px] shade shade-ink sm:min-h-[460px]">
               <div className="absolute start-1/2 -bottom-28 size-[min(440px,90vw)] -translate-x-1/2 rounded-full bg-zest rtl:translate-x-1/2" />
               <SatisSeal ring className="absolute start-[10%] top-10 hidden size-24 sm:block" />
               <Image
@@ -226,7 +226,7 @@ export default async function ScoreDirectoryPage({ params, searchParams }: PageP
           {featured && featured.score !== null && (
             <Link
               href={`/score/${featured.slug}`}
-              className="relative flex min-h-[420px] flex-col gap-3 overflow-hidden rounded-[28px] bg-ink p-8 text-white outline-none focus-visible:shadow-focus"
+              className="relative flex min-h-[420px] flex-col gap-3 overflow-hidden rounded-[28px] bg-ink shade shade-ink p-8 text-white outline-none focus-visible:shadow-focus"
             >
               <span className="w-fit rounded-full bg-zest px-3 py-1 text-xs font-bold text-ink">{t("directory.featured")}</span>
               <span className="text-[28px] leading-snug font-bold">{featured.name}</span>
@@ -273,7 +273,7 @@ export default async function ScoreDirectoryPage({ params, searchParams }: PageP
                 ))}
               </dl>
             </div>
-            <div aria-hidden className="relative min-h-[380px] self-stretch">
+            <div aria-hidden className="relative min-h-[380px] self-stretch shade shade-ink">
               <SatisSeal ring className="absolute end-0 top-10 size-[min(260px,55vw)]" />
               <Image
                 src="/characters/yousef-wave.png"
@@ -328,7 +328,7 @@ export default async function ScoreDirectoryPage({ params, searchParams }: PageP
                 </Button>
               </div>
             </div>
-            <div aria-hidden className="relative min-h-[340px]">
+            <div aria-hidden className="relative min-h-[340px] shade shade-zest">
               <div className="absolute start-1/2 -bottom-32 size-[360px] -translate-x-1/2 rounded-full bg-white rtl:translate-x-1/2" />
               <Image
                 src="/characters/associate.png"

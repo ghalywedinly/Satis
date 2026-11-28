@@ -66,7 +66,7 @@ export function Hero() {
         </div>
 
         {/* The solution in one picture: the customer rates on their phone, the team sees it land. */}
-        <div aria-hidden className="relative min-h-[600px] overflow-hidden sm:min-h-[560px]">
+        <div aria-hidden className="relative min-h-[600px] overflow-hidden shade shade-ink sm:min-h-[560px]">
           <Image
             src="/characters/associate.png"
             alt=""
@@ -159,7 +159,7 @@ export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
   const points = ["noApp", "bilingual", "private", "fast"] as const;
   return (
     <section className="px-3 sm:px-6">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 overflow-hidden rounded-[32px] bg-mint px-6 py-14 text-ink sm:rounded-[40px] sm:p-16">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 overflow-hidden rounded-[32px] bg-mint shade shade-mint px-6 py-14 text-ink sm:rounded-[40px] sm:p-16">
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
           <span className="text-sm font-bold">{t("customer.eyebrow")}</span>
           <h2 className="text-[clamp(34px,4.5vw,48px)] leading-snug font-bold">{t("customer.title")}</h2>
@@ -253,7 +253,7 @@ export function PlansTeaser() {
   const groups = (["visits", "orders", "apps"] as const).map((g) => ({ g, price: PLANS[g].find((p) => p.tier === "starter")?.price ?? 0 }));
   return (
     <section id="pricing" className="scroll-mt-24 px-3 pt-16 sm:px-6">
-      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 overflow-hidden rounded-[32px] bg-zest px-6 py-14 text-ink sm:rounded-[40px] sm:p-16">
+      <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 overflow-hidden rounded-[32px] bg-zest shade shade-zest px-6 py-14 text-ink sm:rounded-[40px] sm:p-16">
         <div className="relative z-10 flex max-w-2xl flex-col gap-3">
           <span className="text-sm font-bold">{t("eyebrow")}</span>
           <h2 className="text-[clamp(32px,4.5vw,48px)] leading-snug font-bold">{t("title")}</h2>
@@ -341,7 +341,7 @@ export function FinalCta() {
             </Button>
           </div>
         </div>
-        <div aria-hidden className="relative min-h-[340px]">
+        <div aria-hidden className="relative min-h-[340px] shade shade-ink">
           <div className="absolute start-1/2 -bottom-32 size-[360px] -translate-x-1/2 rounded-full bg-ultramarine rtl:translate-x-1/2" />
           <Image
             src="/characters/yousef-wave.png"
