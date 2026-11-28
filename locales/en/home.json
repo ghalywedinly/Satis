@@ -260,20 +260,6 @@
     "wait": "{minutes} min wait",
     "fine": "All good, thanks",
     "review": "Slow service, long wait. Won't be back.",
-    "pains": {
-      "late": {
-        "title": "You hear about problems late",
-        "body": "After they've become a public review everyone reads."
-      },
-      "blind": {
-        "title": "You can't tell which branch is slipping",
-        "body": "Every branch looks fine, until its sales drop."
-      },
-      "guess": {
-        "title": "Your decisions rest on guesses",
-        "body": "You change the menu or the team without knowing what customers really think."
-      }
-    },
     "mapReview": "Map review"
   },
   "solution": {

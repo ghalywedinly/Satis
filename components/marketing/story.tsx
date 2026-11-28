@@ -2,18 +2,13 @@ import Image from "next/image";
 import {
   ArrowLeft,
   BellRing,
-  Check,
   Clock3,
-  Dices,
-  EyeOff,
   Lock,
   MapPin,
-  MessageCircleOff,
   RefreshCw,
   ShieldCheck,
   Sparkles,
   Ticket,
-  X,
   type LucideIcon,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -53,11 +48,6 @@ function Heading({ eyebrow, title, body, invert, className }: { eyebrow: string;
 export function Problem() {
   const t = useTranslations("home.problem");
   const locale = useLocale() as Locale;
-  const pains: { key: "late" | "blind" | "guess"; Icon: LucideIcon }[] = [
-    { key: "late", Icon: MessageCircleOff },
-    { key: "blind", Icon: EyeOff },
-    { key: "guess", Icon: Dices },
-  ];
   const steps = [
     {
       key: "visit",
@@ -124,19 +114,6 @@ export function Problem() {
           </li>
         ))}
       </ol>
-      <ul className="grid gap-px overflow-hidden rounded-[24px] border border-ink-100 bg-ink-100 sm:grid-cols-3">
-        {pains.map(({ key, Icon }) => (
-          <li key={key} className="flex gap-4 bg-white p-6">
-            <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-tile bg-ember-50 text-ember-700">
-              <Icon strokeWidth={1.75} className="size-5" />
-            </span>
-            <span className="flex flex-col gap-1">
-              <span className="font-bold">{t(`pains.${key}.title`)}</span>
-              <span className="text-sm leading-[1.75] text-ink-500">{t(`pains.${key}.body`)}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -145,44 +122,38 @@ export function Problem() {
 
 export function Solution() {
   const t = useTranslations("home.solution");
+  const locale = useLocale() as Locale;
   const rows = ["when", "who", "where", "change", "angry"] as const;
   return (
     <section id="solution" className="scroll-mt-24 px-3 pt-24 sm:px-6">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-10 overflow-hidden rounded-[32px] bg-ink px-5 py-14 text-white sm:rounded-[40px] sm:px-14 sm:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <Heading invert eyebrow={t("eyebrow")} title={t("title")} body={t("body")} />
-          <SatisSeal ring className="hidden size-32 shrink-0 lg:block" />
-        </div>
-        <table className="w-full border-separate border-spacing-x-2 border-spacing-y-2 text-start sm:border-spacing-x-4">
-          <thead>
-            <tr>
-              <th scope="col" className="w-1/2 pb-2 text-start text-sm font-bold text-ink-300">
-                {t("without")}
-              </th>
-              <th scope="col" className="w-1/2 pb-2 text-start text-sm font-bold text-zest">
-                {t("with")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r}>
-                <td className="rounded-[16px] bg-ink-800 p-4 align-top text-[15px] leading-relaxed text-ink-300 sm:px-5">
-                  <span className="flex gap-3">
-                    <X aria-hidden strokeWidth={2.25} className="mt-1 size-4 shrink-0 text-ember" />
-                    {t(`rows.${r}.without`)}
-                  </span>
-                </td>
-                <td className="rounded-[16px] bg-white p-4 align-top text-[15px] leading-relaxed font-semibold text-ink sm:px-5">
-                  <span className="flex gap-3">
-                    <Check aria-hidden strokeWidth={2.5} className="mt-1 size-4 shrink-0 text-mint-700" />
-                    {t(`rows.${r}.with`)}
-                  </span>
-                </td>
+          <table className="w-full border-collapse text-start">
+            <thead>
+              <tr className="text-sm font-semibold">
+                <th scope="col" className="w-10 pb-4" aria-hidden />
+                <th scope="col" className="pb-4 text-start text-ink-400">
+                  {t("without")}
+                </th>
+                <th scope="col" className="pb-4 text-start text-zest">
+                  {t("with")}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r} className="border-t border-ink-700 align-top">
+                  <td aria-hidden className="py-5 font-display text-sm font-bold text-ink-500">
+                    {formatNumber(locale, i + 1, { minimumIntegerDigits: 2 })}
+                  </td>
+                  <td className="py-5 pe-6 text-[15px] leading-relaxed text-ink-400 line-through decoration-ink-500">{t(`rows.${r}.without`)}</td>
+                  <td className="py-5 text-[17px] leading-relaxed font-semibold text-white">{t(`rows.${r}.with`)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   );

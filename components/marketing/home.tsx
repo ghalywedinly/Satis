@@ -125,22 +125,16 @@ export function Hero() {
 export function HowItWorks() {
   const t = useTranslations("home.how");
   const locale = useLocale() as Locale;
-  const steps = [
-    { key: "place", tone: "bg-zest text-ink" },
-    { key: "collect", tone: "bg-ember text-ink" },
-    { key: "understand", tone: "bg-mint text-ink" },
-    { key: "improve", tone: "bg-ultramarine text-white" },
-  ] as const;
+  const steps = ["place", "collect", "understand", "improve"] as const;
   return (
     <section id="how" className={cn(WRAP, "flex scroll-mt-24 flex-col gap-10 py-16")}>
       <SectionTitle eyebrow={t("eyebrow")} title={t("title")} />
-      <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-        <span aria-hidden className="absolute inset-x-8 top-8 hidden border-t-2 border-dashed border-ink-100 lg:block" />
-        {steps.map(({ key, tone }, i) => (
-          <li key={key} className="relative flex flex-col gap-3.5">
-            <span className={cn("flex size-16 items-center justify-center rounded-full font-display text-[26px] font-extrabold ring-8 ring-white", tone)}>
+      <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((key, i) => (
+          <li key={key} className="flex flex-col gap-3 border-t-2 border-ink pt-5">
+            <span className="font-display text-[44px] leading-none font-extrabold tracking-tight text-ink-200">
               <span className="sr-only">{t("step", { number: formatCount(locale, i + 1) })}</span>
-              <span aria-hidden>{formatCount(locale, i + 1)}</span>
+              <span aria-hidden>{formatNumber(locale, i + 1, { minimumIntegerDigits: 2 })}</span>
             </span>
             <h3 className="font-sans text-xl font-bold">{t(`steps.${key}.title`)}</h3>
             <p className="leading-[1.8] text-ink-500">{t(`steps.${key}.body`)}</p>
@@ -156,7 +150,6 @@ export function HowItWorks() {
 export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
   const t = useTranslations("home");
   const m = useTranslations("home.mock");
-  const points = ["noApp", "bilingual", "private", "fast"] as const;
   return (
     <section className="px-3 sm:px-6">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 overflow-hidden rounded-[32px] bg-mint shade shade-mint px-6 py-14 text-ink sm:rounded-[40px] sm:p-16">
@@ -164,14 +157,6 @@ export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
           <span className="text-sm font-bold">{t("customer.eyebrow")}</span>
           <h2 className="text-[clamp(34px,4.5vw,48px)] leading-snug font-bold">{t("customer.title")}</h2>
           <p className="max-w-[44ch] text-lg leading-[1.85]">{t("customer.body")}</p>
-          <ul className="grid max-w-md grid-cols-2 gap-2.5">
-            {points.map((p) => (
-              <li key={p} className="flex items-center gap-2.5 rounded-tile bg-white px-3.5 py-3 text-[15px] font-semibold">
-                <span aria-hidden className="size-2 rounded-full bg-ink" />
-                {t(`customer.points.${p}`)}
-              </li>
-            ))}
-          </ul>
         </div>
         <div aria-hidden className="mx-auto flex items-end gap-5">
           <div className="hidden w-[150px] -rotate-[4deg] flex-col items-center gap-2.5 rounded-[22px] bg-white p-4 drop-shadow-[12px_12px_0_#0B0D12] sm:flex">
