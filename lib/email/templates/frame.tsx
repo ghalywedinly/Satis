@@ -4,14 +4,17 @@ import { publicEnv } from "@/lib/env/public";
 /** Brand colours for email. Clients don't support CSS variables, so the hex values live here. */
 export const emailColors = {
   ink: "#0B0D12",
-  sand: "#FAF8F4",
+  white: "#FFFFFF",
+  /** Page ground and subtle fills (quotes, code tiles). No sand. */
+  fill: "#F4F5F7",
   ultramarine: "#2B3AF3",
   ember: "#FF6B4A",
   zest: "#FFCF28",
+  mintGround: "#0FA968",
   muted: "#5A606E",
-  border: "#ECE8E1",
-  rule: "#F1EEE8",
-  quote: "#F6F3EE",
+  border: "#ECEEF2",
+  rule: "#ECEEF2",
+  quote: "#F4F5F7",
   mint: "#0A6F45",
   emberText: "#A8321F",
   inkMuted: "#B9BDC8",
@@ -28,8 +31,31 @@ export type EmailLocale = "ar" | "en";
 export const emailFont = (locale: EmailLocale) =>
   locale === "ar" ? "'Readex Pro', Tahoma, 'Segoe UI', Arial, sans-serif" : "'Instrument Sans', -apple-system, 'Segoe UI', Arial, sans-serif";
 
-/** Images (the mark and the slices) are hosted on the site: email clients block inline SVG and clip-path. */
-const asset = (name: string) => new URL(`/email/${name}`, publicEnv.NEXT_PUBLIC_SITE_URL).toString();
+/** Headings and numerals in Latin text use Bricolage Grotesque where the client loads it. */
+export const emailDisplayFont = (locale: EmailLocale) => (locale === "ar" ? emailFont(locale) : "'Bricolage Grotesque', 'Instrument Sans', -apple-system, 'Segoe UI', Arial, sans-serif");
+
+/** Images (the logo, the shades and the slices) are hosted on the site: email clients block inline SVG and clip-path. */
+export const emailAsset = (name: string) => new URL(`/email/${name}`, publicEnv.NEXT_PUBLIC_SITE_URL).toString();
+
+export type ShadeTone = "ink" | "mint" | "ultramarine" | "zest";
+
+/**
+ * A flat brand ground with the darker slanted shade at its end edge, the same shape as the site's
+ * `shade` utility. The shade is a stretched background image, so clients that drop background
+ * images (Outlook) simply show the flat colour.
+ */
+export function shadeGround(tone: ShadeTone, locale: EmailLocale): React.CSSProperties {
+  const ground = { ink: emailColors.ink, mint: emailColors.mintGround, ultramarine: emailColors.ultramarine, zest: emailColors.zest }[tone];
+  return {
+    backgroundColor: ground,
+    backgroundImage: `url(${emailAsset(`shade-${tone}-${locale === "ar" ? "rtl" : "ltr"}.png`)})`,
+    backgroundRepeat: "no-repeat",
+    backgroundSize: "100% 100%",
+  };
+}
+
+/** Text colour on a ground: Ink on Zest and Mint, white on Ink and Ultramarine. */
+export const onGround = (tone: ShadeTone) => (tone === "zest" || tone === "mint" ? emailColors.ink : emailColors.white);
 
 export type EmailFrameProps = {
   locale: EmailLocale;
@@ -45,8 +71,9 @@ export type EmailFrameProps = {
 };
 
 /**
- * The shared Satis email: an Ink header with the mark and slices, a white card, and a footer with
- * the speed lines and the tagline. Direction is set on the content itself because Gmail and
+ * The shared Satis email: an Ink header with the logo and the slanted shade, a band of the four
+ * brand colours, a white card on a light grey ground, and a footer with the colour slices and the
+ * tagline. Direction is set on the content itself because Gmail and
  * Outlook drop it from <html> and <body>.
  */
 export function EmailFrame({ locale, appName, tagline, preview, badge, footer, children }: EmailFrameProps) {
@@ -57,46 +84,59 @@ export function EmailFrame({ locale, appName, tagline, preview, badge, footer, c
 
   return (
     <Html lang={locale} dir={dir}>
-      <Head />
+      <Head>
+        {/* Apple Mail and iOS load the brand fonts; other clients fall back to the stacks above. This is an email, not a Next.js page. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&family=Readex+Pro:wght@400;600;700&display=swap"
+        />
+      </Head>
       <Preview>{preview}</Preview>
-      <Body style={{ backgroundColor: emailColors.sand, fontFamily: emailFont(locale), margin: 0, padding: "32px 0" }}>
+      <Body style={{ backgroundColor: emailColors.fill, fontFamily: emailFont(locale), margin: 0, padding: "32px 0" }}>
         <Container dir={dir} style={{ maxWidth: 560, margin: "0 auto", padding: "0 16px", direction: dir }}>
-          <Section style={{ backgroundColor: emailColors.ink, borderRadius: "20px 20px 0 0", padding: "18px 24px" }}>
+          <Section style={{ ...shadeGround("ink", locale), borderRadius: "20px 20px 0 0", padding: "20px 24px" }}>
             <Row dir={dir}>
               <Column style={{ textAlign: start, verticalAlign: "middle" }}>
-                <Img src={asset("mark.png")} width="28" height="26" alt="" style={{ display: "inline-block", verticalAlign: "middle" }} />
-                <span style={{ display: "inline-block", verticalAlign: "middle", color: emailColors.sand, fontSize: 20, fontWeight: 700, padding: "0 10px" }}>
-                  {appName}
-                </span>
+                {/* The logo is the Latin lockup in both languages: never retyped as text. */}
+                <Img src={emailAsset("lockup-on-ink.png")} width="116" height="28" alt={appName} style={{ display: "inline-block", verticalAlign: "middle" }} />
               </Column>
-              <Column style={{ textAlign: end, verticalAlign: "middle" }}>
-                {badge ? (
-                  <span style={{ backgroundColor: emailColors.sand, color: emailColors.ink, borderRadius: 999, padding: "4px 10px", fontSize: 12, fontWeight: 700 }}>
-                    {badge}
-                  </span>
-                ) : (
-                  <Img src={asset("slices.png")} width="120" height="40" alt="" style={{ display: "inline-block" }} />
-                )}
-              </Column>
+              {badge ? (
+                <Column style={{ textAlign: end, verticalAlign: "middle" }}>
+                  <span style={{ backgroundColor: emailColors.zest, color: emailColors.ink, borderRadius: 999, padding: "5px 12px", fontSize: 12, fontWeight: 600 }}>{badge}</span>
+                </Column>
+              ) : null}
+            </Row>
+          </Section>
+          {/* The four brand colours at equal weight, as a thin band under the header. */}
+          <Section>
+            <Row>
+              {[emailColors.zest, emailColors.ember, emailColors.mintGround, emailColors.ultramarine].map((color) => (
+                <Column key={color} width="25%" style={{ width: "25%", height: 6, lineHeight: "6px", fontSize: 0, backgroundColor: color }}>
+                  &nbsp;
+                </Column>
+              ))}
             </Row>
           </Section>
 
           <Section
             style={{
-              backgroundColor: "#FFFFFF",
+              backgroundColor: emailColors.white,
               border: `1px solid ${emailColors.border}`,
               borderTop: "0",
               borderRadius: "0 0 20px 20px",
-              padding: "32px 28px",
+              padding: "34px 28px 30px",
               textAlign: start,
             }}
           >
             {children}
           </Section>
 
-          <Section style={{ padding: "24px 8px 0", textAlign: start }}>
-            <Img src={asset("speed-lines.png")} width="72" height="6" alt="" />
-            <Text style={{ fontSize: 15, fontWeight: 700, color: emailColors.ink, margin: "12px 0 4px" }}>{tagline}</Text>
+          <Section style={{ padding: "26px 8px 0", textAlign: start }}>
+            <Img src={emailAsset("slices.png")} width="108" height="6" alt="" />
+            <Text style={{ fontFamily: emailDisplayFont(locale), fontSize: 15, fontWeight: 700, letterSpacing: rtl ? 0 : "-0.02em", color: emailColors.ink, margin: "12px 0 4px" }}>
+              {tagline}
+            </Text>
             <Text style={{ fontSize: 12, lineHeight: "1.7", color: emailColors.muted, margin: 0 }}>
               {footer.text}
               {footer.link ? (
@@ -122,8 +162,8 @@ export function EmailButton({ href, label, variant = "primary" }: { href: string
     <Button
       href={href}
       style={{
-        backgroundColor: primary ? emailColors.ultramarine : "#FFFFFF",
-        color: primary ? "#FFFFFF" : emailColors.ink,
+        backgroundColor: primary ? emailColors.ultramarine : emailColors.white,
+        color: primary ? emailColors.white : emailColors.ink,
         border: primary ? "0" : `1px solid ${emailColors.ink}`,
         borderRadius: 10,
         padding: "15px 24px",

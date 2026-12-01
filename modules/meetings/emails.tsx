@@ -47,7 +47,7 @@ export async function sendBookingEmails(booking: Booking): Promise<void> {
         heading: t("heading", { name: booking.fullName }),
         tone: "report",
         lines: [t("intro"), t("link")],
-        highlight: { label: t("when"), value: when(locale, booking.startsAt), detail: t("lengthValue", { minutes }) },
+        highlight: { label: t("when"), value: when(locale, booking.startsAt), detail: t("lengthValue", { minutes }), tone: "mint" },
         stats: [{ label: t("company"), value: booking.company }],
         action: { label: t("button"), url: googleCalendarUrl(booking.startsAt, tb("calendarTitle"), tb("calendarDetails", { minutes })) },
         footer: { text: t("footer"), linkLabel: new URL(site).host, url: new URL(getPathname({ locale, href: "/" }), site).toString() },
@@ -76,7 +76,7 @@ export async function sendBookingEmails(booking: Booking): Promise<void> {
           heading: t("heading", { name: booking.fullName }),
           tone: "report",
           lines: [t("intro")],
-          highlight: { label: t("when"), value: date },
+          highlight: { label: t("when"), value: date, tone: "ultramarine" },
           stats: [
             { label: t("name"), value: booking.fullName },
             { label: t("company"), value: booking.company },
