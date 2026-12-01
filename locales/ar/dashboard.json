@@ -106,7 +106,8 @@
   "head": {
     "hello": "أهلًا، {name}",
     "helloNoName": "أهلًا",
-    "shareQr": "شارك رموز QR"
+    "shareQr": "شارك رموز QR",
+    "subtitle": "{period}: هذا ما قاله عملاؤك."
   },
   "score": {
     "eyebrow": "تقييم ساتيس",
@@ -120,8 +121,8 @@
     "starsLabel": "{score} نجوم"
   },
   "notes": {
-    "title": "ملاحظات ساتيس",
-    "subtitle": "من {count} إجابة في هذه الفترة",
+    "title": "يحتاج انتباهك",
+    "subtitle": "ملاحظات ساتيس من {count} إجابة",
     "open": "{count} عميل غير راضٍ ينتظرون ردك.",
     "openCta": "رد الآن",
     "lowest": "{name} أقل الفروع رضا: {percent}.",
@@ -190,5 +191,9 @@
       "ok": "مقبول",
       "low": "يحتاج انتباه"
     }
+  },
+  "latest": {
+    "title": "أحدث التعليقات",
+    "all": "كل الآراء"
   }
 }

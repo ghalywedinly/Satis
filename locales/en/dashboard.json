@@ -106,7 +106,8 @@
   "head": {
     "hello": "Hello, {name}",
     "helloNoName": "Hello",
-    "shareQr": "Share QR codes"
+    "shareQr": "Share QR codes",
+    "subtitle": "{period}: here's what your customers said."
   },
   "score": {
     "eyebrow": "Satis Score",
@@ -120,8 +121,8 @@
     "starsLabel": "{score}★"
   },
   "notes": {
-    "title": "Satis notes",
-    "subtitle": "From {count} responses in this period",
+    "title": "Needs your attention",
+    "subtitle": "Satis notes from {count} responses",
     "open": "{count} unhappy customers are waiting for a reply.",
     "openCta": "Reply now",
     "lowest": "{name} has the lowest satisfaction: {percent}.",
@@ -190,5 +191,9 @@
       "ok": "Okay",
       "low": "Needs attention"
     }
+  },
+  "latest": {
+    "title": "Latest comments",
+    "all": "All feedback"
   }
 }
