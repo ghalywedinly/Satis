@@ -10,6 +10,7 @@ import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { cn } from "@/lib/utils";
 import { FOUNDERS_PRICE, PLANS } from "./plans";
+import { Reveal } from "./motion";
 import { quote } from "./story";
 
 const WRAP = "mx-auto w-full max-w-[1240px] px-4 sm:px-6";
@@ -124,20 +125,101 @@ export function Hero() {
 
 export function HowItWorks() {
   const t = useTranslations("home.how");
+  const m = useTranslations("home.mock");
   const locale = useLocale() as Locale;
-  const steps = ["place", "collect", "understand", "improve"] as const;
-  return (
-    <section id="how" className={cn(WRAP, "flex scroll-mt-24 flex-col gap-10 py-16")}>
-      <SectionTitle eyebrow={t("eyebrow")} title={t("title")} />
-      <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((key, i) => (
-          <li key={key} className="flex flex-col gap-3 border-t-2 border-ink pt-5">
-            <span className="font-display text-[44px] leading-none font-extrabold tracking-tight text-ink-200">
-              <span className="sr-only">{t("step", { number: formatCount(locale, i + 1) })}</span>
-              <span aria-hidden>{formatNumber(locale, i + 1, { minimumIntegerDigits: 2 })}</span>
+  const bars = [38, 52, 46, 64, 58, 76, 88];
+  const steps = [
+    {
+      key: "place" as const,
+      tile: "bg-zest text-ink",
+      visual: (
+        <span className="flex w-[118px] rotate-[-5deg] flex-col items-center gap-2 rounded-[16px] border-2 border-ink bg-white p-3 shadow-[6px_6px_0_#0B0D12]">
+          <QrCode strokeWidth={1.75} className="size-16" />
+          <span className="text-center text-[10px] leading-tight font-bold">{m("scanMe")}</span>
+        </span>
+      ),
+    },
+    {
+      key: "collect" as const,
+      tile: "bg-ember text-ink",
+      visual: (
+        <span className="flex w-[180px] rotate-[3deg] flex-col gap-2 rounded-[16px] border-2 border-ink bg-white p-3.5 shadow-[6px_6px_0_#0B0D12]">
+          <span className="flex items-center justify-between text-[11px] font-bold">
+            {m("newResponse")}
+            <span className="text-ink-400">{m("justNow")}</span>
+          </span>
+          <span dir="ltr" className="flex">
+            <StarBlocks score={5} size="sm" />
+          </span>
+          <span className="text-xs leading-snug">{quote(locale, m("comment1"))}</span>
+        </span>
+      ),
+    },
+    {
+      key: "understand" as const,
+      tile: "bg-mint text-ink",
+      visual: (
+        <span className="flex w-[180px] rotate-[-3deg] flex-col gap-2 rounded-[16px] border-2 border-ink bg-white p-3.5 shadow-[6px_6px_0_#0B0D12]">
+          <span className="flex items-baseline justify-between">
+            <span className="text-[11px] font-bold text-ink-500">{m("csat")}</span>
+            <span className="font-display text-2xl font-extrabold tabular">{one(locale, 4.6)}</span>
+          </span>
+          <span dir="ltr" className="flex h-14 items-end gap-1.5">
+            {bars.map((h, i) => (
+              <span
+                key={i}
+                className={cn("grow-bar flex-1 rounded-t-[4px]", i === bars.length - 1 ? "bg-mint" : "bg-ink-100")}
+                style={{ height: `${h}%`, "--b": i } as React.CSSProperties}
+              />
+            ))}
+          </span>
+        </span>
+      ),
+    },
+    {
+      key: "improve" as const,
+      tile: "bg-ultramarine text-white",
+      visual: (
+        <span className="flex w-[184px] rotate-[4deg] flex-col gap-2.5 rounded-[16px] border-2 border-ink bg-white p-3.5 text-ink shadow-[6px_6px_0_#0B0D12]">
+          <span className="rounded-full bg-ember-50 px-2.5 py-1 text-[11px] font-bold text-ember-700 self-start">{m("tagWait")}</span>
+          <span className="text-xs leading-snug">{quote(locale, m("comment2"))}</span>
+          <span className="flex items-center gap-1.5 text-[11px] font-bold text-mint-700">
+            <span className="flex size-4 items-center justify-center rounded-full bg-mint text-ink">
+              <Check strokeWidth={3} className="size-2.5" />
             </span>
-            <h3 className="font-sans text-xl font-bold">{t(`steps.${key}.title`)}</h3>
-            <p className="leading-[1.8] text-ink-500">{t(`steps.${key}.body`)}</p>
+            {t("resolved")}
+          </span>
+        </span>
+      ),
+    },
+  ];
+  return (
+    <section id="how" className={cn(WRAP, "flex scroll-mt-24 flex-col gap-12 py-16")}>
+      <SectionTitle eyebrow={t("eyebrow")} title={t("title")} />
+      <ol className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(({ key, tile, visual }, i) => (
+          <li key={key} className="relative">
+            <Reveal index={i} className="flex flex-col gap-5">
+              <div aria-hidden className={cn("relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-card", tile)}>
+                <span className="absolute start-4 top-3 font-display text-[56px] leading-none font-extrabold tracking-tight opacity-25">
+                  {formatNumber(locale, i + 1, { minimumIntegerDigits: 2 })}
+                </span>
+                {visual}
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink font-display text-sm font-bold text-white">
+                  <span className="sr-only">{t("step", { number: formatCount(locale, i + 1) })}</span>
+                  <span aria-hidden>{formatCount(locale, i + 1)}</span>
+                </span>
+                {i < steps.length - 1 && (
+                  <span aria-hidden className="hidden flex-1 border-t-2 border-dashed border-ink-200 lg:block" />
+                )}
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-sans text-xl font-bold">{t(`steps.${key}.title`)}</h3>
+                <p className="leading-[1.8] text-ink-500">{t(`steps.${key}.body`)}</p>
+              </div>
+            </Reveal>
           </li>
         ))}
       </ol>
@@ -150,16 +232,39 @@ export function HowItWorks() {
 export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
   const t = useTranslations("home");
   const m = useTranslations("home.mock");
+  const locale = useLocale() as Locale;
+  const flow = ["scan", "answer", "done"] as const;
+  const marker = (n: number) => (
+    <span className="absolute -top-3 -start-3 z-10 flex size-8 items-center justify-center rounded-full border-2 border-mint bg-ink font-display text-sm font-bold text-white">
+      {formatCount(locale, n)}
+    </span>
+  );
   return (
     <section className="px-3 sm:px-6">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 overflow-hidden rounded-[32px] bg-mint shade shade-mint px-6 py-14 text-ink sm:rounded-[40px] sm:p-16">
-        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
           <span className="text-sm font-bold">{t("customer.eyebrow")}</span>
           <h2 className="text-[clamp(34px,4.5vw,48px)] leading-snug font-bold">{t("customer.title")}</h2>
           <p className="max-w-[44ch] text-lg leading-[1.85]">{t("customer.body")}</p>
+          <ol className="flex max-w-[440px] flex-col gap-3">
+            {flow.map((key, i) => (
+              <li key={key} className="flex items-center gap-4 rounded-[16px] bg-white/90 p-3 pe-5">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-ink font-display text-base font-bold text-white">
+                  {formatCount(locale, i + 1)}
+                </span>
+                <span className="flex-1 text-[17px] font-bold">{t(`customer.steps.${key}`)}</span>
+                {key === "done" && (
+                  <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-mint">
+                    <Check strokeWidth={3} className="size-4" />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
-        <div aria-hidden className="mx-auto flex items-end gap-5">
-          <div className="hidden w-[150px] -rotate-[4deg] flex-col items-center gap-2.5 rounded-[22px] bg-white p-4 drop-shadow-[12px_12px_0_#0B0D12] sm:flex">
+        <div aria-hidden className="relative mx-auto flex items-end gap-6 pb-20">
+          <div className="relative hidden w-[150px] -rotate-[4deg] flex-col items-center gap-2.5 self-center rounded-[22px] bg-white p-4 drop-shadow-[12px_12px_0_#0B0D12] sm:flex">
+            {marker(1)}
             <span className="text-center text-xs font-bold">{m("scanMe")}</span>
             <div className="size-[110px] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qrSvg }} />
             <span className="flex items-center gap-1.5 text-[11px] text-ink-500">
@@ -167,7 +272,8 @@ export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
               {m("store")}
             </span>
           </div>
-          <div className="h-[520px] w-[280px] rounded-[40px] bg-ink p-[9px] drop-shadow-[14px_14px_0_#0B0D12]">
+          <div className="relative h-[520px] w-[280px] rounded-[40px] bg-ink p-[9px] drop-shadow-[14px_14px_0_#0B0D12]">
+            {marker(2)}
             <div className="flex size-full flex-col overflow-hidden rounded-[32px] bg-white">
               <div className="flex items-center gap-2 border-b border-ink-50 px-4 pt-8 pb-3.5">
                 <span className="flex size-[30px] items-center justify-center rounded-[9px] bg-ember font-bold">{Array.from(m("teamOwner"))[0]}</span>
@@ -186,6 +292,16 @@ export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
                 </span>
                 <span className="mt-auto flex h-[46px] items-center justify-center rounded-[12px] bg-ultramarine text-[15px] font-semibold text-white">{m("send")}</span>
               </div>
+            </div>
+            <div className="absolute -bottom-20 -end-4 flex w-[230px] rotate-[3deg] items-start gap-3 rounded-[18px] border-2 border-ink bg-white p-4 shadow-[8px_8px_0_#0B0D12] sm:-end-10">
+              {marker(3)}
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mint">
+                <Check strokeWidth={3} className="size-5" />
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-sm font-bold">{m("thanks")}</span>
+                <span className="text-xs leading-snug text-ink-500">{m("thanksBody")}</span>
+              </span>
             </div>
           </div>
         </div>

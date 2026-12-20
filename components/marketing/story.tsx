@@ -20,6 +20,7 @@ import { formatCount, formatNumber, formatPercent, formatSar } from "@/lib/i18n/
 import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { cn } from "@/lib/utils";
+import { CaseSlideshow } from "./case-slideshow";
 import { ScorePill } from "@/modules/score/components/score-pill";
 import { MIN_RATINGS } from "@/modules/score/definition";
 
@@ -308,74 +309,83 @@ export function Benefits() {
 /* ───────── Worked examples ───────── */
 
 const CASES = [
-  { key: "cafe", bg: "bg-zest shade shade-zest", Obj: CupObject, before: 3.6, after: 4.5, weeks: 6 },
-  { key: "clinic", bg: "bg-ultramarine shade shade-ultra", Obj: ClinicObject, before: 3.9, after: 4.6, weeks: 8 },
-  { key: "retail", bg: "bg-mint shade shade-mint", Obj: ShoppingBagObject, before: 3.7, after: 4.4, weeks: 10 },
+  { key: "cafe", bg: "bg-zest shade shade-zest", tone: "bg-zest", Obj: CupObject, before: 3.6, after: 4.5, weeks: 6 },
+  { key: "clinic", bg: "bg-ultramarine shade shade-ultra", tone: "bg-ultramarine", Obj: ClinicObject, before: 3.9, after: 4.6, weeks: 8 },
+  { key: "retail", bg: "bg-mint shade shade-mint", tone: "bg-mint", Obj: ShoppingBagObject, before: 3.7, after: 4.4, weeks: 10 },
 ] as const;
 
 export function CaseStudies() {
   const t = useTranslations("home.cases");
   const locale = useLocale() as Locale;
+  const slides = CASES.map(({ key, bg, tone, Obj, before, after, weeks }) => ({
+    key,
+    tone,
+    name: t(`items.${key}.name`),
+    content: (
+      <article aria-labelledby={`case-${key}`} className="grid h-full overflow-hidden rounded-[32px] border border-ink-100 bg-white lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div aria-hidden className={cn("relative flex min-h-[300px] flex-col justify-between gap-6 overflow-hidden p-6 sm:p-8", bg)}>
+          <Obj className="absolute -end-4 -top-4 size-36 sm:size-48" />
+          <span className="relative max-w-[70%] -rotate-2 rounded-[18px] rounded-ss-[4px] border-2 border-ink bg-white px-4 py-3 text-ink shadow-[6px_6px_0_#0B0D12]">
+            <StarBlocks score={2} size="sm" className="mb-2" />
+            <span className="text-[15px] font-semibold">{quote(locale, t(`items.${key}.quote`))}</span>
+          </span>
+          <span className="relative flex w-full max-w-[360px] flex-col gap-3 rounded-[20px] bg-white p-5 text-ink">
+            <span className="flex items-center justify-between text-xs font-bold text-ink-500">
+              {t("result")}
+              <span>{t("weeks", { count: formatCount(locale, weeks) })}</span>
+            </span>
+            <span className="flex items-center gap-3">
+              <span className="font-display text-3xl font-extrabold text-ink-300 tabular">{one(locale, before)}</span>
+              <ArrowLeft strokeWidth={2} className="size-5 text-ink-400 ltr:rotate-180" />
+              <span className="font-display text-5xl font-extrabold tabular">{one(locale, after)}</span>
+              <SatisSeal className="ms-auto size-11" />
+            </span>
+            <span className="relative h-2 rounded-full bg-ink-50">
+              <span className="absolute inset-y-0 start-0 rounded-full bg-mint" style={{ width: `${(after / 5) * 100}%` }} />
+              <span className="absolute -inset-y-1 w-0.5 rounded-full bg-ink" style={{ insetInlineStart: `${(before / 5) * 100}%` }} />
+            </span>
+          </span>
+        </div>
+        <div className="flex flex-col gap-6 p-6 sm:p-10">
+          <h3 id={`case-${key}`} className="font-sans text-2xl font-bold">
+            {t(`items.${key}.name`)}
+          </h3>
+          <dl className="flex flex-col">
+            {(["problem", "found", "action"] as const).map((step, i, all) => (
+              <div key={step} className="relative grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 gap-y-1 pb-6 last:pb-0">
+                {i < all.length - 1 && <span aria-hidden className="absolute top-9 bottom-1 start-[calc(0.875rem-0.5px)] w-px bg-ink-100" />}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "row-span-2 flex size-7 items-center justify-center rounded-full border font-display text-xs font-bold",
+                    i === all.length - 1 ? "border-ink bg-ink text-white" : "border-ink-200 bg-white text-ink-700",
+                  )}
+                >
+                  {formatCount(locale, i + 1)}
+                </span>
+                <dt className="pt-0.5 text-sm font-semibold text-ink-500">{t(step)}</dt>
+                <dd className="text-[17px] leading-[1.75]">{t(`items.${key}.${step}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+    ),
+  }));
+  const numbers = [...CASES.map((_, i) => formatNumber(locale, i + 1, { minimumIntegerDigits: 2 })), formatNumber(locale, CASES.length, { minimumIntegerDigits: 2 })];
   return (
-    <section id="cases" className={cn(WRAP, "flex scroll-mt-24 flex-col gap-10 pt-24")}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Heading eyebrow={t("eyebrow")} title={t("title")} />
-        <p className="max-w-[40ch] text-sm text-ink-500">{t("note")}</p>
-      </div>
-      <ul className="flex flex-col gap-6">
-        {CASES.map(({ key, bg, Obj, before, after, weeks }) => (
-          <li key={key}>
-            <article aria-labelledby={`case-${key}`} className="grid overflow-hidden rounded-[32px] border border-ink-100 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-              <div aria-hidden className={cn("relative flex min-h-[320px] flex-col justify-between gap-6 overflow-hidden p-6 sm:p-8", bg)}>
-                <Obj className="absolute -end-4 -top-4 size-40 sm:size-48" />
-                <span className="relative max-w-[62%] -rotate-2 rounded-[18px] rounded-ss-[4px] border-2 border-ink bg-white px-4 py-3 text-ink shadow-[6px_6px_0_#0B0D12]">
-                  <StarBlocks score={2} size="sm" className="mb-2" />
-                  <span className="text-[15px] font-semibold">{quote(locale, t(`items.${key}.quote`))}</span>
-                </span>
-                <span className="relative flex w-full max-w-[360px] flex-col gap-3 rounded-[20px] bg-white p-5 text-ink">
-                  <span className="flex items-center justify-between text-xs font-bold text-ink-500">
-                    {t("result")}
-                    <span>{t("weeks", { count: formatCount(locale, weeks) })}</span>
-                  </span>
-                  <span className="flex items-center gap-3">
-                    <span className="font-display text-3xl font-extrabold text-ink-300 tabular">{one(locale, before)}</span>
-                    <ArrowLeft strokeWidth={2} className="size-5 text-ink-400 ltr:rotate-180" />
-                    <span className="font-display text-5xl font-extrabold tabular">{one(locale, after)}</span>
-                    <SatisSeal className="ms-auto size-11" />
-                  </span>
-                  <span className="relative h-2 rounded-full bg-ink-50">
-                    <span className="absolute inset-y-0 start-0 rounded-full bg-mint" style={{ width: `${(after / 5) * 100}%` }} />
-                    <span className="absolute -inset-y-1 w-0.5 rounded-full bg-ink" style={{ insetInlineStart: `${(before / 5) * 100}%` }} />
-                  </span>
-                </span>
-              </div>
-              <div className="flex flex-col gap-6 p-6 sm:p-10">
-                <h3 id={`case-${key}`} className="font-sans text-2xl font-bold">
-                  {t(`items.${key}.name`)}
-                </h3>
-                <dl className="flex flex-col">
-                  {(["problem", "found", "action"] as const).map((step, i, all) => (
-                    <div key={step} className="relative grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 gap-y-1 pb-6 last:pb-0">
-                      {i < all.length - 1 && <span aria-hidden className="absolute top-9 bottom-1 start-[calc(0.875rem-0.5px)] w-px bg-ink-100" />}
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "row-span-2 flex size-7 items-center justify-center rounded-full border font-display text-xs font-bold",
-                          i === all.length - 1 ? "border-ink bg-ink text-white" : "border-ink-200 bg-white text-ink-700",
-                        )}
-                      >
-                        {formatCount(locale, i + 1)}
-                      </span>
-                      <dt className="pt-0.5 text-sm font-semibold text-ink-500">{t(step)}</dt>
-                      <dd className="text-[17px] leading-[1.75]">{t(`items.${key}.${step}`)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+    <section id="cases" className={cn(WRAP, "scroll-mt-24 pt-24")}>
+      <CaseSlideshow
+        slides={slides}
+        numbers={numbers}
+        navLabel={t("nav")}
+        header={
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <Heading eyebrow={t("eyebrow")} title={t("title")} />
+            <p className="max-w-[40ch] text-sm text-ink-500">{t("note")}</p>
+          </div>
+        }
+      />
     </section>
   );
 }
@@ -391,7 +401,7 @@ export function BadgeStory() {
     { key: "locked", Icon: Lock },
   ];
   return (
-    <section id="badge" className={cn(WRAP, "grid scroll-mt-24 items-center gap-14 pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]")}>
+    <section id="badge" className={cn(WRAP, "grid scroll-mt-24 items-center gap-14 pt-28 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]")}>
       <div className="flex flex-col gap-7">
         <Heading eyebrow={t("eyebrow")} title={t("title")} body={t("body", { min: formatCount(locale, MIN_RATINGS) })} />
         <ul className="flex flex-col gap-4">

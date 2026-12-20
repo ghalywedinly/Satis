@@ -3,6 +3,8 @@
 @import "./survey-fonts.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Wide and tall enough to pin a scroll-driven slideshow to the viewport. */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 47.5rem));
 
 /* ───────── Satis brand tokens (Tailwind v4) ───────── */
 @theme {

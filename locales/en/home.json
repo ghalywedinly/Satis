@@ -90,7 +90,8 @@
         "body": "Read comments, flag what matters and follow up every issue until it's resolved."
       }
     },
-    "step": "Step {number}"
+    "step": "Step {number}",
+    "resolved": "Resolved"
   },
   "features": {
     "eyebrow": "Features",
@@ -359,7 +360,8 @@
         "quote": "My size wasn't available",
         "action": "They moved stock by each branch's demand and added two fitting rooms."
       }
-    }
+    },
+    "nav": "Examples"
   },
   "badge": {
     "eyebrow": "The Satis badge",
