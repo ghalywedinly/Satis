@@ -109,6 +109,22 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(15, 169, 104, 0.45); }
     50% { box-shadow: 0 0 0 5px rgba(15, 169, 104, 0); }
   }
+  /* Product tour: the active tab fills while its screen is shown. */
+  --animate-tour-progress: tour-progress var(--tour-ms, 6500ms) linear forwards;
+  @keyframes tour-progress {
+    from { inline-size: 0; }
+    to { inline-size: 100%; }
+  }
+  --animate-tour-zoom: tour-zoom var(--tour-ms, 6500ms) ease-out forwards;
+  @keyframes tour-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.035); }
+  }
+  --animate-ping-ring: ping-ring 1.8s ease-out infinite;
+  @keyframes ping-ring {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(2.6); opacity: 0; }
+  }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }

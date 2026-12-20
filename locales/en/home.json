@@ -290,6 +290,34 @@
         "without": "An angry customer goes to your competitor",
         "with": "You reply and win them back with a coupon"
       }
+    },
+    "tour": {
+      "eyebrow": "See it working",
+      "title": "This is the real product, with a sample café's data",
+      "nav": "Product tour",
+      "live": "Sample data",
+      "pause": "Pause the tour",
+      "play": "Play the tour",
+      "screens": {
+        "dashboard": {
+          "title": "Dashboard",
+          "body": "Every branch's score at a glance",
+          "callout": "Your Satis Score, from every rating this month",
+          "alt": "The Satis dashboard for a sample café: Satis Score 4.1 out of 5, what customers rated, and what needs attention"
+        },
+        "inbox": {
+          "title": "Feedback",
+          "body": "Every answer the moment it arrives",
+          "callout": "A low rating reaches you within the hour",
+          "alt": "The Satis feedback inbox: new answers with their rating, sentiment, branch and comment"
+        },
+        "locations": {
+          "title": "Locations",
+          "body": "Which branch needs you today",
+          "callout": "The branch that needs you today",
+          "alt": "The Satis locations page: three branches ranked by rating, with the one that needs attention marked"
+        }
+      }
     }
   },
   "benefits": {

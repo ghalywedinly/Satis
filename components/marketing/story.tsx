@@ -21,6 +21,7 @@ import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { cn } from "@/lib/utils";
 import { CaseSlideshow } from "./case-slideshow";
+import { ProductTour } from "./product-tour";
 import { ScorePill } from "@/modules/score/components/score-pill";
 import { MIN_RATINGS } from "@/modules/score/definition";
 
@@ -121,6 +122,12 @@ export function Problem() {
 
 /* ───────── The solution: before and after ───────── */
 
+const TOUR = [
+  { key: "dashboard", spot: { x: 33, y: 34 } },
+  { key: "inbox", spot: { x: 40, y: 45 } },
+  { key: "locations", spot: { x: 58, y: 79 } },
+] as const;
+
 export function Solution() {
   const t = useTranslations("home.solution");
   const locale = useLocale() as Locale;
@@ -154,6 +161,25 @@ export function Solution() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="flex flex-col gap-6 border-t border-ink-700 pt-10">
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-bold text-zest">{t("tour.eyebrow")}</span>
+            <h3 className="font-sans text-2xl font-bold sm:text-3xl">{t("tour.title")}</h3>
+          </div>
+          <ProductTour
+            labels={{ nav: t("tour.nav"), live: t("tour.live"), pause: t("tour.pause"), play: t("tour.play") }}
+            screens={TOUR.map(({ key, spot }, i) => ({
+              key,
+              spot,
+              number: formatCount(locale, i + 1),
+              title: t(`tour.screens.${key}.title`),
+              body: t(`tour.screens.${key}.body`),
+              callout: t(`tour.screens.${key}.callout`),
+              alt: t(`tour.screens.${key}.alt`),
+              src: `/product/${key}-${locale}.webp`,
+            }))}
+          />
         </div>
       </div>
     </section>
