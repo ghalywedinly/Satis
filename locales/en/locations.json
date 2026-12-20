@@ -21,5 +21,56 @@
     "address": "Address"
   },
   "empty": "No locations yet.",
-  "readOnly": "You need the manager role or higher to change locations."
+  "readOnly": "You need the manager role or higher to change locations.",
+  "list": {
+    "summary": {
+      "label": "Location summary",
+      "active": "Active locations",
+      "cities": "Cities: {count}",
+      "citiesArchived": "Cities: {count} · archived: {archived}",
+      "responses": "Responses, last 30 days",
+      "vsPrevious": "{change} vs the previous 30 days",
+      "allBranches": "Across all locations",
+      "best": "Top rated",
+      "bestNote": "Rated {score} out of 5",
+      "attention": "Needs attention",
+      "attentionNote": "Rated {score} out of 5",
+      "none": "None",
+      "noneNote": "Every location is rated 4 or higher"
+    },
+    "filters": {
+      "city": "City",
+      "allCities": "All cities",
+      "sort": "Sort",
+      "sortBy": {
+        "rating": "Rating",
+        "responses": "Responses",
+        "name": "Name"
+      },
+      "search": "Search locations",
+      "noMatch": "No locations match your search."
+    },
+    "card": {
+      "rank": "Rank {rank}",
+      "score": "Satis Score · last 30 days",
+      "responses": "{count} responses",
+      "scale": "1 to 5 stars",
+      "noRatings": "No ratings in the last 30 days.",
+      "status": {
+        "good": "Doing well",
+        "ok": "Okay",
+        "low": "Needs attention",
+        "none": "No ratings"
+      },
+      "latest": "Latest comment · {when}",
+      "noComment": "No comments yet.",
+      "results": "Location results",
+      "qr": "QR codes",
+      "qrCount": "QR codes at this location: {count}",
+      "comments": "All comments",
+      "commentsFor": "All comments for {name}"
+    },
+    "archivedHint": "They don't collect new feedback, and their past results are kept.",
+    "archivedMeta": "Archived {date} · {count} past responses"
+  }
 }
