@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ListChecks, Megaphone, MessageSquareText, QrCode } from "lucide-react";
+import { ArrowLeft, Check, ListChecks, Megaphone, MessageSquareText, QrCode } from "lucide-react";
 import { ShareSurveyIllustration } from "@/components/brand/illustrations";
-import { SatisMark } from "@/components/brand/satis-mark";
+import { StarBlocks } from "@/components/brand/star-blocks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getProfile } from "@/lib/auth/session";
@@ -26,6 +25,7 @@ import { TrendPanel, type TrendSeries } from "@/modules/analytics/components/tre
 import { averageRating, csatRatio, delta, npsScore, relativeChange } from "@/modules/analytics/metrics";
 import { dashboardQuery, parseDashboardFilters, rangeFor, riyadhDate } from "@/modules/analytics/period";
 import { getAnalytics, getPublishedDefinition, getQuestionStats, getTrends, type DayCounts } from "@/modules/analytics/queries";
+import { StatusBadge } from "@/modules/feedback/components/badges";
 import { countUnread, getFilterOptions } from "@/modules/feedback/queries";
 import { CreateSurveyButton } from "@/modules/surveys/components/create-survey-button";
 
@@ -64,7 +64,20 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
   const range = rangeFor(filters);
   const supabase = await createSupabaseServerClient();
 
-  const [profile, t, surveyCount, options, analytics, trends, definition, questionStats, unread, openNegative] = await Promise.all([
+  const latestQuery = () => {
+    let q = supabase
+      .from("survey_responses")
+      .select("id, status, csat_score, rating_sentiment, comment_text, submitted_at, location:locations(name)")
+      .eq("organization_id", organizationId)
+      .eq("has_comment", true)
+      .gte("submitted_at", range.from.toISOString())
+      .lt("submitted_at", range.to.toISOString());
+    if (filters.location) q = q.eq("location_id", filters.location);
+    if (filters.survey) q = q.eq("survey_id", filters.survey);
+    return q.order("submitted_at", { ascending: false }).limit(4);
+  };
+
+  const [profile, t, surveyCount, options, analytics, trends, definition, questionStats, unread, openNegative, latest] = await Promise.all([
     getProfile(user.id),
     getTranslations({ locale, namespace: "dashboard" }),
     supabase
@@ -86,6 +99,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
       .eq("rating_sentiment", "negative")
       .neq("status", "resolved")
       .then((r) => r.count ?? 0),
+    latestQuery().then((r) => r.data ?? []),
   ]);
   captureServerEvent("dashboard_viewed", user.id, { locale, organization_id: organizationId, period: filters.period });
   const name = profile?.full_name?.split(" ")[0];
@@ -96,6 +110,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
       <div className="flex min-w-60 flex-1 flex-col gap-0.5">
         <p className="text-sm text-ink-500">{formatDate(locale, new Date().toISOString(), { weekday: "long", day: "numeric", month: "long" })}</p>
         <h1 className="font-sans text-3xl font-bold">{name ? t("head.hello", { name }) : t("head.helloNoName")}</h1>
+        <p className="text-ink-700">{t("head.subtitle", { period: t(`filters.periods.${filters.period}`) })}</p>
       </div>
       <Button asChild variant="outline">
         <Link href="/inbox">
@@ -156,6 +171,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
     );
   }
 
+  const count = (v: number) => formatCount(locale, v);
   // Inside Arabic sentences, numbers like "92%" stay left-to-right.
   const isolate = (text: string) => `⁦${text}⁩`;
   const one = (v: number) => formatNumber(locale, v, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -223,15 +239,25 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
   const status = (avg: number) => (avg >= 4.5 ? "good" : avg >= 4 ? "ok" : "low");
 
   // ───── Notes ─────
-  type Note = { tone: "ember" | "zest" | "mint"; text: string; cta?: string; href?: string };
+  // Each note leads with its number on a status-coloured tile: Ember needs attention, Zest is
+  // worth a look, Mint is good news.
+  type Note = { tone: "ember" | "zest" | "mint"; badge: string | null; text: string; cta?: string; href?: string };
   const notes: Note[] = [];
-  if (openNegative > 0) notes.push({ tone: "ember", text: t("notes.open", { count: formatCount(locale, openNegative) }), cta: t("notes.openCta"), href: "/inbox?sentiment=negative" });
-  if (hasPeak) notes.push({ tone: "ember", text: t("notes.peak", { day: dayName(peak.dow, "long"), time: timeName(peak.hour), count: formatCount(locale, peak.negative) }), cta: t("notes.peakCta"), href: "/inbox?sentiment=negative" });
+  if (openNegative > 0)
+    notes.push({ tone: "ember", badge: count(openNegative), text: t("notes.open", { count: count(openNegative) }), cta: t("notes.openCta"), href: "/inbox?sentiment=negative" });
   if (lowest && top && lowest.ratio < top.ratio)
-    notes.push({ tone: "zest", text: t("notes.lowest", { name: lowest.name, percent: isolate(pct(lowest.ratio)) }), cta: t("notes.lowestCta", { name: lowest.name }), href: `/dashboard${dashboardQuery({ ...filters, location: lowest.id })}` });
-  if (top && notes.length < 3) notes.push({ tone: "mint", text: t("notes.top", { name: top.name, percent: isolate(pct(top.ratio)) }), cta: t("notes.topCta"), href: `/inbox?location=${top.id}` });
-  if (notes.length === 0) notes.push({ tone: "mint", text: t("notes.allGood") });
-  const dot = { ember: "bg-ember", zest: "bg-zest", mint: "bg-mint" } as const;
+    notes.push({
+      tone: status(lowest.average) === "low" ? "ember" : "zest",
+      badge: one(lowest.average),
+      text: t("notes.lowest", { name: lowest.name, percent: isolate(pct(lowest.ratio)) }),
+      cta: t("notes.lowestCta", { name: lowest.name }),
+      href: `/dashboard${dashboardQuery({ ...filters, location: lowest.id })}`,
+    });
+  if (hasPeak)
+    notes.push({ tone: "zest", badge: count(peak.negative), text: t("notes.peak", { day: dayName(peak.dow, "long"), time: timeName(peak.hour), count: count(peak.negative) }), cta: t("notes.peakCta"), href: "/inbox?sentiment=negative" });
+  if (top && notes.length < 3) notes.push({ tone: "mint", badge: one(top.average), text: t("notes.top", { name: top.name, percent: isolate(pct(top.ratio)) }), cta: t("notes.topCta"), href: `/inbox?location=${top.id}` });
+  if (notes.length === 0) notes.push({ tone: "mint", badge: null, text: t("notes.allGood") });
+  const tile = { ember: "bg-ember", zest: "bg-zest", mint: "bg-mint" } as const;
 
   // ───── Metric cards and chart ─────
   const dayLabel = (day: string) => formatDate(locale, `${day}T12:00:00+03:00`, { day: "numeric", month: "short" });
@@ -255,7 +281,6 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
     const scale = niceScale(locale, values, bounds[0], bounds[1], format);
     return { key, label: t(`trend.labels.${key}`), value, delta: deltaValue, note, title: t(`trend.titles.${key}`), subtitle: t(`trend.subtitles.${key}`), points, ...scale };
   };
-  const count = (v: number) => formatCount(locale, v);
   const series: TrendSeries[] = [
     seriesFor(
       "csat",
@@ -302,11 +327,77 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
     return { key, label: t(`charts.${key}`), share, value: pct(share) };
   });
 
-  const sectionTitle = (title: string, subtitle?: string) => (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-      <h2 className="flex-1 font-sans text-base font-bold">{title}</h2>
-      {subtitle && <p className="text-xs text-ink-500">{subtitle}</p>}
+  const sectionTitle = (title: string, subtitle?: string, action?: React.ReactNode) => (
+    <div className="flex flex-wrap items-start gap-x-3 gap-y-0.5">
+      <div className="flex min-w-40 flex-1 flex-col gap-0.5">
+        <h2 className="font-sans text-base font-semibold">{title}</h2>
+        {subtitle && <p className="text-xs text-ink-500">{subtitle}</p>}
+      </div>
+      {action}
     </div>
+  );
+  const chip = { good: "bg-mint-50 text-mint-700", ok: "bg-zest-50 text-ink-800", low: "bg-ember-50 text-ember-700" } as const;
+  const bar = { good: "bg-mint", ok: "bg-zest", low: "bg-ember" } as const;
+
+  // Keyed: it is handed to a client component and rendered next to the chart.
+  const branchRanking = (
+    <div key="branches" className="flex min-w-0 flex-col gap-4">
+      <section className="flex flex-col gap-2 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
+        {sectionTitle(t("branches.title"), t("branches.subtitle"))}
+        {branches.length === 0 ? (
+          <p className="text-sm text-ink-500">{analytics.locations.length === 0 ? t("locations.empty") : t("branches.noRatings")}</p>
+        ) : (
+          <ul className="flex flex-col">
+            {branches.map((b, i) => {
+              const s = status(b.average);
+              return (
+                <li key={b.id}>
+                  <Link
+                    href={`/dashboard${dashboardQuery({ ...filters, location: b.id })}`}
+                    className="grid grid-cols-[1.75rem_minmax(0,1fr)_3.5rem] items-center gap-3 rounded-control border-t border-ink-100 px-1 py-3.5 outline-none hover:bg-ink-50 focus-visible:shadow-focus"
+                  >
+                    <span aria-hidden className="font-display text-lg font-extrabold text-ink-400 tabular">
+                      {formatCount(locale, i + 1)}
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-2">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="truncate text-sm font-semibold">{b.name}</span>
+                        <span className={cn("rounded-sm px-2 py-0.5 text-xs font-semibold", chip[s])}>{t(`branches.status.${s}`)}</span>
+                      </span>
+                      <span aria-hidden className="h-2 overflow-hidden rounded-full bg-ink-50">
+                        <span className={cn("block h-full rounded-full", bar[s])} style={{ width: `${Math.round((b.average / 5) * 100)}%` }} />
+                      </span>
+                      <span className="text-xs text-ink-500">{t("branches.meta", { percent: isolate(pct(b.ratio)), count: count(b.csatCount) })}</span>
+                    </span>
+                    <span className="text-end font-display text-2xl font-extrabold tracking-tight tabular">{one(b.average)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+    </div>
+  );
+
+  const busyCard = (
+    <section className="flex min-w-0 flex-col gap-4 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
+      {sectionTitle(t("busy.title"), t("busy.subtitle"))}
+      {busy.length === 0 ? (
+        <p className="text-sm text-ink-500">{t("busy.empty")}</p>
+      ) : (
+        <>
+          <BusyHours
+            rows={busyRows}
+            hours={hours.map((h) => formatNumber(locale, h % 12 === 0 ? 12 : h % 12))}
+            summary={hasPeak ? t("busy.summary", { day: dayName(peak.dow, "long"), time: timeName(peak.hour) }) : t("busy.summaryNone")}
+            legend={{ less: t("busy.less"), more: t("busy.more"), none: t("busy.none") }}
+          />
+          <p className="text-sm font-semibold">{hasPeak ? t("busy.summary", { day: dayName(peak.dow, "long"), time: timeName(peak.hour) }) : t("busy.summaryNone")}</p>
+        </>
+      )}
+    </section>
   );
 
   return (
@@ -314,7 +405,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
       {head}
       {filterBar}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <ScoreHero
           score={average}
           distribution={distribution}
@@ -332,25 +423,23 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
             linkHref: "/surveys",
           }}
         />
-        <section className="flex flex-col gap-1 rounded-card border border-ink-100 bg-white p-5">
-          <div className="flex items-center gap-2.5 pb-2">
-            <span aria-hidden className="flex size-8 items-center justify-center rounded-control bg-zest">
-              <SatisMark tone="ink" className="h-3.5" />
-            </span>
-            <span className="flex flex-col">
-              <h2 className="font-sans text-base font-bold">{t("notes.title")}</h2>
-              <span className="text-xs text-ink-500">{t("notes.subtitle", { count: count(totals.responses) })}</span>
-            </span>
-          </div>
-          <ul className="flex flex-col">
+        <section className="flex flex-col rounded-card border border-ink-100 bg-white p-5 sm:p-6">
+          {sectionTitle(t("notes.title"), t("notes.subtitle", { count: count(totals.responses) }))}
+          <ul className="mt-3 flex flex-col">
             {notes.slice(0, 3).map((note) => (
-              <li key={note.text} className="flex gap-3 border-t border-ink-100 py-3">
-                <span aria-hidden className={cn("mt-1.5 size-2.5 shrink-0 rounded-[3px]", dot[note.tone])} />
+              <li key={note.text} className="flex gap-3.5 border-t border-ink-100 py-4">
+                <span aria-hidden className={cn("flex size-9 shrink-0 items-center justify-center rounded-control font-display text-sm font-extrabold text-ink tabular", tile[note.tone])}>
+                  {note.badge ?? <Check strokeWidth={2.25} className="size-4" />}
+                </span>
                 <span className="flex flex-col items-start gap-1.5 text-sm leading-relaxed">
-                  {note.text}
+                  <span className="font-medium">{note.text}</span>
                   {note.cta && note.href && (
-                    <Link href={note.href} className="rounded-sm font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus">
+                    <Link
+                      href={note.href}
+                      className="inline-flex items-center gap-1 rounded-sm font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus"
+                    >
                       {note.cta}
+                      <ArrowLeft aria-hidden strokeWidth={1.75} className="size-3.5 ltr:rotate-180" />
                     </Link>
                   )}
                 </span>
@@ -360,89 +449,51 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
         </section>
       </div>
 
-      <TrendPanel series={series} labels={{ current: t("trend.current"), previous: t("trend.previous"), tablist: t("trend.tablist"), day: t("trend.day") }} />
+      <TrendPanel
+        series={series}
+        labels={{ current: t("trend.current"), previous: t("trend.previous"), tablist: t("trend.tablist"), day: t("trend.day") }}
+        aside={branchRanking}
+      />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <section className="flex flex-col gap-4 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
-          {sectionTitle(t("busy.title"), t("busy.subtitle"))}
-          {busy.length === 0 ? (
-            <p className="text-sm text-ink-500">{t("busy.empty")}</p>
-          ) : (
-            <BusyHours
-              rows={busyRows}
-              hours={hours.map((h) => formatNumber(locale, h % 12 === 0 ? 12 : h % 12))}
-              summary={hasPeak ? t("busy.summary", { day: dayName(peak.dow, "long"), time: timeName(peak.hour) }) : t("busy.summaryNone")}
-              legend={{ less: t("busy.less"), more: t("busy.more"), none: t("busy.none") }}
-            />
+      <AiInsightsSection locale={locale} organizationId={organizationId} filters={filters} range={range} canAnalyze={canManage} aside={busyCard} />
+
+      <div className={cn("grid gap-4", latest.length > 0 && "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start")}>
+        {latest.length > 0 && (
+        <section className="flex min-w-0 flex-col gap-2 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
+          {sectionTitle(
+            t("latest.title"),
+            undefined,
+            <Link href="/inbox" className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus">
+              {t("latest.all")}
+              <ArrowLeft aria-hidden strokeWidth={1.75} className="size-3.5 ltr:rotate-180" />
+            </Link>,
           )}
+          <ul className="flex flex-col">
+            {latest.map((r) => (
+              <li key={r.id}>
+                <Link href={`/inbox/${r.id}`} className="flex flex-col gap-2 rounded-control border-t border-ink-100 px-1 py-4 outline-none hover:bg-ink-50 focus-visible:shadow-focus">
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                    {r.csat_score !== null && (
+                      <span role="img" aria-label={t("score.stars", { score: count(r.csat_score) })}>
+                        <StarBlocks score={r.csat_score} size="sm" />
+                      </span>
+                    )}
+                    <span className="flex-1 text-xs text-ink-500">
+                      {[r.location?.name, formatDate(locale, r.submitted_at, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })].filter(Boolean).join(" · ")}
+                    </span>
+                    <StatusBadge status={r.status} />
+                  </span>
+                  <span dir="auto" className="line-clamp-2 text-start leading-relaxed">
+                    {r.comment_text}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        {top ? (
-          <section className="relative isolate flex min-h-80 flex-col items-start gap-3 overflow-hidden rounded-card bg-zest p-6 text-ink">
-            <span className="text-sm font-bold">{t("top.eyebrow")}</span>
-            <span className="max-w-[62%] font-sans text-3xl leading-snug font-bold">{top.name}</span>
-            <span className="flex items-center gap-2">
-              <span className="font-display text-4xl font-extrabold tracking-tight tabular">{one(top.average)}</span>
-              <span className="font-display text-lg font-bold">{t("score.outOf")}</span>
-            </span>
-            <span className="max-w-[60%] text-sm">{t("top.detail", { percent: isolate(pct(top.ratio)), count: count(top.csatCount) })}</span>
-            <Button asChild className="relative z-10 mt-auto bg-ink text-white hover:bg-ink-700">
-              <Link href={`/inbox?location=${top.id}`}>{t("top.cta")}</Link>
-            </Button>
-            <Image
-              src="/characters/associate.png"
-              alt=""
-              width={1177}
-              height={1337}
-              sizes="200px"
-              className="pointer-events-none absolute -end-6 -bottom-8 h-56 w-auto drop-shadow-[10px_10px_0_#0B0D12]"
-            />
-          </section>
-        ) : (
-          <section className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-6">
-            {sectionTitle(t("top.eyebrow"))}
-            <p className="text-sm text-ink-500">{t("branches.noRatings")}</p>
-          </section>
         )}
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <section className="flex flex-col gap-2 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
-          {sectionTitle(t("branches.title"), t("branches.subtitle"))}
-          {branches.length === 0 ? (
-            <p className="text-sm text-ink-500">{analytics.locations.length === 0 ? t("locations.empty") : t("branches.noRatings")}</p>
-          ) : (
-            <ul className="flex flex-col">
-              {branches.map((b) => {
-                const s = status(b.average);
-                return (
-                  <li key={b.id}>
-                    <Link
-                      href={`/dashboard${dashboardQuery({ ...filters, location: b.id })}`}
-                      className="grid grid-cols-[minmax(0,1fr)_7rem_2.5rem] items-center gap-3 rounded-control border-t border-ink-100 px-2 py-3 outline-none hover:bg-ink-50 focus-visible:shadow-focus sm:grid-cols-[minmax(0,1fr)_10rem_2.5rem]"
-                    >
-                      <span className="flex min-w-0 flex-col">
-                        <span className="truncate text-sm font-semibold">{b.name}</span>
-                        <span className="text-xs text-ink-500">
-                          <span className={cn("font-semibold", s === "good" ? "text-mint-700" : s === "ok" ? "text-ink-700" : "text-ember-700")}>{t(`branches.status.${s}`)}</span>
-                          {" · "}
-                          {t("branches.meta", { percent: isolate(pct(b.ratio)), count: count(b.csatCount) })}
-                        </span>
-                      </span>
-                      <span aria-hidden className="h-2 overflow-hidden rounded-full bg-ink-50">
-                        <span className={cn("block h-full rounded-full", s === "good" ? "bg-mint" : s === "ok" ? "bg-zest" : "bg-ember")} style={{ width: `${Math.round((b.average / 5) * 100)}%` }} />
-                      </span>
-                      <span className="text-end font-display text-base font-extrabold tabular">{one(b.average)}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-
-        <section className="flex flex-col gap-4 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 font-sans text-base font-bold">
+        <section className="flex min-w-0 flex-col gap-4 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 font-sans text-base font-semibold">
             <Megaphone aria-hidden strokeWidth={1.75} className="size-4 text-ink-500" />
             {t("charts.npsBreakdown")}
           </h2>
@@ -450,10 +501,8 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
         </section>
       </div>
 
-      <AiInsightsSection locale={locale} organizationId={organizationId} filters={filters} range={range} canAnalyze={canManage} />
-
       <Card className="gap-4 px-6">
-        <h2 className="flex items-center gap-2 font-sans text-base font-bold">
+        <h2 className="flex items-center gap-2 font-sans text-base font-semibold">
           <ListChecks aria-hidden strokeWidth={1.75} className="size-4 text-ink-500" />
           {t("questions.title")}
         </h2>

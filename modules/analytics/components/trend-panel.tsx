@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
+import { smoothSeries } from "../smooth";
 
 /** One day of one metric. Labels arrive pre-formatted from the server (Western digits). */
 export type TrendPoint = { dayLabel: string; current: number | null; previous: number | null; currentLabel: string; previousLabel: string };
@@ -41,7 +42,7 @@ function Sparkline({ values, good }: { values: (number | null)[]; good: boolean 
   });
   return (
     <svg aria-hidden viewBox="0 0 96 32" className="hidden h-8 w-24 shrink-0 sm:block">
-      <path d={d} fill="none" className={good === false ? "stroke-ember" : "stroke-mint"} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" className={good === false ? "stroke-ember" : "stroke-ultramarine"} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -51,7 +52,7 @@ function Sparkline({ values, good }: { values: (number | null)[]; good: boolean 
  * previous period as a dashed line. Time runs in the reading direction. Hover or tap a day
  * for both values; a table with every value is always available to screen readers.
  */
-export function TrendPanel({ series, labels }: { series: TrendSeries[]; labels: Labels }) {
+export function TrendPanel({ series, labels, aside }: { series: TrendSeries[]; labels: Labels; /** Shown beside the chart on wide screens (the branch ranking). */ aside?: React.ReactNode }) {
   const rtl = useLocale() === "ar";
   const [selected, setSelected] = useState(series[0]?.key);
   const [active, setActive] = useState<number | null>(null);
@@ -84,8 +85,8 @@ export function TrendPanel({ series, labels }: { series: TrendSeries[]; labels: 
 
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label={labels.tablist} className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        {series.map((m) => {
+      <div role="tablist" aria-label={labels.tablist} className="grid grid-cols-2 overflow-hidden rounded-card border border-ink-100 bg-white xl:grid-cols-4">
+        {series.map((m, i) => {
           const on = m.key === s.key;
           return (
             <button
@@ -100,37 +101,35 @@ export function TrendPanel({ series, labels }: { series: TrendSeries[]; labels: 
                 setActive(null);
               }}
               className={cn(
-                "flex flex-col gap-2 rounded-card bg-white p-4 text-start outline-none transition-[border-color] duration-[140ms] ease-[var(--ease-standard)] focus-visible:shadow-focus active:translate-y-px",
-                on ? "border-2 border-ink" : "m-px border border-ink-100 hover:border-ink-200",
+                "relative flex flex-col gap-2 border-ink-100 p-5 text-start outline-none transition-colors duration-[140ms] ease-[var(--ease-standard)] focus-visible:z-10 focus-visible:shadow-focus sm:px-6",
+                // Hairlines between the four numbers: one strip, not four cards.
+                i % 2 === 1 && "border-s",
+                i >= 2 && "border-t xl:border-t-0",
+                i === 2 && "xl:border-s",
+                on ? "bg-ultra-50/60" : "hover:bg-ink-50",
               )}
             >
-              <span className="flex w-full items-center gap-2 text-sm text-ink-500">
-                <span className="flex-1">{m.label}</span>
-                {m.delta && (
-                  <span
-                    className={cn(
-                      "rounded-sm px-1.5 py-0.5 text-xs font-bold whitespace-nowrap",
-                      m.delta.good === null ? "bg-ink-50 text-ink-600" : m.delta.good ? "bg-mint-50 text-mint-700" : "bg-ember-50 text-ember-700",
-                    )}
-                  >
-                    {m.delta.text}
-                  </span>
-                )}
-              </span>
+              {on && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-ultramarine" />}
+              <span className={cn("text-sm font-medium", on ? "text-ultra-700" : "text-ink-500")}>{m.label}</span>
               <span className="flex w-full items-end gap-3">
-                <span className="flex-1 font-display text-2xl leading-tight font-extrabold tracking-tight tabular sm:text-3xl">{m.value}</span>
-                <Sparkline values={m.points.map((p) => p.current)} good={m.delta?.good ?? null} />
+                <span className="flex-1 font-display text-3xl leading-none font-extrabold tracking-tight tabular sm:text-4xl">{m.value}</span>
+                <Sparkline values={smoothSeries(m.points.map((p) => p.current))} good={m.delta?.good ?? null} />
               </span>
-              <span className="text-xs text-ink-500">{m.note}</span>
+              <span className="text-xs text-ink-500">
+                {m.delta && <span className={cn("font-semibold", m.delta.good === null ? "text-ink-600" : m.delta.good ? "text-mint-700" : "text-ember-700")}>{m.delta.text}</span>}
+                {m.delta && " · "}
+                {m.note}
+              </span>
             </button>
           );
         })}
       </div>
 
-      <section id="trend-panel" role="tabpanel" aria-labelledby="trend-panel-title" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
+      <div className={cn("grid gap-4", aside && "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start")}>
+      <section id="trend-panel" role="tabpanel" aria-labelledby="trend-panel-title" className="flex min-w-0 flex-col gap-3 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="flex min-w-48 flex-1 flex-col gap-0.5">
-            <h2 id="trend-panel-title" className="font-sans text-base font-bold">{s.title}</h2>
+            <h2 id="trend-panel-title" className="font-sans text-base font-semibold">{s.title}</h2>
             <p className="text-xs text-ink-500">{s.subtitle}</p>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs text-ink-600">
@@ -197,8 +196,8 @@ export function TrendPanel({ series, labels }: { series: TrendSeries[]; labels: 
         </div>
         <div aria-hidden className="flex ps-14 text-xs text-ink-500">
           {s.points.map((p, i) => (
-            <span key={i} className="flex-1 truncate text-center">
-              {i % labelEvery === 0 || i === n - 1 ? p.dayLabel : ""}
+            <span key={i} className="relative h-4 flex-1">
+              {(i % labelEvery === 0 || i === n - 1) && <span className="absolute start-1/2 -translate-x-1/2 whitespace-nowrap rtl:translate-x-1/2">{p.dayLabel}</span>}
             </span>
           ))}
         </div>
@@ -222,6 +221,8 @@ export function TrendPanel({ series, labels }: { series: TrendSeries[]; labels: 
           </tbody>
         </table>
       </section>
+      {aside}
+      </div>
     </div>
   );
 }

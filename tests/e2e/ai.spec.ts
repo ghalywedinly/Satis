@@ -32,7 +32,7 @@ test.describe("AI analysis", () => {
     await expect(insights).toContainText("من 3 تعليقًا محللًا");
     await expect(insights.getByText("مبنية على هذه التعليقات")).toBeVisible();
     await expect(insights.getByRole("link", { name: /افتح التعليق/ }).first()).toBeVisible();
-    const themes = insights.locator("div", { hasText: "ما يتحدث عنه العملاء" }).last();
+    const themes = insights;
     await expect(themes).toContainText("السرعة والانتظار");
     await expect(themes).toContainText("النظافة");
     await expect(insights).not.toContainText("تعليقات بانتظار التحليل");
