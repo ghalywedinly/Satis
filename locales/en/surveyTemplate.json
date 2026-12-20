@@ -11,5 +11,34 @@
   },
   "nps": "How likely are you to recommend us to a friend?",
   "comment": "Is there anything else you'd like to tell us?",
-  "thankYou": "Thanks for your feedback! It helps us make every visit better."
+  "thankYou": "Thanks for your feedback! It helps us make every visit better.",
+  "delivery": {
+    "name": "Orders and delivery survey",
+    "rating": "How was your order?",
+    "onTime": "Did your order arrive on time?",
+    "yes": "Yes",
+    "no": "No, it was late",
+    "improve": "What could be better?",
+    "options": {
+      "time": "Delivery time",
+      "temperature": "Food temperature",
+      "packaging": "Packaging",
+      "accuracy": "Order accuracy"
+    },
+    "comment": "Is there anything else you'd like to tell us?"
+  },
+  "npsOnly": {
+    "name": "Recommendation survey",
+    "nps": "How likely are you to recommend us to a friend?",
+    "reason": "What's the main reason for your score?"
+  },
+  "product": {
+    "name": "New product feedback",
+    "rating": "How would you rate the new product?",
+    "again": "Would you order it again?",
+    "yes": "Yes",
+    "maybe": "Maybe",
+    "no": "No",
+    "comment": "What should we improve about it?"
+  }
 }
