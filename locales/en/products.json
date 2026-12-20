@@ -1,0 +1,223 @@
+{
+  "menu": {
+    "label": "Product",
+    "open": "Show product categories",
+    "all": "See all products",
+    "storesAll": "All stores",
+    "footer": "Who it's for"
+  },
+  "metaTitle": "Satis for every kind of business",
+  "metaDescription": "Customer satisfaction surveys for stores, online shops and apps, in Arabic and English.",
+  "overview": {
+    "eyebrow": "Product",
+    "title": "One platform for every place your customers meet you",
+    "body": "In a branch, on your website or inside your app, Satis asks at the right moment and shows you what to fix first."
+  },
+  "momentsTitle": "Where your customers rate you",
+  "cta": "Book a meeting",
+  "pricing": "See pricing",
+  "back": "All products",
+  "industriesTitle": "Built for every kind of store",
+  "items": {
+    "stores": {
+      "name": "Stores",
+      "short": "Branches, counters and visits",
+      "title": "Hear from every customer who walks in",
+      "body": "A QR code on the table, the counter or the receipt. Customers rate their visit in seconds, and you see every branch side by side.",
+      "moments": [
+        {
+          "title": "At the table or counter",
+          "body": "A code in plain sight, so rating takes ten seconds before they leave."
+        },
+        {
+          "title": "On the receipt",
+          "body": "Each receipt links to the branch it came from."
+        },
+        {
+          "title": "After the visit",
+          "body": "Send a short survey by WhatsApp or text once the visit ends."
+        }
+      ]
+    },
+    "restaurants": {
+      "name": "Restaurants and cafés",
+      "short": "Food, service and wait time",
+      "title": "Know how every table felt about the meal",
+      "body": "See ratings for food, service and waiting time by branch and by hour, and catch a bad evening before it becomes a public review.",
+      "moments": [
+        {
+          "title": "On the table",
+          "body": "Diners scan while they wait for the bill."
+        },
+        {
+          "title": "With delivery and takeaway",
+          "body": "A code on the bag asks how the order arrived."
+        },
+        {
+          "title": "At peak hours",
+          "body": "See which hours drag the rating down and staff up for them."
+        }
+      ]
+    },
+    "retail": {
+      "name": "Retail",
+      "short": "Staff, stock and checkout",
+      "title": "Find out why shoppers leave without buying",
+      "body": "Hear about missing sizes, long queues and helpful staff from the shoppers themselves, and compare every branch.",
+      "moments": [
+        {
+          "title": "At the checkout",
+          "body": "A code by the till asks how the visit went."
+        },
+        {
+          "title": "In the fitting room",
+          "body": "Learn what shoppers could not find."
+        },
+        {
+          "title": "On the receipt",
+          "body": "Each receipt points to its branch and its team."
+        }
+      ]
+    },
+    "hotels": {
+      "name": "Hotels and resorts",
+      "short": "Stay, rooms and guest service",
+      "title": "Fix a guest's stay while they're still with you",
+      "body": "Short surveys during and after the stay tell you about rooms, cleaning and service, so the front desk can act before check-out.",
+      "moments": [
+        {
+          "title": "In the room",
+          "body": "A card with a code invites guests to rate their room."
+        },
+        {
+          "title": "At check-out",
+          "body": "Ask how the whole stay went, in their language."
+        },
+        {
+          "title": "At the restaurant and pool",
+          "body": "Rate every service on its own, not just the stay."
+        }
+      ]
+    },
+    "clinics": {
+      "name": "Clinics and medical services",
+      "short": "Patients, reception and waiting",
+      "title": "Understand the patient experience beyond the treatment",
+      "body": "Patients rate reception, waiting time and how clearly things were explained, so you know why they don't come back.",
+      "moments": [
+        {
+          "title": "In the waiting area",
+          "body": "A code at reception asks about booking and waiting."
+        },
+        {
+          "title": "After the appointment",
+          "body": "A message asks how the visit went, with no personal data needed."
+        },
+        {
+          "title": "For every doctor and branch",
+          "body": "Compare satisfaction across clinics and teams."
+        }
+      ]
+    },
+    "carServices": {
+      "name": "Car services",
+      "short": "Workshops, car washes and rentals",
+      "title": "Make sure every car leaves with a happy driver",
+      "body": "From maintenance to car washes and rentals, hear how the service, the price and the waiting time felt.",
+      "moments": [
+        {
+          "title": "At handover",
+          "body": "A code on the invoice when the car is returned."
+        },
+        {
+          "title": "In the waiting lounge",
+          "body": "Ask about the wait while customers are still there."
+        },
+        {
+          "title": "After the service",
+          "body": "A short message a day later catches problems on the road."
+        }
+      ]
+    },
+    "salons": {
+      "name": "Salons and spas",
+      "short": "Stylists, treatments and comfort",
+      "title": "Turn every appointment into the next booking",
+      "body": "Clients rate their stylist, the treatment and the place, and you reward them with a coupon for their next visit.",
+      "moments": [
+        {
+          "title": "At the mirror",
+          "body": "A code at the station when the service ends."
+        },
+        {
+          "title": "For each specialist",
+          "body": "See ratings per stylist or therapist."
+        },
+        {
+          "title": "With a reward",
+          "body": "Thank clients with a discount for their next visit."
+        }
+      ]
+    },
+    "entertainment": {
+      "name": "Entertainment centres",
+      "short": "Rides, events and family outings",
+      "title": "Know what made the day fun, and what didn't",
+      "body": "Families rate rides, cleanliness, queues and staff, so every weekend is better than the last.",
+      "moments": [
+        {
+          "title": "At the exit",
+          "body": "A code by the gate asks how the day went."
+        },
+        {
+          "title": "At each ride or zone",
+          "body": "Find the queue or zone that spoils the visit."
+        },
+        {
+          "title": "On the ticket",
+          "body": "The ticket links to a short survey after the visit."
+        }
+      ]
+    },
+    "ecommerce": {
+      "name": "E-commerce",
+      "short": "Checkout, delivery and returns",
+      "title": "Hear from shoppers after checkout and delivery",
+      "body": "Ask at the right moment of the order, from checkout to delivery, and see which products, carriers or cities need attention.",
+      "moments": [
+        {
+          "title": "After checkout",
+          "body": "A short question on the thank-you page."
+        },
+        {
+          "title": "When the order arrives",
+          "body": "A message after delivery asks about speed and packaging."
+        },
+        {
+          "title": "After a return",
+          "body": "Learn why the product came back."
+        }
+      ]
+    },
+    "software": {
+      "name": "Software and apps",
+      "short": "In-app surveys, NPS and feedback",
+      "title": "Measure how users feel, inside your product",
+      "body": "Show a short survey inside your web or mobile app, track NPS and satisfaction by feature, and see what users ask for.",
+      "moments": [
+        {
+          "title": "Inside the app",
+          "body": "A small widget asks at the right moment, without leaving the screen."
+        },
+        {
+          "title": "After a key action",
+          "body": "Ask once a user finishes onboarding or uses a feature."
+        },
+        {
+          "title": "Over time",
+          "body": "Track NPS month by month, by plan and by platform."
+        }
+      ]
+    }
+  }
+}

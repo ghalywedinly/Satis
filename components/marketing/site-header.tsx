@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { cn } from "@/lib/utils";
+import { ProductMenu } from "./product-menu";
 
 /** Sticky white marketing header. Gains a hairline border once the page scrolls. */
 export function SiteHeader() {
@@ -34,11 +35,12 @@ export function SiteHeader() {
 
   return (
     <header className={cn("sticky top-0 z-40 bg-white transition-[border-color] duration-[140ms]", scrolled ? "border-b border-ink-100" : "border-b border-transparent")}>
-      <div className="mx-auto flex w-full max-w-[1288px] items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <div className="relative mx-auto flex w-full max-w-[1288px] items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <Link href="/" aria-label={t("home")} className="shrink-0 rounded-control outline-none focus-visible:shadow-focus">
           <SatisLogo size={24} tone="zest-ink" locale={locale} />
         </Link>
-        <nav aria-label={t("label")} className="hidden items-center gap-7 text-[15px] lg:flex">
+        <nav aria-label={t("label")} className="hidden items-center gap-5 text-[15px] whitespace-nowrap lg:flex xl:gap-7">
+          <ProductMenu />
           {links.map((link) => {
             const active = link.href === pathname;
             return (

@@ -1,0 +1,50 @@
+import {
+  AppWindow,
+  BedDouble,
+  Car,
+  FerrisWheel,
+  Scissors,
+  ShoppingBag,
+  ShoppingCart,
+  Stethoscope,
+  Store,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
+
+/** Keys of `products.items` in locales/*\/products.json. */
+export type ProductKey =
+  | "stores"
+  | "restaurants"
+  | "retail"
+  | "hotels"
+  | "clinics"
+  | "carServices"
+  | "salons"
+  | "entertainment"
+  | "ecommerce"
+  | "software";
+
+export type ProductItem = { key: ProductKey; slug: string; Icon: LucideIcon; tone: string };
+
+/** Kinds of store, shown under Stores in the menu and on the Stores page. */
+export const STORE_TYPES: ProductItem[] = [
+  { key: "restaurants", slug: "restaurants-cafes", Icon: UtensilsCrossed, tone: "bg-zest text-ink" },
+  { key: "retail", slug: "retail", Icon: ShoppingBag, tone: "bg-ember text-ink" },
+  { key: "hotels", slug: "hotels-resorts", Icon: BedDouble, tone: "bg-mint text-ink" },
+  { key: "clinics", slug: "clinics", Icon: Stethoscope, tone: "bg-ultramarine text-white" },
+  { key: "carServices", slug: "car-services", Icon: Car, tone: "bg-zest text-ink" },
+  { key: "salons", slug: "salons-spas", Icon: Scissors, tone: "bg-ember text-ink" },
+  { key: "entertainment", slug: "entertainment-centres", Icon: FerrisWheel, tone: "bg-mint text-ink" },
+];
+
+/** The three product categories, in menu order. */
+export const CATEGORIES: (ProductItem & { children?: ProductItem[] })[] = [
+  { key: "stores", slug: "stores", Icon: Store, tone: "bg-zest text-ink", children: STORE_TYPES },
+  { key: "ecommerce", slug: "ecommerce", Icon: ShoppingCart, tone: "bg-ember text-ink" },
+  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white" },
+];
+
+export const ALL_PRODUCTS: ProductItem[] = [...CATEGORIES, ...STORE_TYPES];
+
+export const productBySlug = (slug: string) => ALL_PRODUCTS.find((p) => p.slug === slug);

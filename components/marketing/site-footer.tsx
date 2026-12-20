@@ -3,10 +3,12 @@ import { SatisLogo, SatisMark } from "@/components/brand/satis-mark";
 import { formatNumber } from "@/lib/i18n/format";
 import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
+import { CATEGORIES } from "./products";
 
 /** Ink footer for the public site: tagline, links and a large quiet S-mark in the corner. */
 export function SiteFooter() {
   const t = useTranslations("home");
+  const tp = useTranslations("products");
   const locale = useLocale() as Locale;
   const link = "rounded-xs text-ink-300 outline-none transition-colors hover:text-white focus-visible:shadow-focus";
   return (
@@ -36,6 +38,17 @@ export function SiteFooter() {
             </Link>
             <Link href="/blog" className={link}>
               {t("nav.blog")}
+            </Link>
+          </nav>
+          <nav aria-label={tp("menu.footer")} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">
+            <span className="font-semibold text-white">{tp("menu.footer")}</span>
+            {CATEGORIES.map((item) => (
+              <Link key={item.key} href={`/products/${item.slug}`} className={link}>
+                {tp(`items.${item.key}.name`)}
+              </Link>
+            ))}
+            <Link href="/products" className={link}>
+              {tp("menu.all")}
             </Link>
           </nav>
           <nav aria-label={t("footer.account")} className="flex flex-[1_1_140px] flex-col gap-3 text-[15px]">

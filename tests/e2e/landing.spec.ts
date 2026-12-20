@@ -108,4 +108,30 @@ test.describe("landing page", () => {
       "899",
     );
   });
+  test("product menu opens on hover and leads to each product page", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Phones reach product pages from the footer; the header menu is for wide screens.");
+    await page.goto("/en");
+    await page.getByRole("button", { name: "Product" }).hover();
+    const menu = page.locator("#product-menu");
+    await expect(menu).toBeVisible();
+    for (const name of ["Stores", "E-commerce", "Software and apps", "Restaurants and cafés", "Retail", "Hotels and resorts", "Clinics and medical services", "Car services", "Salons and spas", "Entertainment centres"]) {
+      await expect(menu.getByRole("link", { name, exact: false }).first()).toBeVisible();
+    }
+    await menu.getByRole("link", { name: "Clinics and medical services" }).click();
+    await expect(page).toHaveURL(/\/en\/products\/clinics$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Understand the patient experience beyond the treatment");
+    await page.keyboard.press("Escape");
+
+    await page.goto("/products/stores");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("اسمع من كل عميل يدخل متجرك");
+    await expect(page.getByRole("link", { name: /الصالونات والسبا/ })).toBeVisible();
+  });
+
+  test("footer links to the product pages", async ({ page }) => {
+    await page.goto("/en");
+    const footer = page.getByRole("contentinfo");
+    await footer.getByRole("link", { name: "E-commerce" }).click();
+    await expect(page).toHaveURL(/\/en\/products\/ecommerce$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hear from shoppers after checkout and delivery");
+  });
 });
