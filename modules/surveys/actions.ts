@@ -13,7 +13,7 @@ import { getActiveMembership } from "@/lib/org/context";
 import { can } from "@/lib/permissions";
 import { dbErrorKey } from "@/lib/supabase/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { publishIssues, type PublishIssue, type SurveyDraft } from "./definition";
+import { publishIssues, SURVEY_TEMPLATES, type PublishIssue, type SurveyDraft, type SurveyTemplate } from "./definition";
 import { draftSchema } from "./schemas";
 import { ensureLinks } from "./links";
 import { buildTemplateDraft } from "./template";
@@ -27,11 +27,11 @@ async function authorize(locale: Locale) {
   return { user, organizationId: membership.organization.id, defaultLocale: membership.organization.default_locale };
 }
 
-/** Creates a survey from the ready-made template. Returns its id. */
-async function createFromTemplate(locale: Locale) {
+/** Creates a survey from a ready-made template. Returns its id. */
+async function createFromTemplate(locale: Locale, template: SurveyTemplate = "visit") {
   const auth = await authorize(locale);
   if (!auth) return { error: "forbidden" as const };
-  const draft = await buildTemplateDraft(auth.defaultLocale);
+  const draft = await buildTemplateDraft(auth.defaultLocale, template);
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("surveys")
@@ -51,8 +51,10 @@ async function createFromTemplate(locale: Locale) {
   return { surveyId: data.id, auth, supabase };
 }
 
-export async function createSurvey(locale: Locale): Promise<ErrorKey | null> {
-  const result = await createFromTemplate(locale);
+export async function createSurvey(locale: Locale, template: SurveyTemplate = "visit"): Promise<ErrorKey | null> {
+  const parsed = z.enum(SURVEY_TEMPLATES).safeParse(template);
+  if (!parsed.success) return "generic";
+  const result = await createFromTemplate(locale, parsed.data);
   if ("error" in result) return result.error ?? "generic";
   redirect(getPathname({ locale, href: `/surveys/${result.surveyId}` }));
 }

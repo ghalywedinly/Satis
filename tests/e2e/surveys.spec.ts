@@ -52,6 +52,22 @@ test.describe("surveys", () => {
     await c.context.close();
   });
 
+  test("the surveys page lists each survey and starts new ones from a template", async ({ page }) => {
+    await onboardWithSurvey(page, "/en", "Template Café");
+    await page.goto("/en/surveys");
+    await expect(page.getByRole("region", { name: "Survey summary" })).toContainText("Live surveys");
+    await expect(page.getByRole("article")).toHaveCount(1);
+    await expect(page.getByRole("link", { name: /^Results for / })).toBeVisible();
+
+    await page.getByRole("button", { name: "Start from template: Orders and delivery" }).click();
+    await expect(page).toHaveURL(/\/en\/surveys\/[0-9a-f-]{36}$/);
+    await expect(page.getByLabel("Survey name")).toHaveValue("Orders and delivery survey");
+
+    await page.goto("/en/surveys?status=draft");
+    await expect(page.getByRole("article")).toHaveCount(1);
+    await expect(page.getByRole("article")).toContainText("Ready to publish");
+  });
+
   test("build, preview, publish, share, pause and resume a survey", async ({ page, browser }) => {
     const url = await onboardWithSurvey(page, "/en", "Builder Café");
     await page.goto("/en/surveys");
@@ -130,7 +146,7 @@ test.describe("surveys", () => {
 
     // Meanwhile the owner publishes an edit.
     await page.goto("/en/surveys");
-    await page.locator("main ul a").first().click();
+    await page.getByRole("article").first().getByRole("link", { name: "Edit" }).click();
     await page.getByRole("button", { name: "Remove question 4" }).click();
     await page.getByRole("button", { name: "Publish changes" }).click();
     await expect(page.getByText("Survey published.")).toBeVisible();

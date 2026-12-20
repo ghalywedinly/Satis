@@ -1,7 +1,7 @@
 {
   "metaTitle": "Surveys",
   "title": "Surveys",
-  "subtitle": "Create a short survey, publish it, then put its QR code in your locations.",
+  "subtitle": "Short surveys your customers answer from the QR code in your branches.",
   "create": "Create survey",
   "empty": "No surveys yet. Create your first one in seconds from a ready-made template.",
   "readOnly": "You need the manager role or higher to change surveys.",
@@ -164,5 +164,63 @@
     "back": "Back",
     "scan": "Scan to share your feedback",
     "time": "Less than a minute"
+  },
+  "list": {
+    "summary": {
+      "label": "Survey summary",
+      "live": "Live surveys",
+      "liveNote": "Out of {count}",
+      "responses": "Responses, last 30 days",
+      "vsPrevious": "{change} vs the previous 30 days",
+      "allSurveys": "Across all surveys",
+      "rating": "Average rating",
+      "ratingNote": "Out of 5 · last 30 days",
+      "qr": "Working QR codes",
+      "qrNote": "Branches: {count}",
+      "qrMissing": "Missing: {count}"
+    },
+    "filters": {
+      "label": "Status",
+      "all": "All",
+      "search": "Search surveys",
+      "noMatch": "No surveys match your search."
+    },
+    "card": {
+      "languages": "Languages",
+      "edited": "Edited {date}",
+      "responses": "Responses, 30 days",
+      "rating": "Rating",
+      "qr": "QR codes",
+      "branches": "branches",
+      "edit": "Edit",
+      "share": "QR codes",
+      "results": "Results",
+      "resultsFor": "Results for {name}",
+      "unpublished": "You have unpublished changes. Customers still see the previous version.",
+      "reviewChanges": "Review and publish",
+      "draftTitle": "Before you publish",
+      "ready": "Ready to publish",
+      "steps": {
+        "questions": "Add questions",
+        "text": "Write every question in every language",
+        "options": "Complete the answer options"
+      },
+      "finish": "Finish survey",
+      "pausedSince": "Paused since {date}",
+      "pausedNote": "Your QR codes tell customers the survey isn't available right now.",
+      "resume": "Open survey"
+    },
+    "templates": {
+      "title": "Start from a template",
+      "subtitle": "Tested questions in Arabic and English. Change anything before you publish.",
+      "use": "Start from template: {name}",
+      "meta": "{count} questions · under a minute",
+      "names": {
+        "visit": "After the visit",
+        "delivery": "Orders and delivery",
+        "nps": "Recommendation (NPS)",
+        "product": "New product or menu"
+      }
+    }
   }
 }

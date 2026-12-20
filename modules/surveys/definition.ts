@@ -64,6 +64,10 @@ export const THEME_PRESETS = {
 } as const satisfies Record<string, SurveyTheme>;
 export type ThemePreset = keyof typeof THEME_PRESETS;
 
+/** Ready-made surveys a team can start from (modules/surveys/template.ts). */
+export const SURVEY_TEMPLATES = ["visit", "delivery", "nps", "product"] as const;
+export type SurveyTemplate = (typeof SURVEY_TEMPLATES)[number];
+
 /** The theme to render, filling gaps from older versions published before themes existed. */
 export const themeOf = (theme: Partial<SurveyTheme> | undefined): SurveyTheme => ({ ...DEFAULT_THEME, ...theme });
 
