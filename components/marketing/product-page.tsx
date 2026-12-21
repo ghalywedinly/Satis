@@ -44,21 +44,16 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
 /** Industry hero: the illustration fills the whole section and the text sits on its open side. */
 function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: string; title: string; body: string }) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink-50 xl:flex xl:min-h-[min(calc(100dvh-72px),760px)] xl:items-center">
-      <div className="mx-auto w-full max-w-[1240px] px-4 pt-12 pb-8 sm:px-6 sm:pt-16 xl:py-24">
-        <div className="xl:max-w-[40%]">
-          <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
+    <section className="px-3 sm:px-6">
+      <div className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-ink-50 sm:rounded-[40px] xl:flex xl:min-h-[min(calc(100dvh-96px),700px)] xl:items-center">
+        <div className="w-full px-6 pt-12 pb-8 sm:px-14 sm:pt-16 xl:py-20">
+          <div className="xl:max-w-[38%]">
+            <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
+          </div>
         </div>
-      </div>
-      <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-y-0 xl:start-[34%] xl:end-0 xl:-z-10 xl:w-auto xl:aspect-auto">
-        <Image
-          src={`/product/scenes/${item.slug}-hero.webp`}
-          alt=""
-          fill
-          sizes="(min-width: 1280px) 66vw, 100vw"
-          className="object-cover object-[78%_50%] rtl:-scale-x-100 xl:object-[100%_50%]"
-          priority
-        />
+        <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
+          <Image src={`/product/scenes/${item.slug}-hero.webp`} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className="object-cover object-[78%_50%] rtl:-scale-x-100 xl:object-[58%_50%]" priority />
+        </div>
       </div>
     </section>
   );
