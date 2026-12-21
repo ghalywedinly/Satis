@@ -37,6 +37,24 @@
           "title": "After the visit",
           "body": "Send a short survey by WhatsApp or text once the visit ends."
         }
+      ],
+      "features": [
+        {
+          "title": "One survey for every branch",
+          "body": "Codes on tables, counters and receipts, all managed from one place."
+        },
+        {
+          "title": "An alert for every manager",
+          "body": "Each branch manager hears about a low rating straight away."
+        },
+        {
+          "title": "Branches side by side",
+          "body": "See your best and weakest branches and what makes the difference."
+        },
+        {
+          "title": "A public Satis Score",
+          "body": "Show your score at the door and online to win new customers."
+        }
       ]
     },
     "restaurants": {
@@ -56,6 +74,24 @@
         {
           "title": "At peak hours",
           "body": "See which hours drag the rating down and staff up for them."
+        }
+      ],
+      "features": [
+        {
+          "title": "Questions for food, service and wait",
+          "body": "Ready-made restaurant questions in Arabic and English, so you can start the same day."
+        },
+        {
+          "title": "Alerts during the shift",
+          "body": "A low rating reaches the branch manager while the guest is still at the table."
+        },
+        {
+          "title": "Every branch and every hour",
+          "body": "Compare branches and see which hours pull the score down."
+        },
+        {
+          "title": "A score guests trust",
+          "body": "Show your Satis Score at the door and online to win new guests."
         }
       ]
     },
@@ -77,6 +113,24 @@
           "title": "On the receipt",
           "body": "Each receipt points to its branch and its team."
         }
+      ],
+      "features": [
+        {
+          "title": "At the till and on the receipt",
+          "body": "A code at checkout and on every receipt catches customers before they forget."
+        },
+        {
+          "title": "Alerts for the store manager",
+          "body": "Complaints about staff, stock or queues reach the right store straight away."
+        },
+        {
+          "title": "Stores and teams compared",
+          "body": "See which store, shift or department pulls the score down."
+        },
+        {
+          "title": "A score on your shopfront",
+          "body": "Show your Satis Score in store and online so new shoppers trust you."
+        }
       ]
     },
     "hotels": {
@@ -96,6 +150,24 @@
         {
           "title": "At the restaurant and pool",
           "body": "Rate every service on its own, not just the stay."
+        }
+      ],
+      "features": [
+        {
+          "title": "In the room and at the desk",
+          "body": "Guests rate the room, the stay and the staff from a code on the pillow or at check-out."
+        },
+        {
+          "title": "Fix it before they leave",
+          "body": "A low rating alerts reception while the guest is still in the hotel."
+        },
+        {
+          "title": "Every outlet in one view",
+          "body": "Rooms, restaurant, pool and spa each get their own score."
+        },
+        {
+          "title": "Ratings that bring bookings",
+          "body": "Show your Satis Score on your booking page."
         }
       ]
     },
@@ -117,6 +189,24 @@
           "title": "For every doctor and branch",
           "body": "Compare satisfaction across clinics and teams."
         }
+      ],
+      "features": [
+        {
+          "title": "Questions made for care",
+          "body": "Ask about waiting time, the doctor and reception in a calm, private way."
+        },
+        {
+          "title": "Quick follow-up",
+          "body": "An unhappy patient alerts the clinic manager so someone can call back the same day."
+        },
+        {
+          "title": "Each doctor and branch",
+          "body": "See ratings by doctor, department and branch."
+        },
+        {
+          "title": "Trust before the first visit",
+          "body": "Show your Satis Score so new patients choose you with confidence."
+        }
       ]
     },
     "carServices": {
@@ -136,6 +226,24 @@
         {
           "title": "After the service",
           "body": "A short message a day later catches problems on the road."
+        }
+      ],
+      "features": [
+        {
+          "title": "At handover and in the lounge",
+          "body": "Customers rate the work, the wait and the advice when they collect the car."
+        },
+        {
+          "title": "Alerts for the service manager",
+          "body": "A low rating reaches the manager before the customer drives off."
+        },
+        {
+          "title": "Centres and advisors compared",
+          "body": "See which centre or advisor earns the best and weakest scores."
+        },
+        {
+          "title": "A score drivers can check",
+          "body": "Show your Satis Score so new drivers book with you."
         }
       ]
     },
@@ -157,6 +265,24 @@
           "title": "With a reward",
           "body": "Thank clients with a discount for their next visit."
         }
+      ],
+      "features": [
+        {
+          "title": "Rating at the mirror",
+          "body": "Clients rate the result and the specialist from a code at the mirror."
+        },
+        {
+          "title": "A score for each specialist",
+          "body": "See who clients love and who needs coaching."
+        },
+        {
+          "title": "Rewards for rating",
+          "body": "Thank clients with a discount on their next visit and bring them back."
+        },
+        {
+          "title": "A score that fills the diary",
+          "body": "Show your Satis Score on your booking page."
+        }
       ]
     },
     "entertainment": {
@@ -176,6 +302,24 @@
         {
           "title": "On the ticket",
           "body": "The ticket links to a short survey after the visit."
+        }
+      ],
+      "features": [
+        {
+          "title": "At the exit and in every zone",
+          "body": "Families rate rides, cleanliness and staff from codes in each zone and at the exit."
+        },
+        {
+          "title": "Alerts on busy days",
+          "body": "A low rating for a ride or zone reaches the duty manager in minutes."
+        },
+        {
+          "title": "Zones side by side",
+          "body": "See which ride, zone or branch needs attention."
+        },
+        {
+          "title": "A score parents trust",
+          "body": "Show your Satis Score so families choose you for the weekend."
         }
       ]
     },
@@ -197,6 +341,24 @@
           "title": "After a return",
           "body": "Learn why the product came back."
         }
+      ],
+      "features": [
+        {
+          "title": "After checkout and delivery",
+          "body": "Ask on the thank-you page, when the order arrives and after a return."
+        },
+        {
+          "title": "Alerts on late or damaged orders",
+          "body": "A low rating reaches support before it becomes a public review."
+        },
+        {
+          "title": "Every step of the order",
+          "body": "See separate scores for the website, payment, delivery and returns."
+        },
+        {
+          "title": "A score shoppers trust",
+          "body": "Show your Satis Score on your product and checkout pages."
+        }
       ]
     },
     "software": {
@@ -217,7 +379,27 @@
           "title": "Over time",
           "body": "Track NPS month by month, by plan and by platform."
         }
+      ],
+      "features": [
+        {
+          "title": "Inside your app",
+          "body": "A light in-app survey asks at the right moment, without leaving the screen."
+        },
+        {
+          "title": "Alerts for your team",
+          "body": "Low scores reach your product and support teams straight away."
+        },
+        {
+          "title": "Scores over time",
+          "body": "Track satisfaction after each release and see what moved it."
+        },
+        {
+          "title": "A score on your website",
+          "body": "Show your Satis Score on your website to win new customers."
+        }
       ]
     }
-  }
+  },
+  "featuresEyebrow": "What you get",
+  "featuresTitle": "What Satis does for {name}"
 }

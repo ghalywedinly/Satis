@@ -25,11 +25,12 @@ export type ProductKey =
   | "ecommerce"
   | "software";
 
-export type ProductItem = { key: ProductKey; slug: string; Icon: LucideIcon; tone: string };
+/** `art: true` means illustrations exist in public/product/scenes: `<slug>-hero.webp` and `<slug>-1|2|3.webp` (one per moment). */
+export type ProductItem = { key: ProductKey; slug: string; Icon: LucideIcon; tone: string; art?: boolean };
 
 /** Kinds of store, shown under Stores in the menu and on the Stores page. */
 export const STORE_TYPES: ProductItem[] = [
-  { key: "restaurants", slug: "restaurants-cafes", Icon: UtensilsCrossed, tone: "bg-zest text-ink" },
+  { key: "restaurants", slug: "restaurants-cafes", Icon: UtensilsCrossed, tone: "bg-zest text-ink", art: true },
   { key: "retail", slug: "retail", Icon: ShoppingBag, tone: "bg-ember text-ink" },
   { key: "hotels", slug: "hotels-resorts", Icon: BedDouble, tone: "bg-mint text-ink" },
   { key: "clinics", slug: "clinics", Icon: Stethoscope, tone: "bg-ultramarine text-white" },

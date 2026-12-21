@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { FinalCta, HowItWorks } from "@/components/marketing/home";
-import { ProductGrid, ProductHero, ProductMoments } from "@/components/marketing/product-page";
+import { ProductFeatures, ProductGrid, ProductHero, ProductMoments } from "@/components/marketing/product-page";
 import { ALL_PRODUCTS, CATEGORIES, STORE_TYPES, productBySlug } from "@/components/marketing/products";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -38,6 +38,10 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     title: t(`items.${item.key}.moments.${i}.title` as never),
     body: t(`items.${item.key}.moments.${i}.body` as never),
   }));
+  const features = [0, 1, 2, 3].map((i) => ({
+    title: t(`items.${item.key}.features.${i}.title` as never),
+    body: t(`items.${item.key}.features.${i}.body` as never),
+  }));
   const isStore = STORE_TYPES.some((s) => s.key === item.key);
   const related = item.key === "stores" ? STORE_TYPES : isStore ? STORE_TYPES.filter((s) => s.key !== item.key) : CATEGORIES.filter((c) => c.key !== item.key);
   const relatedTitle = item.key === "stores" || isStore ? t("industriesTitle") : t("back");
@@ -51,7 +55,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           title={t(`items.${item.key}.title`)}
           body={t(`items.${item.key}.body`)}
         />
-        <ProductMoments moments={moments} />
+        <ProductMoments item={item} moments={moments} />
+        <ProductFeatures name={t(`items.${item.key}.name`)} features={features} />
         <ProductGrid title={relatedTitle} items={related} />
         <div className="pt-8">
           <HowItWorks />
