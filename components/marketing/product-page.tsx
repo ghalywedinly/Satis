@@ -27,7 +27,7 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
         )}
         {eyebrow}
       </span>
-      <h1 className="max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-ink">{title}</h1>
+      <h1 className="max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-balance text-ink">{title}</h1>
       <p className="max-w-[52ch] text-lg leading-[1.85] text-ink-500">{body}</p>
       <div className="flex flex-wrap gap-3">
         <Button asChild size="lg" className="h-[52px] rounded-[12px] px-6 text-base">

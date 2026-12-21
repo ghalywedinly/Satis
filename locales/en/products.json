@@ -60,8 +60,8 @@
     "restaurants": {
       "name": "Restaurants and cafés",
       "short": "Food, service and wait time",
-      "title": "Know how every table felt about the meal",
-      "body": "See ratings for food, service and waiting time by branch and by hour, and catch a bad evening before it becomes a public review.",
+      "title": "Hear from every table",
+      "body": "Food, service and wait-time ratings by branch and by hour. Catch a bad night before it becomes a public review.",
       "moments": [
         {
           "title": "On the table",
