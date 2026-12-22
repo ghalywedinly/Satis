@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { FinalCta, HowItWorks } from "@/components/marketing/home";
 import { ProductFeatures, ProductGrid, ProductHero, ProductMoments } from "@/components/marketing/product-page";
+import { RestaurantCalculator } from "@/components/marketing/restaurant-calculator";
+import { RestaurantMorning, RestaurantStory } from "@/components/marketing/restaurants-page";
 import { ALL_PRODUCTS, CATEGORIES, STORE_TYPES, productBySlug } from "@/components/marketing/products";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
@@ -55,12 +57,24 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           title={t(`items.${item.key}.title`)}
           body={t(`items.${item.key}.body`)}
         />
-        <ProductMoments item={item} moments={moments} />
-        <ProductFeatures name={t(`items.${item.key}.name`)} features={features} />
-        <ProductGrid title={relatedTitle} items={related} />
-        <div className="pt-8">
-          <HowItWorks />
-        </div>
+        {item.key === "restaurants" ? (
+          <>
+            <RestaurantStory />
+            <ProductMoments item={item} moments={moments} />
+            <RestaurantMorning />
+            <RestaurantCalculator />
+            <ProductFeatures name={t(`items.${item.key}.name`)} features={features} />
+          </>
+        ) : (
+          <>
+            <ProductMoments item={item} moments={moments} />
+            <ProductFeatures name={t(`items.${item.key}.name`)} features={features} />
+            <ProductGrid title={relatedTitle} items={related} />
+            <div className="pt-8">
+              <HowItWorks />
+            </div>
+          </>
+        )}
         <FinalCta />
       </main>
       <SiteFooter />

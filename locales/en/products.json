@@ -401,5 +401,86 @@
     }
   },
   "featuresEyebrow": "What you get",
-  "featuresTitle": "What Satis does for {name}"
+  "featuresTitle": "What Satis does for {name}",
+  "restaurantsPage": {
+    "story": {
+      "eyebrow": "One Thursday night",
+      "title": "The bad night that never became a bad review",
+      "body": "Here is what happens at one of your branches when Satis is on the tables.",
+      "steps": [
+        {
+          "time": "8:42 pm",
+          "title": "Table 7 waits too long",
+          "body": "It is the busiest hour. Sara and her friends have waited 25 minutes for their mains."
+        },
+        {
+          "time": "8:44 pm",
+          "title": "Sara rates while she waits",
+          "body": "She scans the code on the table and gives the service 2 out of 5. It takes ten seconds and no app."
+        },
+        {
+          "time": "8:44 pm",
+          "title": "The manager knows right away",
+          "body": "An alert reaches the branch manager's phone: table 7, low service rating."
+        },
+        {
+          "time": "8:50 pm",
+          "title": "The table is saved",
+          "body": "The manager checks the kitchen, apologises at the table and sends dessert on the house."
+        },
+        {
+          "time": "9:35 pm",
+          "title": "Sara leaves happy",
+          "body": "Her second rating is 5 out of 5. No angry post tonight, and a reward that brings her back next week."
+        }
+      ],
+      "table": "Table 7",
+      "waiting": "Waiting {minutes} min",
+      "question": "How was the service?",
+      "alertTitle": "Low rating",
+      "alertBody": "Table 7 · Service {score}",
+      "alertTime": "Now",
+      "visited": "Manager visited the table",
+      "dessert": "Dessert on the house",
+      "thanks": "Thank you! Enjoy {percent} off your next visit"
+    },
+    "morning": {
+      "eyebrow": "The next morning",
+      "title": "What you see in your dashboard",
+      "body": "Every rating is grouped by branch, by hour and by topic, so you know what to fix first.",
+      "example": "Example data",
+      "branchesTitle": "Satis Score by branch",
+      "branches": [
+        "Olaya",
+        "Al Malqa",
+        "Corniche",
+        "Al Khobar"
+      ],
+      "hoursTitle": "Rating by hour, Thursday",
+      "hoursNote": "The dip at 9 pm is your kitchen at full capacity. Add a cook for that hour.",
+      "hourStart": "12 pm",
+      "hourMid": "6 pm",
+      "hourEnd": "12 am",
+      "topicsTitle": "What guests talk about",
+      "topics": [
+        "Friendly staff",
+        "Waiting time",
+        "Food temperature"
+      ],
+      "mentions": "{count} mentions"
+    },
+    "calculator": {
+      "eyebrow": "Your numbers",
+      "title": "What do unhappy guests cost you?",
+      "body": "Move the sliders to match your restaurant. It is a rough estimate from your own numbers.",
+      "guests": "Guests a day, per branch",
+      "branches": "Branches",
+      "bill": "Average bill",
+      "unhappy": "Guests who leave unhappy",
+      "resultLabel": "Visits you may lose each month",
+      "resultUnhappy": "{count} guests leave unhappy every month.",
+      "resultBody": "If half of them never come back, that is {amount} in visits you won't see again, every month.",
+      "note": "Satis lets you hear these guests while they are still at the table."
+    }
+  }
 }
