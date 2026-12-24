@@ -61,7 +61,7 @@
       "name": "Restaurants and cafés",
       "short": "Food, service and wait time",
       "title": "Hear from every table",
-      "body": "Food, service and wait-time ratings by branch and by hour. Catch a bad night before it becomes a public review.",
+      "body": "Hear what your guests think of the food, service and wait, and use the numbers to make every visit better.",
       "moments": [
         {
           "title": "On the table",
@@ -82,8 +82,8 @@
           "body": "Ready-made restaurant questions in Arabic and English, so you can start the same day."
         },
         {
-          "title": "Alerts during the shift",
-          "body": "A low rating reaches the branch manager while the guest is still at the table."
+          "title": "Know what to improve first",
+          "body": "Comments are grouped into topics like wait time and food quality, so you see what guests mention most."
         },
         {
           "title": "Every branch and every hour",
@@ -404,45 +404,47 @@
   "featuresTitle": "What Satis does for {name}",
   "restaurantsPage": {
     "story": {
-      "eyebrow": "One Thursday night",
-      "title": "The bad night that never became a bad review",
-      "body": "Here is what happens at one of your branches when Satis is on the tables.",
+      "eyebrow": "From feedback to a better café",
+      "title": "How guests showed one café group what to improve",
+      "body": "An example of what a restaurant learns in its first six weeks with Satis.",
       "steps": [
         {
-          "time": "8:42 pm",
-          "title": "Table 7 waits too long",
-          "body": "It is the busiest hour. Sara and her friends have waited 25 minutes for their mains."
+          "time": "Week 1",
+          "title": "Every table can give feedback",
+          "body": "A code on each table and receipt. Guests rate the food, service and wait in ten seconds, in Arabic or English."
         },
         {
-          "time": "8:44 pm",
-          "title": "Sara rates while she waits",
-          "body": "She scans the code on the table and gives the service 2 out of 5. It takes ten seconds and no app."
+          "time": "Week 2",
+          "title": "The numbers point to one thing",
+          "body": "The food scores 4.6, but wait time drops to 3.6 on Thursday evenings, and 38 guests mention it."
         },
         {
-          "time": "8:44 pm",
-          "title": "The manager knows right away",
-          "body": "An alert reaches the branch manager's phone: table 7, low service rating."
+          "time": "Week 3",
+          "title": "Guests' own words explain why",
+          "body": "Their comments say the mains take too long when the café is full."
         },
         {
-          "time": "8:50 pm",
-          "title": "The table is saved",
-          "body": "The manager checks the kitchen, apologises at the table and sends dessert on the house."
+          "time": "Week 4",
+          "title": "The team makes a change",
+          "body": "One more cook on Thursday evenings, and the slowest dishes are prepared ahead."
         },
         {
-          "time": "9:35 pm",
-          "title": "Sara leaves happy",
-          "body": "Her second rating is 5 out of 5. No angry post tonight, and a reward that brings her back next week."
+          "time": "Week 6",
+          "title": "The guests confirm it worked",
+          "body": "Wait time rises from 3.6 to 4.4, and the Satis Score from 4.2 to 4.6."
         }
       ],
-      "table": "Table 7",
-      "waiting": "Waiting {minutes} min",
-      "question": "How was the service?",
-      "alertTitle": "Low rating",
-      "alertBody": "Table 7 · Service {score}",
-      "alertTime": "Now",
-      "visited": "Manager visited the table",
-      "dessert": "Dessert on the house",
-      "thanks": "Thank you! Enjoy {percent} off your next visit"
+      "responses": "Ratings this week",
+      "food": "Food",
+      "service": "Service",
+      "wait": "Wait time",
+      "quote": "The food was great, but we waited 30 minutes for our mains.",
+      "quoteTag": "Waiting time",
+      "change1": "Extra cook, Thursday 7–11 pm",
+      "change2": "Slow dishes prepared ahead",
+      "before": "Before",
+      "after": "After",
+      "score": "Satis Score"
     },
     "morning": {
       "eyebrow": "The next morning",
@@ -471,16 +473,14 @@
     },
     "calculator": {
       "eyebrow": "Your numbers",
-      "title": "What do unhappy guests cost you?",
+      "title": "How many guests will you hear from?",
       "body": "Move the sliders to match your restaurant. It is a rough estimate from your own numbers.",
       "guests": "Guests a day, per branch",
       "branches": "Branches",
-      "bill": "Average bill",
-      "unhappy": "Guests who leave unhappy",
-      "resultLabel": "Visits you may lose each month",
-      "resultUnhappy": "{count} guests leave unhappy every month.",
-      "resultBody": "If half of them never come back, that is {amount} in visits you won't see again, every month.",
-      "note": "Satis lets you hear these guests while they are still at the table."
+      "answer": "Guests who answer",
+      "resultLabel": "Guests you hear from each month",
+      "resultBody": "That's {count} opinions every month about your food, service and wait, by branch and by hour.",
+      "note": "Without it, you mostly hear from the few guests who write a review online."
     }
   }
 }

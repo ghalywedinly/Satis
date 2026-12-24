@@ -1,6 +1,6 @@
-import { BellRing, Check, Clock, Gift, Star } from "lucide-react";
+import { ArrowRight, Check, MessageSquareQuote, QrCode } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { formatCount, formatNumber, formatPercent } from "@/lib/i18n/format";
+import { formatCount, formatNumber } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 
 const WRAP = "mx-auto w-full max-w-[1240px] px-4 sm:px-6";
@@ -10,64 +10,67 @@ const score = (locale: ReturnType<typeof useLocale>, v: number) => formatNumber(
 /** Data status colours: Mint good, Zest neutral, Ember needs attention. */
 const status = (v: number) => (v >= 4.4 ? "bg-mint" : v >= 4 ? "bg-zest" : "bg-ember");
 
-function Stars({ filled, className }: { filled: number; className?: string }) {
-  return (
-    <span aria-hidden className={cn("flex gap-1", className)}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <Star key={i} strokeWidth={0} className={cn("size-6", i < filled ? "fill-zest" : "fill-linen")} />
-      ))}
-    </span>
-  );
-}
-
-/** One evening at a branch, told minute by minute, each beat with the screen it happens on. */
+/** An example improvement story: six weeks from first ratings to a better wait time, each step with the screen it shows on. */
 export function RestaurantStory() {
   const t = useTranslations("products.restaurantsPage.story");
   const locale = useLocale();
+  const rows = [
+    { label: t("food"), v: 4.6 },
+    { label: t("service"), v: 4.4 },
+    { label: t("wait"), v: 3.6 },
+  ];
   const visuals = [
-    <div key="wait" className="flex items-center gap-4 rounded-card border border-ink-100 bg-white p-5">
-      <span className="flex size-12 items-center justify-center rounded-tile bg-ember text-ink">
-        <Clock strokeWidth={1.75} className="size-6" />
+    <div key="responses" className="flex items-center gap-4 rounded-card border border-ink-100 bg-white p-5">
+      <span className="flex size-12 items-center justify-center rounded-tile bg-zest text-ink">
+        <QrCode strokeWidth={1.75} className="size-6" />
       </span>
       <div className="flex flex-col">
-        <span className="font-bold">{t("table")}</span>
-        <span className="text-sm text-ink-500">{t("waiting", { minutes: formatCount(locale, 25) })}</span>
+        <span className="font-display text-2xl font-extrabold tabular-nums">{formatCount(locale, 412)}</span>
+        <span className="text-sm text-ink-500">{t("responses")}</span>
       </div>
     </div>,
-    <div key="rate" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5">
-      <span className="font-bold">{t("question")}</span>
-      <Stars filled={2} />
-    </div>,
-    <div key="alert" className="flex items-start gap-4 rounded-card bg-ink p-5 text-white">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-tile bg-ember text-ink">
-        <BellRing strokeWidth={1.75} className="size-6" />
+    <ul key="scores" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5">
+      {rows.map((r) => (
+        <li key={r.label} className="grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_auto] items-center gap-3">
+          <span className="truncate text-sm font-semibold">{r.label}</span>
+          <span className="h-2.5 overflow-hidden rounded-full bg-ink-50">
+            <span className={cn("block h-full rounded-full", status(r.v))} style={{ width: `${(r.v / 5) * 100}%` }} />
+          </span>
+          <span className="font-display font-extrabold tabular-nums">{score(locale, r.v)}</span>
+        </li>
+      ))}
+    </ul>,
+    <figure key="quote" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5">
+      <span className="flex items-center gap-2 text-ink-500">
+        <MessageSquareQuote strokeWidth={1.75} className="size-5" />
+        <span className="rounded-full bg-ember-50 px-2.5 py-0.5 text-xs font-semibold text-ink">{t("quoteTag")}</span>
       </span>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="flex items-center justify-between gap-3 font-bold">
-          {t("alertTitle")}
-          <span className="text-xs font-semibold text-ink-300">{t("alertTime")}</span>
-        </span>
-        <span className="text-sm text-ink-200">{t("alertBody", { score: score(locale, 2) })}</span>
-      </div>
-    </div>,
-    <ul key="fix" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5">
-      {[t("visited"), t("dessert")].map((line) => (
+      <blockquote className="leading-relaxed font-semibold">{t("quote")}</blockquote>
+    </figure>,
+    <ul key="change" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5">
+      {[t("change1"), t("change2")].map((line) => (
         <li key={line} className="flex items-center gap-3 font-semibold">
-          <span className="flex size-7 items-center justify-center rounded-full bg-mint text-ink">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-mint text-ink">
             <Check strokeWidth={2.25} className="size-4" />
           </span>
           {line}
         </li>
       ))}
     </ul>,
-    <div key="happy" className="flex flex-col gap-3 rounded-card border border-ink-100 bg-white p-5">
-      <Stars filled={5} />
-      <span className="flex items-center gap-2.5 text-sm font-semibold">
-        <span className="flex size-7 items-center justify-center rounded-full bg-zest text-ink">
-          <Gift strokeWidth={1.75} className="size-4" />
-        </span>
-        {t("thanks", { percent: formatPercent(locale, 0.1, 0) })}
-      </span>
+    <div key="result" className="grid grid-cols-2 gap-3 rounded-card bg-ink p-5 text-white">
+      {[
+        { label: t("wait"), from: 3.6, to: 4.4 },
+        { label: t("score"), from: 4.2, to: 4.6 },
+      ].map((r) => (
+        <div key={r.label} className="flex flex-col gap-1.5">
+          <span className="text-xs font-semibold text-ink-300">{r.label}</span>
+          <span className="flex items-center gap-2 font-display text-2xl font-extrabold tabular-nums">
+            <span className="text-ink-400">{score(locale, r.from)}</span>
+            <ArrowRight aria-hidden strokeWidth={2} className="size-4 text-ink-400 rtl:-scale-x-100" />
+            <span className="text-mint">{score(locale, r.to)}</span>
+          </span>
+        </div>
+      ))}
     </div>,
   ];
   return (
@@ -83,13 +86,14 @@ export function RestaurantStory() {
           <li key={i} className="relative grid gap-5 pb-12 ps-16 last:pb-0 sm:ps-24 md:grid-cols-[minmax(0,1fr)_minmax(0,380px)] md:items-center md:gap-12">
             <span
               className={cn(
-                "absolute start-0 top-0 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white text-center font-display text-[13px] leading-tight font-extrabold sm:h-[72px] sm:w-[72px] sm:text-sm",
-                ["bg-ember text-ink", "bg-zest text-ink", "bg-ink text-white", "bg-mint text-ink", "bg-ultramarine text-white"][i],
+                "absolute start-0 top-0 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white text-center font-display text-xl font-extrabold sm:h-[72px] sm:w-[72px] sm:text-2xl",
+                ["bg-zest text-ink", "bg-ultramarine text-white", "bg-ember text-ink", "bg-ink text-white", "bg-mint text-ink"][i],
               )}
             >
-              {t(`steps.${i}.time` as never)}
+              {formatCount(locale, i + 1)}
             </span>
-            <div className="flex flex-col gap-2 pt-2 sm:pt-4 md:pt-0">
+            <div className="flex flex-col gap-2 pt-1 sm:pt-3 md:pt-0">
+              <span className="eyebrow text-ink-500">{t(`steps.${i}.time` as never)}</span>
               <h3 className="font-sans text-[clamp(22px,2.4vw,28px)] leading-snug font-bold">{t(`steps.${i}.title` as never)}</h3>
               <p className="max-w-[52ch] text-lg leading-[1.85] text-ink-500">{t(`steps.${i}.body` as never)}</p>
             </div>

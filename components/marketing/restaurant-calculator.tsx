@@ -2,30 +2,26 @@
 
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { formatCount, formatPercent, formatSar } from "@/lib/i18n/format";
+import { formatCount, formatPercent } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/routing";
 
-type Field = { key: "guests" | "branches" | "bill" | "unhappy"; min: number; max: number; step: number };
+type Field = { key: "guests" | "branches" | "answer"; min: number; max: number; step: number };
 
 const FIELDS: Field[] = [
   { key: "guests", min: 50, max: 1000, step: 10 },
   { key: "branches", min: 1, max: 30, step: 1 },
-  { key: "bill", min: 20, max: 300, step: 5 },
-  { key: "unhappy", min: 1, max: 20, step: 1 },
+  { key: "answer", min: 2, max: 30, step: 1 },
 ];
 
-/** A rough monthly estimate from the owner's own numbers: guests who leave unhappy, and the visits lost if half never return. */
+/** A rough monthly estimate from the owner's own numbers: how many guests' opinions Satis collects. */
 export function RestaurantCalculator() {
   const t = useTranslations("products.restaurantsPage.calculator");
   const locale = useLocale() as Locale;
   const id = useId();
-  const [values, setValues] = useState({ guests: 250, branches: 3, bill: 60, unhappy: 5 });
+  const [values, setValues] = useState({ guests: 250, branches: 3, answer: 10 });
 
-  const unhappyGuests = Math.round(values.guests * values.branches * 30 * (values.unhappy / 100));
-  const lost = Math.round((unhappyGuests / 2) * values.bill);
-
-  const display = (key: Field["key"], v: number) =>
-    key === "bill" ? formatSar(locale, v * 100) : key === "unhappy" ? formatPercent(locale, v / 100, 0) : formatCount(locale, v);
+  const heard = Math.round(values.guests * values.branches * 30 * (values.answer / 100));
+  const display = (key: Field["key"], v: number) => (key === "answer" ? formatPercent(locale, v / 100, 0) : formatCount(locale, v));
 
   return (
     <section className="mx-auto w-full max-w-[1240px] px-4 pt-24 sm:px-6 sm:pt-32">
@@ -64,10 +60,8 @@ export function RestaurantCalculator() {
         </div>
         <div className="flex flex-col gap-6 rounded-[28px] bg-ink p-8 text-white sm:p-12" aria-live="polite">
           <span className="eyebrow text-ink-300">{t("resultLabel")}</span>
-          <span className="font-display text-[clamp(44px,6vw,72px)] leading-none font-extrabold tracking-[-0.04em] text-zest tabular-nums">{formatSar(locale, lost * 100)}</span>
-          <p className="text-lg leading-[1.85] text-ink-200">
-            {t("resultUnhappy", { count: formatCount(locale, unhappyGuests) })} {t("resultBody", { amount: formatSar(locale, lost * 100) })}
-          </p>
+          <span className="font-display text-[clamp(56px,7vw,88px)] leading-none font-extrabold tracking-[-0.04em] text-zest tabular-nums">{formatCount(locale, heard)}</span>
+          <p className="text-lg leading-[1.85] text-ink-200">{t("resultBody", { count: formatCount(locale, heard) })}</p>
           <p className="border-t border-ink-700 pt-6 text-lg leading-[1.85] font-semibold">{t("note")}</p>
         </div>
       </div>
