@@ -11,9 +11,9 @@ import type { ProductItem } from "./products";
 const WRAP = "mx-auto w-full max-w-[1240px] px-4 sm:px-6";
 
 /** Hero for a product page: the category or industry, what Satis does there, and the two actions. */
-export function ProductHero({ item, eyebrow, title, body, visual }: { item?: ProductItem; eyebrow: string; title: string; body: string; visual?: ReactNode }) {
+export function ProductHero({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
   if (item?.art) return <ArtHero item={item} eyebrow={eyebrow} title={title} body={body} />;
-  return <ScreenshotHero item={item} eyebrow={eyebrow} title={title} body={body} visual={visual} />;
+  return <ScreenshotHero item={item} eyebrow={eyebrow} title={title} body={body} />;
 }
 
 function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
@@ -29,7 +29,7 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
         {eyebrow}
       </span>
       <h1 className="max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-balance text-ink">{title}</h1>
-      <p className="max-w-[52ch] text-lg leading-[1.85] text-ink-500">{body}</p>
+      <p className={cn("max-w-[52ch] text-lg leading-[1.85] text-ink-500", item?.heroBody)}>{body}</p>
       <div className="flex flex-wrap gap-3">
         <Button asChild size="lg" className="h-[52px] rounded-[12px] px-6 text-base">
           <Link href="/book">{t("cta")}</Link>
@@ -53,26 +53,24 @@ function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: s
           </div>
         </div>
         <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
-          <Image src={`/product/scenes/${item.slug}-hero.webp`} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className="object-cover object-[78%_50%] rtl:-scale-x-100 xl:object-[58%_50%]" priority />
+          <Image src={`/product/scenes/${item.slug}-hero.webp`} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className={cn("object-cover object-[78%_50%] rtl:-scale-x-100", item.heroCrop ?? "xl:object-[58%_50%]")} priority />
         </div>
       </div>
     </section>
   );
 }
 
-function ScreenshotHero({ item, eyebrow, title, body, visual }: { item?: ProductItem; eyebrow: string; title: string; body: string; visual?: ReactNode }) {
+function ScreenshotHero({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
   const locale = useLocale();
   return (
     <section className="px-4 pt-10 sm:px-6 sm:pt-16">
       <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
-        {visual ?? (
-          <div aria-hidden className="relative pe-2.5 pb-2.5">
-            <div className="rotate-[-2deg] overflow-hidden rounded-[18px] border border-ink-100">
-              <Image src={`/product/dashboard-${locale}.webp`} alt="" width={1920} height={1200} sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" priority />
-            </div>
+        <div aria-hidden className="relative pe-2.5 pb-2.5">
+          <div className="rotate-[-2deg] overflow-hidden rounded-[18px] border border-ink-100">
+            <Image src={`/product/dashboard-${locale}.webp`} alt="" width={1920} height={1200} sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" priority />
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

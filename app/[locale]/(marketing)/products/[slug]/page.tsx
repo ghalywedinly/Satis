@@ -5,7 +5,7 @@ import { FinalCta, HowItWorks } from "@/components/marketing/home";
 import { ProductFeatures, ProductGrid, ProductHero, ProductMoments } from "@/components/marketing/product-page";
 import { ReachCalculator } from "@/components/marketing/reach-calculator";
 import { RestaurantMorning, RestaurantStory } from "@/components/marketing/restaurants-page";
-import { SoftwareDashboard, SoftwareHeroVisual, SoftwareStory, softwareMomentVisuals } from "@/components/marketing/software-page";
+import { SoftwareDashboard, SoftwareStory, softwareMomentVisuals } from "@/components/marketing/software-page";
 import { AppWindow, Gauge, GitCompareArrows, Lightbulb } from "lucide-react";
 import { ALL_PRODUCTS, CATEGORIES, STORE_TYPES, productBySlug } from "@/components/marketing/products";
 import { SiteFooter } from "@/components/marketing/site-footer";
@@ -65,7 +65,6 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           eyebrow={isStore ? `${t("items.stores.name")} · ${t(`items.${item.key}.name`)}` : t(`items.${item.key}.name`)}
           title={t(`items.${item.key}.title`)}
           body={t(`items.${item.key}.body`)}
-          visual={item.key === "software" ? <SoftwareHeroVisual /> : undefined}
         />
         {item.key === "restaurants" ? (
           <>

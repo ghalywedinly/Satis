@@ -38,48 +38,6 @@ function Skeleton({ rows = 3 }: { rows?: number }) {
   );
 }
 
-/** Hero visual: a product screen with the Satis survey open over it. */
-export function SoftwareHeroVisual() {
-  const t = useTranslations("products.softwarePage.moments");
-  const locale = useLocale();
-  return (
-    <div aria-hidden className="relative pe-2.5 pb-2.5">
-      <div className="overflow-hidden rounded-[24px] border-2 border-ink bg-white shadow-[10px_10px_0_#0B0D12]">
-        <div className="flex items-center gap-1.5 border-b border-ink-100 px-4 py-3">
-          <span className="size-2.5 rounded-full bg-ember" />
-          <span className="size-2.5 rounded-full bg-zest" />
-          <span className="size-2.5 rounded-full bg-mint" />
-        </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-5 p-5 sm:p-6">
-          <div className="flex flex-col gap-3 border-e border-ink-100 pe-5">
-            <span className="h-7 rounded-[8px] bg-ultramarine/10" />
-            <Skeleton rows={4} />
-          </div>
-          <div className="flex flex-col gap-5">
-            <div className="grid grid-cols-3 gap-3">
-              {["bg-zest", "bg-mint", "bg-ember"].map((tone) => (
-                <span key={tone} className="flex flex-col gap-2 rounded-[12px] border border-ink-100 p-3">
-                  <span className={cn("size-5 rounded-[6px]", tone)} />
-                  <span className="h-2.5 w-2/3 rounded-full bg-ink-100" />
-                </span>
-              ))}
-            </div>
-            <Skeleton rows={4} />
-            <div className="flex flex-col gap-3 rounded-[16px] border border-ink-100 bg-white p-4 sm:p-5">
-              <span className="text-sm font-bold sm:text-base">{t("question")}</span>
-              <NpsScale locale={locale} selected={9} />
-              <span className="flex justify-between text-[11px] font-semibold text-ink-500">
-                <span>{t("notLikely")}</span>
-                <span>{t("veryLikely")}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /** The three places a software company asks, each drawn as the screen it happens on. */
 export function softwareMomentVisuals() {
   return [<InAppVisual key="app" />, <SupportVisual key="support" />, <ReleaseVisual key="release" />];

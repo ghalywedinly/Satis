@@ -25,8 +25,12 @@ export type ProductKey =
   | "ecommerce"
   | "software";
 
-/** `art: true` means illustrations exist in public/product/scenes: `<slug>-hero.webp` and `<slug>-1|2|3.webp` (one per moment). */
-export type ProductItem = { key: ProductKey; slug: string; Icon: LucideIcon; tone: string; art?: boolean };
+/**
+ * `art: true` means a hero illustration exists at public/product/scenes/<slug>-hero.webp (and, unless the page draws its own,
+ * `<slug>-1|2|3.webp`, one per moment). `heroCrop` overrides which part of the hero image stays in view on wide screens,
+ * and `heroBody` narrows the hero paragraph there when the illustration reaches into the text side.
+ */
+export type ProductItem = { key: ProductKey; slug: string; Icon: LucideIcon; tone: string; art?: boolean; heroCrop?: string; heroBody?: string };
 
 /** Kinds of store, shown under Stores in the menu and on the Stores page. */
 export const STORE_TYPES: ProductItem[] = [
@@ -43,7 +47,7 @@ export const STORE_TYPES: ProductItem[] = [
 export const CATEGORIES: (ProductItem & { children?: ProductItem[] })[] = [
   { key: "stores", slug: "stores", Icon: Store, tone: "bg-zest text-ink", children: STORE_TYPES },
   { key: "ecommerce", slug: "ecommerce", Icon: ShoppingCart, tone: "bg-ember text-ink" },
-  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white" },
+  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white", art: true, heroCrop: "xl:object-[92%_50%]", heroBody: "xl:max-w-[29ch]" },
 ];
 
 export const ALL_PRODUCTS: ProductItem[] = [...CATEGORIES, ...STORE_TYPES];
