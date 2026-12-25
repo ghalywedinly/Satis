@@ -525,18 +525,6 @@
       "shipped": "Guided setup released",
       "study": "Before-and-after study started"
     },
-    "moments": {
-      "title": "Where your customers answer",
-      "feedback": "Feedback",
-      "question": "How likely are you to recommend us to a colleague?",
-      "notLikely": "Not likely",
-      "veryLikely": "Very likely",
-      "agent": "Support",
-      "resolved": "Your issue is resolved. How did we do?",
-      "rate": "Rate this chat",
-      "before": "Before",
-      "after": "After"
-    },
     "dashboard": {
       "eyebrow": "Every month",
       "title": "What you see in your dashboard",
@@ -568,6 +556,116 @@
       "resultLabel": "Customers you hear from each month",
       "resultBody": "That's {count} opinions every month about your product, support and setup.",
       "note": "Without it, you mostly hear from the few customers who email support or leave an app-store review."
+    },
+    "demo": {
+      "eyebrow": "See it working",
+      "title": "What Satis does for your product, step by step",
+      "body": "Five short demos of the real product, with example data. Pick one, or let them play.",
+      "nav": "Product demos",
+      "live": "Example data",
+      "pause": "Pause the demos",
+      "play": "Play the demos",
+      "app": {
+        "dashboard": "Dashboard",
+        "surveys": "Surveys",
+        "feedback": "Feedback",
+        "insights": "Insights",
+        "studies": "Studies"
+      },
+      "tabs": [
+        {
+          "title": "Build a survey",
+          "body": "Start from a template and publish in a minute."
+        },
+        {
+          "title": "Customers answer",
+          "body": "A short survey opens inside your app."
+        },
+        {
+          "title": "Read every answer",
+          "body": "Scores, comments and alerts in one inbox."
+        },
+        {
+          "title": "See what to fix",
+          "body": "A weekly summary with suggested actions."
+        },
+        {
+          "title": "Prove it worked",
+          "body": "Compare answers before and after a release."
+        }
+      ],
+      "build": {
+        "templates": "Start from a template",
+        "nps": "Recommendation (NPS)",
+        "csat": "Customer satisfaction",
+        "support": "After a support chat",
+        "q1": "How likely are you to recommend us to a colleague?",
+        "q2": "What should we improve?",
+        "q2hint": "Optional comment",
+        "publish": "Publish survey",
+        "published": "Published",
+        "link": "Survey link",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "place": "Add it to a button, banner or menu in your app."
+      },
+      "answer": {
+        "feedback": "Feedback",
+        "q1": "How likely are you to recommend us to a colleague?",
+        "notLikely": "Not likely",
+        "veryLikely": "Very likely",
+        "q2": "What should we improve?",
+        "comment": "Reports are great. Connecting our data could be faster.",
+        "send": "Send feedback",
+        "thanks": "Thanks for your feedback",
+        "thanksBody": "It goes straight to the product team."
+      },
+      "inbox": {
+        "title": "Feedback",
+        "newest": "Newest first",
+        "positive": "Positive",
+        "negative": "Negative",
+        "mixed": "Mixed",
+        "r1": "Reports are great. Connecting our data could be faster.",
+        "r2": "Setup took us two days. We almost gave up.",
+        "r3": "Support solved my issue in ten minutes.",
+        "tag": "Setup",
+        "important": "Important",
+        "ago1": "Just now",
+        "ago2": "4 min ago",
+        "ago3": "1 hour ago",
+        "alertTitle": "Unhappy customer alert",
+        "alertBody": "A customer rated 2 out of 5: “Setup took us two days.”",
+        "alertVia": "Email to your team",
+        "outOf5": "{score}/5",
+        "nps": "NPS {score}"
+      },
+      "insights": {
+        "title": "This week's insights",
+        "basedOn": "From 184 analysed comments",
+        "summary": "Customers love the reports, but many say setup takes too long, especially connecting their data.",
+        "topics": "What customers talk about",
+        "complaints": "Complaints",
+        "praise": "Praise",
+        "t1": "Speed and waiting",
+        "t2": "Quality",
+        "t3": "Price",
+        "actions": "Suggested actions",
+        "a1": "Add a guided setup for connecting data.",
+        "a2": "Follow up with customers who rated setup low.",
+        "disclaimer": "AI can make mistakes. Check the comments themselves before acting on it."
+      },
+      "study": {
+        "title": "Guided setup study",
+        "subtitle": "Same questions, before and after the release",
+        "matched": "38 customers answered both",
+        "before": "Before",
+        "after": "After",
+        "q1": "Setup was easy",
+        "q2": "I found what I needed",
+        "q3": "I'd recommend the product",
+        "change": "Setup score rose from 2.9 to 4.2."
+      }
     }
   }
 }

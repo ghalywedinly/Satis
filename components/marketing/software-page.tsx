@@ -1,124 +1,9 @@
-import { ArrowRight, Check, Headset, MessageSquareQuote, MousePointerClick, Star } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowRight, Check, MessageSquareQuote, MousePointerClick } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { formatCount, formatDate } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import { StoryTimeline, score, status } from "./industry-parts";
-
-type Locale = ReturnType<typeof useLocale>;
-
-/** 0–10 recommend scale, as customers see it inside an app. */
-function NpsScale({ locale, selected, compact }: { locale: Locale; selected: number; compact?: boolean }) {
-  return (
-    <span className="grid grid-cols-11 gap-1">
-      {Array.from({ length: 11 }, (_, n) => (
-        <span
-          key={n}
-          className={cn(
-            "flex items-center justify-center rounded-[6px] font-semibold tabular-nums",
-            compact ? "h-6 text-[10px]" : "h-8 text-xs",
-            n === selected ? "bg-ultramarine text-white" : "bg-ink-50 text-ink-600",
-          )}
-        >
-          {formatCount(locale, n)}
-        </span>
-      ))}
-    </span>
-  );
-}
-
-/** Placeholder lines standing in for the customer's own app screen. */
-function Skeleton({ rows = 3 }: { rows?: number }) {
-  return (
-    <span className="flex flex-col gap-2">
-      {Array.from({ length: rows }, (_, i) => (
-        <span key={i} className={cn("h-2.5 rounded-full bg-ink-100", ["w-3/4", "w-full", "w-1/2", "w-2/3"][i % 4])} />
-      ))}
-    </span>
-  );
-}
-
-/** The three places a software company asks, each drawn as the screen it happens on. */
-export function softwareMomentVisuals() {
-  return [<InAppVisual key="app" />, <SupportVisual key="support" />, <ReleaseVisual key="release" />];
-}
-
-function Panel({ children }: { children: ReactNode }) {
-  return <div className="flex aspect-[4/3] items-center justify-center rounded-[24px] bg-ink-50 p-6 sm:p-10">{children}</div>;
-}
-
-function InAppVisual() {
-  const t = useTranslations("products.softwarePage.moments");
-  const locale = useLocale();
-  return (
-    <Panel>
-      <div className="relative flex h-full max-h-[340px] w-[200px] flex-col gap-4 overflow-hidden rounded-[28px] border-2 border-ink bg-white p-4 pb-[118px] sm:w-[220px]">
-        <span className="h-5 w-1/2 rounded-full bg-ink-100" />
-        <Skeleton rows={4} />
-        <span className="ms-auto mt-auto inline-flex items-center gap-1.5 rounded-full bg-ultramarine px-3 py-1.5 text-xs font-bold text-white">
-          <MousePointerClick strokeWidth={1.75} className="size-3.5" />
-          {t("feedback")}
-        </span>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 rounded-t-[20px] border-t border-ink-100 bg-white p-4">
-          <span className="text-xs leading-snug font-bold">{t("question")}</span>
-          <NpsScale locale={locale} selected={8} compact />
-        </div>
-      </div>
-    </Panel>
-  );
-}
-
-function SupportVisual() {
-  const t = useTranslations("products.softwarePage.moments");
-  return (
-    <Panel>
-      <div className="flex w-full max-w-[340px] flex-col gap-3 rounded-[20px] border border-ink-100 bg-white p-5">
-        <span className="flex items-center gap-2.5 border-b border-ink-100 pb-3 text-sm font-bold">
-          <span className="flex size-8 items-center justify-center rounded-full bg-mint text-ink">
-            <Headset strokeWidth={1.75} className="size-4" />
-          </span>
-          {t("agent")}
-        </span>
-        <span className="h-8 w-2/3 self-end rounded-[14px] bg-ink-50" />
-        <span className="self-start rounded-[14px] bg-ink-50 px-3.5 py-2.5 text-sm leading-relaxed font-semibold">{t("resolved")}</span>
-        <span className="flex flex-col gap-2 self-start rounded-[14px] border border-ink-100 p-3.5">
-          <span className="flex gap-1">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Star key={i} strokeWidth={0} className="size-5 fill-zest" />
-            ))}
-          </span>
-          <span className="text-xs font-bold text-ultramarine">{t("rate")}</span>
-        </span>
-      </div>
-    </Panel>
-  );
-}
-
-function ReleaseVisual() {
-  const t = useTranslations("products.softwarePage.moments");
-  const s = useTranslations("products.softwarePage.story");
-  const locale = useLocale();
-  const bars = [
-    { label: t("before"), v: 3.4, tone: "bg-ember" },
-    { label: t("after"), v: 4.3, tone: "bg-mint" },
-  ];
-  return (
-    <Panel>
-      <div className="flex w-full max-w-[340px] flex-col gap-5 rounded-[20px] border border-ink-100 bg-white p-6">
-        <span className="text-sm font-bold">{s("setup")}</span>
-        <div className="flex h-40 items-end justify-center gap-10">
-          {bars.map((b) => (
-            <span key={b.label} className="flex h-full w-16 flex-col items-center justify-end gap-2">
-              <span className="font-display text-xl font-extrabold tabular-nums">{score(locale, b.v)}</span>
-              <span className={cn("w-full rounded-t-[10px]", b.tone)} style={{ height: `${(b.v / 5) * 100}%` }} />
-              <span className="text-xs font-semibold text-ink-500">{b.label}</span>
-            </span>
-          ))}
-        </div>
-      </div>
-    </Panel>
-  );
-}
+import { SoftwareDemo } from "./software-demo";
 
 /** An example improvement story for a software team: eight weeks from first answers to a better setup score. */
 export function SoftwareStory() {
@@ -258,6 +143,23 @@ export function SoftwareDashboard() {
             ))}
           </ul>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Product demos on an Ink feature section: five short, self-running screens of the real product. */
+export function SoftwareDemoSection() {
+  const t = useTranslations("products.softwarePage.demo");
+  return (
+    <section className="px-3 pt-24 sm:px-6 sm:pt-32">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-10 overflow-hidden rounded-[32px] bg-ink px-4 py-14 text-white sm:rounded-[40px] sm:px-14 sm:py-16">
+        <div className="flex max-w-[680px] flex-col gap-3">
+          <span className="eyebrow text-zest">{t("eyebrow")}</span>
+          <h2 className="text-[clamp(28px,3.6vw,40px)] leading-snug font-bold text-balance">{t("title")}</h2>
+          <p className="text-lg leading-[1.85] text-ink-300">{t("body")}</p>
+        </div>
+        <SoftwareDemo />
       </div>
     </section>
   );
