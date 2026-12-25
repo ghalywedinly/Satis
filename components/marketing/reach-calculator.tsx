@@ -5,23 +5,21 @@ import { useLocale, useTranslations } from "next-intl";
 import { formatCount, formatPercent } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/routing";
 
-type Field = { key: "guests" | "branches" | "answer"; min: number; max: number; step: number };
+export type ReachField = { key: string; min: number; max: number; step: number; initial: number; percent?: boolean };
 
-const FIELDS: Field[] = [
-  { key: "guests", min: 50, max: 1000, step: 10 },
-  { key: "branches", min: 1, max: 30, step: 1 },
-  { key: "answer", min: 2, max: 30, step: 1 },
-];
-
-/** A rough monthly estimate from the owner's own numbers: how many guests' opinions Satis collects. */
-export function RestaurantCalculator() {
-  const t = useTranslations("products.restaurantsPage.calculator");
+/**
+ * "How many customers will you hear from?": a rough monthly estimate from the visitor's own numbers.
+ * The result is the product of every field (percent fields as ratios) times `factor`.
+ * Messages live under `namespace`: eyebrow, title, body, one label per field key, resultLabel, resultBody ({count}) and note.
+ */
+export function ReachCalculator({ namespace, fields, factor = 1 }: { namespace: string; fields: ReachField[]; factor?: number }) {
+  const t = useTranslations(namespace as never) as unknown as (key: string, values?: Record<string, string>) => string;
   const locale = useLocale() as Locale;
   const id = useId();
-  const [values, setValues] = useState({ guests: 250, branches: 3, answer: 10 });
+  const [values, setValues] = useState<Record<string, number>>(() => Object.fromEntries(fields.map((f) => [f.key, f.initial])));
 
-  const heard = Math.round(values.guests * values.branches * 30 * (values.answer / 100));
-  const display = (key: Field["key"], v: number) => (key === "answer" ? formatPercent(locale, v / 100, 0) : formatCount(locale, v));
+  const heard = Math.round(fields.reduce((total, f) => total * (f.percent ? values[f.key] / 100 : values[f.key]), factor));
+  const display = (f: ReachField) => (f.percent ? formatPercent(locale, values[f.key] / 100, 0) : formatCount(locale, values[f.key]));
 
   return (
     <section className="mx-auto w-full max-w-[1240px] px-4 pt-24 sm:px-6 sm:pt-32">
@@ -33,14 +31,14 @@ export function RestaurantCalculator() {
             <p className="text-lg leading-[1.85] text-ink-500">{t("body")}</p>
           </div>
           <div className="flex flex-col gap-6">
-            {FIELDS.map((f) => (
+            {fields.map((f) => (
               <div key={f.key} className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-4">
                   <label htmlFor={`${id}-${f.key}`} className="font-semibold">
                     {t(f.key)}
                   </label>
                   <output htmlFor={`${id}-${f.key}`} className="font-display text-lg font-extrabold tabular-nums">
-                    {display(f.key, values[f.key])}
+                    {display(f)}
                   </output>
                 </div>
                 <input
@@ -50,7 +48,7 @@ export function RestaurantCalculator() {
                   max={f.max}
                   step={f.step}
                   value={values[f.key]}
-                  aria-valuetext={display(f.key, values[f.key])}
+                  aria-valuetext={display(f)}
                   onChange={(e) => setValues((v) => ({ ...v, [f.key]: Number(e.target.value) }))}
                   className="h-2 w-full cursor-pointer accent-ultramarine"
                 />

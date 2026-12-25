@@ -364,38 +364,38 @@
     "software": {
       "name": "Software and apps",
       "short": "In-app surveys, NPS and feedback",
-      "title": "Measure how users feel, inside your product",
-      "body": "Show a short survey inside your web or mobile app, track NPS and satisfaction by feature, and see what users ask for.",
+      "title": "Hear from your customers, inside your product",
+      "body": "Short surveys in your app, after support and after each release. Track NPS and satisfaction, and see what customers ask for.",
       "moments": [
         {
           "title": "Inside the app",
-          "body": "A small widget asks at the right moment, without leaving the screen."
+          "body": "A Feedback button or banner opens a short survey on any device."
         },
         {
-          "title": "After a key action",
-          "body": "Ask once a user finishes onboarding or uses a feature."
+          "title": "After a support chat",
+          "body": "Send the survey link when a conversation closes."
         },
         {
-          "title": "Over time",
-          "body": "Track NPS month by month, by plan and by platform."
+          "title": "After a release",
+          "body": "Ask the same questions before and after a change to see if it worked."
         }
       ],
       "features": [
         {
-          "title": "Inside your app",
-          "body": "A light in-app survey asks at the right moment, without leaving the screen."
+          "title": "Surveys in your product",
+          "body": "Add your survey link to a button, banner or menu. It opens in seconds on phone or desktop."
         },
         {
-          "title": "Alerts for your team",
-          "body": "Low scores reach your product and support teams straight away."
+          "title": "NPS and satisfaction",
+          "body": "Track NPS and satisfaction month by month, and by touchpoint."
         },
         {
-          "title": "Scores over time",
-          "body": "Track satisfaction after each release and see what moved it."
+          "title": "Before and after a release",
+          "body": "Run a before-and-after study to see whether a change really helped."
         },
         {
-          "title": "A score on your website",
-          "body": "Show your Satis Score on your website to win new customers."
+          "title": "Know what to build next",
+          "body": "Comments are grouped into topics, so you see what customers ask for most."
         }
       ]
     }
@@ -481,6 +481,93 @@
       "resultLabel": "Guests you hear from each month",
       "resultBody": "That's {count} opinions every month about your food, service and wait, by branch and by hour.",
       "note": "Without it, you mostly hear from the few guests who write a review online."
+    }
+  },
+  "softwarePage": {
+    "story": {
+      "eyebrow": "From feedback to a better product",
+      "title": "How customers showed one app team what to fix",
+      "body": "An example of what a software team learns in its first two months with Satis.",
+      "steps": [
+        {
+          "time": "Week 1",
+          "title": "Ask inside the product",
+          "body": "A Feedback button in the app and a short survey after each support chat. Customers answer in seconds, in Arabic or English."
+        },
+        {
+          "time": "Week 2",
+          "title": "The numbers point to setup",
+          "body": "NPS is 31. Customers like the product, but rate setup 3.4 out of 5."
+        },
+        {
+          "time": "Week 3",
+          "title": "Customers explain why",
+          "body": "46 comments mention setup. Most say connecting their data takes too long."
+        },
+        {
+          "time": "Week 5",
+          "title": "The team ships a fix",
+          "body": "A guided setup goes live, and a before-and-after study asks the same questions again."
+        },
+        {
+          "time": "Week 8",
+          "title": "The numbers confirm it",
+          "body": "Setup rises from 3.4 to 4.3, and NPS from 31 to 44."
+        }
+      ],
+      "responses": "Answers this week",
+      "nps": "NPS",
+      "setup": "Setup",
+      "ease": "Ease of use",
+      "support": "Support",
+      "quote": "Great product, but connecting our data took us two days.",
+      "quoteTag": "Setup",
+      "shipped": "Guided setup released",
+      "study": "Before-and-after study started"
+    },
+    "moments": {
+      "title": "Where your customers answer",
+      "feedback": "Feedback",
+      "question": "How likely are you to recommend us to a colleague?",
+      "notLikely": "Not likely",
+      "veryLikely": "Very likely",
+      "agent": "Support",
+      "resolved": "Your issue is resolved. How did we do?",
+      "rate": "Rate this chat",
+      "before": "Before",
+      "after": "After"
+    },
+    "dashboard": {
+      "eyebrow": "Every month",
+      "title": "What you see in your dashboard",
+      "body": "NPS and satisfaction over time, by touchpoint, with the topics customers raise most.",
+      "example": "Example data",
+      "npsTitle": "NPS by month",
+      "npsNote": "NPS rose 13 points after the guided setup.",
+      "touchTitle": "Satisfaction by touchpoint",
+      "touchpoints": [
+        "Inside the app",
+        "After support",
+        "During setup"
+      ],
+      "topicsTitle": "What customers ask for",
+      "topics": [
+        "Easy to use",
+        "Setup takes long",
+        "More reports"
+      ],
+      "mentions": "{count} mentions"
+    },
+    "calculator": {
+      "eyebrow": "Your numbers",
+      "title": "How many customers will you hear from?",
+      "body": "Move the sliders to match your product. It is a rough estimate from your own numbers.",
+      "customers": "Active customers a month",
+      "see": "Customers who see the survey",
+      "answer": "Of those, who answer",
+      "resultLabel": "Customers you hear from each month",
+      "resultBody": "That's {count} opinions every month about your product, support and setup.",
+      "note": "Without it, you mostly hear from the few customers who email support or leave an app-store review."
     }
   }
 }

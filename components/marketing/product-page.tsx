@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowLeft, BellRing, ChartColumn, QrCode, Star } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowLeft, BellRing, ChartColumn, QrCode, Star, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { formatNumber } from "@/lib/i18n/format";
@@ -10,9 +11,9 @@ import type { ProductItem } from "./products";
 const WRAP = "mx-auto w-full max-w-[1240px] px-4 sm:px-6";
 
 /** Hero for a product page: the category or industry, what Satis does there, and the two actions. */
-export function ProductHero({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
+export function ProductHero({ item, eyebrow, title, body, visual }: { item?: ProductItem; eyebrow: string; title: string; body: string; visual?: ReactNode }) {
   if (item?.art) return <ArtHero item={item} eyebrow={eyebrow} title={title} body={body} />;
-  return <ScreenshotHero item={item} eyebrow={eyebrow} title={title} body={body} />;
+  return <ScreenshotHero item={item} eyebrow={eyebrow} title={title} body={body} visual={visual} />;
 }
 
 function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
@@ -59,24 +60,26 @@ function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: s
   );
 }
 
-function ScreenshotHero({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
+function ScreenshotHero({ item, eyebrow, title, body, visual }: { item?: ProductItem; eyebrow: string; title: string; body: string; visual?: ReactNode }) {
   const locale = useLocale();
   return (
     <section className="px-4 pt-10 sm:px-6 sm:pt-16">
       <div className="mx-auto grid max-w-[1240px] items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
-        <div aria-hidden className="relative pe-2.5 pb-2.5">
-          <div className="rotate-[-2deg] overflow-hidden rounded-[18px] border border-ink-100">
-            <Image src={`/product/dashboard-${locale}.webp`} alt="" width={1920} height={1200} sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" priority />
+        {visual ?? (
+          <div aria-hidden className="relative pe-2.5 pb-2.5">
+            <div className="rotate-[-2deg] overflow-hidden rounded-[18px] border border-ink-100">
+              <Image src={`/product/dashboard-${locale}.webp`} alt="" width={1920} height={1200} sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full" priority />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
 }
 
 /** The three moments where customers rate this kind of business, as alternating rows with an illustration each. */
-export function ProductMoments({ item, moments }: { item: ProductItem; moments: { title: string; body: string }[] }) {
+export function ProductMoments({ item, moments, visuals }: { item: ProductItem; moments: { title: string; body: string }[]; visuals?: ReactNode[] }) {
   const t = useTranslations("products");
   const locale = useLocale();
   const tones = ["bg-zest text-ink", "bg-ember text-ink", "bg-mint text-ink"];
@@ -87,7 +90,7 @@ export function ProductMoments({ item, moments }: { item: ProductItem; moments: 
         {moments.map((m, i) => (
           <li key={m.title} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div aria-hidden className={cn(i % 2 === 1 && "lg:order-last")}>
-              {item.art ? (
+              {visuals?.[i] ?? (item.art ? (
                 <div className="overflow-hidden rounded-[24px] border border-ink-100 bg-white">
                   <Image src={`/product/scenes/${item.slug}-${i + 1}.webp`} alt="" width={1200} height={900} sizes="(min-width: 1024px) 580px, 100vw" className="h-auto w-full" />
                 </div>
@@ -97,7 +100,7 @@ export function ProductMoments({ item, moments }: { item: ProductItem; moments: 
                     <item.Icon strokeWidth={1.75} className="size-11" />
                   </span>
                 </div>
-              )}
+              ))}
             </div>
             <div className="flex flex-col gap-4">
               <span className="font-display text-5xl font-extrabold tracking-[-0.05em] text-ink-200">{formatNumber(locale, i + 1, { minimumIntegerDigits: 2 })}</span>
@@ -119,7 +122,7 @@ const FEATURE_ICONS = [
 ];
 
 /** What Satis gives this kind of business: four features, on a light panel. */
-export function ProductFeatures({ name, features }: { name: string; features: { title: string; body: string }[] }) {
+export function ProductFeatures({ name, features, icons = FEATURE_ICONS }: { name: string; features: { title: string; body: string }[]; icons?: { Icon: LucideIcon; tone: string }[] }) {
   const t = useTranslations("products");
   return (
     <section className="px-4 pt-24 sm:px-6 sm:pt-32">
@@ -130,7 +133,7 @@ export function ProductFeatures({ name, features }: { name: string; features: { 
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
           {features.map((f, i) => {
-            const { Icon, tone } = FEATURE_ICONS[i % FEATURE_ICONS.length];
+            const { Icon, tone } = icons[i % icons.length];
             return (
               <li key={f.title} className="flex flex-col gap-4 rounded-card border border-ink-100 bg-white p-7">
                 <span aria-hidden className={cn("flex size-12 items-center justify-center rounded-tile", tone)}>

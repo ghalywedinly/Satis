@@ -3,14 +3,23 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { FinalCta, HowItWorks } from "@/components/marketing/home";
 import { ProductFeatures, ProductGrid, ProductHero, ProductMoments } from "@/components/marketing/product-page";
-import { RestaurantCalculator } from "@/components/marketing/restaurant-calculator";
+import { ReachCalculator } from "@/components/marketing/reach-calculator";
 import { RestaurantMorning, RestaurantStory } from "@/components/marketing/restaurants-page";
+import { SoftwareDashboard, SoftwareHeroVisual, SoftwareStory, softwareMomentVisuals } from "@/components/marketing/software-page";
+import { AppWindow, Gauge, GitCompareArrows, Lightbulb } from "lucide-react";
 import { ALL_PRODUCTS, CATEGORIES, STORE_TYPES, productBySlug } from "@/components/marketing/products";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { routing } from "@/lib/i18n/routing";
 import { resolveLocale } from "@/lib/i18n/server";
 import { pageAlternates } from "@/lib/seo";
+
+const SOFTWARE_ICONS = [
+  { Icon: AppWindow, tone: "bg-ultramarine text-white" },
+  { Icon: Gauge, tone: "bg-zest text-ink" },
+  { Icon: GitCompareArrows, tone: "bg-mint text-ink" },
+  { Icon: Lightbulb, tone: "bg-ember text-ink" },
+];
 
 // Every product page is known ahead of time; unknown slugs are 404s.
 export const dynamicParams = false;
@@ -56,14 +65,38 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           eyebrow={isStore ? `${t("items.stores.name")} · ${t(`items.${item.key}.name`)}` : t(`items.${item.key}.name`)}
           title={t(`items.${item.key}.title`)}
           body={t(`items.${item.key}.body`)}
+          visual={item.key === "software" ? <SoftwareHeroVisual /> : undefined}
         />
         {item.key === "restaurants" ? (
           <>
             <RestaurantStory />
             <ProductMoments item={item} moments={moments} />
             <RestaurantMorning />
-            <RestaurantCalculator />
+            <ReachCalculator
+              namespace="products.restaurantsPage.calculator"
+              factor={30}
+              fields={[
+                { key: "guests", min: 50, max: 1000, step: 10, initial: 250 },
+                { key: "branches", min: 1, max: 30, step: 1, initial: 3 },
+                { key: "answer", min: 2, max: 30, step: 1, initial: 10, percent: true },
+              ]}
+            />
             <ProductFeatures name={t(`items.${item.key}.name`)} features={features} />
+          </>
+        ) : item.key === "software" ? (
+          <>
+            <SoftwareStory />
+            <ProductMoments item={item} moments={moments} visuals={softwareMomentVisuals()} />
+            <SoftwareDashboard />
+            <ReachCalculator
+              namespace="products.softwarePage.calculator"
+              fields={[
+                { key: "customers", min: 500, max: 100000, step: 500, initial: 10000 },
+                { key: "see", min: 5, max: 100, step: 5, initial: 30, percent: true },
+                { key: "answer", min: 5, max: 50, step: 1, initial: 15, percent: true },
+              ]}
+            />
+            <ProductFeatures name={t(`items.${item.key}.name`)} features={features} icons={SOFTWARE_ICONS} />
           </>
         ) : (
           <>
