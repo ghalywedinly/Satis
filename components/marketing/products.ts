@@ -47,7 +47,7 @@ export const STORE_TYPES: ProductItem[] = [
 export const CATEGORIES: (ProductItem & { children?: ProductItem[] })[] = [
   { key: "stores", slug: "stores", Icon: Store, tone: "bg-zest text-ink", children: STORE_TYPES },
   { key: "ecommerce", slug: "ecommerce", Icon: ShoppingCart, tone: "bg-ember text-ink" },
-  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white", art: true, heroCrop: "xl:object-[92%_50%]", heroBody: "xl:max-w-[29ch]" },
+  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white", art: true, heroCrop: "xl:object-[50%_50%]", heroBody: "xl:max-w-[29ch]" },
 ];
 
 export const ALL_PRODUCTS: ProductItem[] = [...CATEGORIES, ...STORE_TYPES];
