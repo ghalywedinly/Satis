@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/routing";
 import { createMissingLinks } from "../actions";
 
-export function CreateMissingLinks({ surveyId }: { surveyId: string }) {
-  const t = useTranslations("surveys.share");
+export function CreateMissingLinks({ surveyId, inApp = false }: { surveyId: string; inApp?: boolean }) {
+  const t = useTranslations(inApp ? "surveys.shareApp" : "surveys.share");
   const locale = useLocale() as Locale;
   const [pending, startTransition] = useTransition();
   return (

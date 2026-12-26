@@ -7,6 +7,7 @@ import { fieldErrorsFrom, text, type ErrorKey, type FormState } from "@/lib/form
 import type { Locale } from "@/lib/i18n/routing";
 import { captureServerEvent } from "@/lib/observability/analytics";
 import { getActiveMembership } from "@/lib/org/context";
+import { hasFeature } from "@/lib/org/products";
 import { can, type Permission } from "@/lib/permissions";
 import { dbErrorKey } from "@/lib/supabase/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -22,6 +23,8 @@ async function authorize(locale: Locale, permission: Permission) {
   const user = await requireUser(locale);
   const membership = await getActiveMembership();
   if (!membership || !can(membership.role, permission)) return null;
+  // Coupons belong to Stores and Online; Software businesses don't have them.
+  if (!hasFeature(membership.organization.product_line, "coupons")) return null;
   return { user, organizationId: membership.organization.id };
 }
 

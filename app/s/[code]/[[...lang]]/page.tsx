@@ -6,6 +6,28 @@ import { SurveyForm } from "@/modules/surveys/components/survey-form";
 import { normalizeParticipantCode } from "@/modules/surveys/definition";
 import { getPublicSurvey, resolveSurveyLocale } from "@/modules/surveys/public-data";
 
+/** Query keys that mean something to Satis itself, never stored as customer details. */
+const RESERVED = new Set(["p", "embed"]);
+const DETAIL_KEY = /^[a-z][a-z0-9_]{0,31}$/;
+// Details are IDs and attributes, never personal data (the database drops these too).
+const PERSONAL_KEY = /(^|_)(email|e_mail|mail|name|phone|mobile|tel)(_|$)/;
+const EMAIL = /[^@\s]+@[^@\s]+\.[^@\s]+/;
+
+/**
+ * Details about the customer that a software company puts in the link or passes through the widget,
+ * for example /s/{code}?plan=pro&version=4.2.0. Up to 10 short values; tracking tags are ignored.
+ */
+function customerDetails(query: Record<string, string | string[] | undefined>): Record<string, string> | undefined {
+  const entries = Object.entries(query)
+    .filter(
+      ([key, value]) =>
+        DETAIL_KEY.test(key) && !PERSONAL_KEY.test(key) && !RESERVED.has(key) && !key.startsWith("utm_") && typeof value === "string" && value.trim() !== "" && !EMAIL.test(value),
+    )
+    .slice(0, 10)
+    .map(([key, value]) => [key, (value as string).trim().slice(0, 120)]);
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
 export async function generateMetadata({ params }: PageProps<"/s/[code]/[[...lang]]">): Promise<Metadata> {
   const { code } = await params;
   const survey = await getPublicSurvey(code);
@@ -16,7 +38,11 @@ export async function generateMetadata({ params }: PageProps<"/s/[code]/[[...lan
 export default async function PublicSurveyPage({ params, searchParams }: PageProps<"/s/[code]/[[...lang]]">) {
   const { code, lang } = await params;
   // Researchers can put a participant's code in the link: /s/{code}?p=P-014.
-  const { p } = await searchParams;
+  const query = await searchParams;
+  const { p } = query;
+  // Opened by the in-app widget: fit its frame and tell it when the customer is done.
+  const embedded = query.embed === "1";
+  const context = customerDetails(query);
   const survey = await getPublicSurvey(code);
   const locale = resolveSurveyLocale(survey, lang);
   const labels = (await loadMessages(locale ?? "ar")).publicSurvey;
@@ -45,9 +71,11 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
   const { definition } = survey;
   const other = definition.locales.find((l) => l !== locale);
   const participant = typeof p === "string" ? (normalizeParticipantCode(p) ?? "") : "";
-  const query = participant ? `?p=${encodeURIComponent(participant)}` : "";
-  const otherLanguageHref = other ? (other === definition.defaultLocale ? `/s/${code}` : `/s/${code}/${other}`) + query : undefined;
-  captureServerEvent("survey_started", `link:${survey.linkId}`, { locale });
+  // Switching language keeps the participant code, the embedded mode and the customer details.
+  const keep = new URLSearchParams({ ...(participant ? { p: participant } : {}), ...(embedded ? { embed: "1" } : {}), ...context });
+  const suffix = keep.size > 0 ? `?${keep}` : "";
+  const otherLanguageHref = other ? (other === definition.defaultLocale ? `/s/${code}` : `/s/${code}/${other}`) + suffix : undefined;
+  captureServerEvent("survey_started", `link:${survey.linkId}`, { locale, embedded });
 
   return (
     <main>
@@ -57,7 +85,7 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
         organizationName={survey.organizationName}
         locationName={survey.locationName}
         labels={labels}
-        mode={{ kind: "live", code, versionId: survey.versionId }}
+        mode={{ kind: "live", code, versionId: survey.versionId, context, embedded }}
         otherLanguageHref={otherLanguageHref}
         study={survey.study}
         initialParticipantCode={participant}

@@ -5,14 +5,14 @@ import { getCurrentUser, requireUser } from "@/lib/auth/session";
 import { redirect } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { BusinessType, OrgRole } from "@/types/database";
+import type { BusinessType, OrgRole, ProductLine } from "@/types/database";
 
 /** Which business the user is working in. Always re-checked against their memberships. */
 export const ACTIVE_ORG_COOKIE = "satis_org";
 
 export type Membership = {
   role: OrgRole;
-  organization: { id: string; name: string; business_type: BusinessType; default_locale: "ar" | "en" };
+  organization: { id: string; name: string; business_type: BusinessType; product_line: ProductLine; default_locale: "ar" | "en" };
 };
 
 export const getMemberships = cache(async (): Promise<Membership[]> => {
@@ -21,7 +21,7 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("organization_members")
-    .select("role, organization:organizations(id, name, business_type, default_locale)")
+    .select("role, organization:organizations(id, name, business_type, product_line, default_locale)")
     .eq("user_id", user.id);
   return (data ?? [])
     .filter((m): m is Membership => m.organization !== null)

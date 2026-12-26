@@ -92,6 +92,13 @@
     "tagName": "اسم الوسم",
     "tagPlaceholder": "مثال: وقت الانتظار",
     "removeTag": "أزل الوسم {tag}",
-    "saved": "تم الحفظ"
+    "saved": "تم الحفظ",
+    "touchpoint": "نقطة التواصل",
+    "customer": {
+      "user": "معرّف العميل",
+      "plan": "الباقة",
+      "version": "إصدار التطبيق",
+      "platform": "المنصة"
+    }
   }
 }

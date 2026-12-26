@@ -15,7 +15,8 @@
   "unpublishedChanges": "Unpublished changes",
   "tabs": {
     "edit": "Edit",
-    "share": "QR codes"
+    "share": "QR codes",
+    "shareApp": "Add to your app"
   },
   "builder": {
     "backToSurveys": "All surveys",
@@ -222,5 +223,28 @@
         "product": "New product or menu"
       }
     }
+  },
+  "shareApp": {
+    "title": "Add to your app",
+    "subtitle": "Each touchpoint has its own code, so you know where every answer came from. Paste it once; the survey updates when you publish changes.",
+    "notPublished": "Publish the survey first to get its code.",
+    "widgetTitle": "In-app widget",
+    "widgetHint": "Paste before the closing body tag of your app. A feedback button appears in the corner and opens the survey in a small window.",
+    "identifyTitle": "Know who answered",
+    "identifyHint": "After sign-in, pass the customer's ID, plan and app version. You'll see them next to every answer and can compare results by plan. Send an internal ID, never an email or a name.",
+    "openTitle": "Open it from your own menu",
+    "openHint": "Add data-button=\"false\" to hide the floating button, then open the survey from a \"Give feedback\" menu item.",
+    "linkTitle": "Survey link",
+    "linkHint": "For emails and support chats. Add details to the link, for example ?plan=pro.",
+    "copyCode": "Copy code",
+    "codeCopied": "Code copied.",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "open": "Open survey",
+    "active": "Collecting feedback",
+    "inactive": "Paused at this touchpoint",
+    "toggle": "Collect feedback at {location}",
+    "missingTitle": "Touchpoints without a code",
+    "createMissing": "Create codes for new touchpoints"
   }
 }

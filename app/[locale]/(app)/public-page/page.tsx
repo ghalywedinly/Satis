@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,6 +8,7 @@ import { formatCount } from "@/lib/i18n/format";
 import { Link, redirect } from "@/lib/i18n/navigation";
 import { resolveLocale } from "@/lib/i18n/server";
 import { requireMembership } from "@/lib/org/context";
+import { hasFeature } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
 import { siteOrigin } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -25,6 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/public-p
 export default async function PublicPageSettings({ params }: PageProps<"/[locale]/public-page">) {
   const locale = await resolveLocale(params);
   const { membership } = await requireMembership(locale);
+  if (!hasFeature(membership.organization.product_line, "publicPage")) notFound();
   if (!can(membership.role, "organization.edit")) redirect({ href: "/dashboard", locale });
   const org = membership.organization;
   const [t, data] = await Promise.all([getTranslations({ locale, namespace: "score.settings" }), getScoreSettings(org.id)]);

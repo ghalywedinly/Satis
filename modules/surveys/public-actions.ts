@@ -23,6 +23,11 @@ const inputSchema = z.object({
   answers: answersSchema,
   // Research studies that match participants: the code the participant entered.
   participantCode: z.string().max(60).optional(),
+  // Software surveys: details the company's app passed in (plan, version...). Cleaned again by the database.
+  context: z
+    .record(z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), z.string().max(120))
+    .refine((c) => Object.keys(c).length <= 10)
+    .optional(),
   // Honeypot: a hidden field people never fill in, but naive bots do.
   website: z.string().max(200),
 });
@@ -61,6 +66,7 @@ export async function submitSurveyResponse(input: z.input<typeof inputSchema>): 
     p_answers: data.answers,
     p_device_type: device,
     p_participant_code: data.participantCode,
+    p_context: data.context,
   });
   if (error) {
     if (error.message === "survey_changed") return { error: "changed" };

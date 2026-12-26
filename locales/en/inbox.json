@@ -92,6 +92,13 @@
     "tagName": "Tag name",
     "tagPlaceholder": "For example: waiting time",
     "removeTag": "Remove tag {tag}",
-    "saved": "Saved"
+    "saved": "Saved",
+    "touchpoint": "Touchpoint",
+    "customer": {
+      "user": "Customer ID",
+      "plan": "Plan",
+      "version": "App version",
+      "platform": "Platform"
+    }
   }
 }

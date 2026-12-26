@@ -12,16 +12,19 @@ export async function SurveyHeader({
   survey,
   active,
   canManage,
+  inApp = false,
 }: {
   locale: Locale;
   survey: SurveyRow;
   active: "edit" | "share";
   canManage: boolean;
+  /** Software businesses share surveys as an in-app widget, not QR codes. */
+  inApp?: boolean;
 }) {
   const [t, ts] = await Promise.all([getTranslations({ locale, namespace: "surveys" }), getTranslations({ locale, namespace: "studies" })]);
   const tabs = [
     { key: "edit", href: `/surveys/${survey.id}`, label: t("tabs.edit") },
-    { key: "share", href: `/surveys/${survey.id}/share`, label: t("tabs.share") },
+    { key: "share", href: `/surveys/${survey.id}/share`, label: inApp ? t("tabs.shareApp") : t("tabs.share") },
   ] as const;
 
   return (

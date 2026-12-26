@@ -6,7 +6,8 @@ import { formatCount, formatDate, formatNumber, formatPercent, intlLocale } from
 import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { resolveLocale } from "@/lib/i18n/server";
-import { requireMembership } from "@/lib/org/context";
+import { getActiveMembership, requireMembership } from "@/lib/org/context";
+import { placesNamespace } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,8 @@ const SORTS = ["rating", "responses", "name"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/locations">): Promise<Metadata> {
   const locale = await resolveLocale(params);
-  const t = await getTranslations({ locale, namespace: "locations" });
+  const membership = await getActiveMembership();
+  const t = await getTranslations({ locale, namespace: placesNamespace(membership?.organization.product_line ?? "stores") as "locations" });
   return { title: t("metaTitle") };
 }
 
@@ -40,7 +42,8 @@ function timeAgo(locale: Locale, iso: string, now: number) {
 export default async function LocationsPage({ params, searchParams }: PageProps<"/[locale]/locations">) {
   const locale = await resolveLocale(params);
   const { membership } = await requireMembership(locale);
-  const t = await getTranslations({ locale, namespace: "locations" });
+  // Software businesses see the same page as "Touchpoints" (same keys, different words).
+  const t = await getTranslations({ locale, namespace: placesNamespace(membership.organization.product_line) as "locations" });
   const canManage = can(membership.role, "locations.manage");
   const organizationId = membership.organization.id;
 

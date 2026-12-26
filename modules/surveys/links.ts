@@ -12,6 +12,9 @@ export const newPublicCode = () => Array.from({ length: 8 }, () => ALPHABET[rand
 export const surveyUrl = (code: string) =>
   new URL(`/s/${code}`, process.env.NEXT_PUBLIC_SURVEY_BASE_URL || publicEnv.NEXT_PUBLIC_SITE_URL).toString();
 
+/** The in-app widget script that software businesses paste into their product. */
+export const widgetScriptUrl = () => new URL("/widget.js", process.env.NEXT_PUBLIC_SURVEY_BASE_URL || publicEnv.NEXT_PUBLIC_SITE_URL).toString();
+
 type Supabase = Awaited<ReturnType<typeof createSupabaseServerClient>>;
 
 /** Gives every active location of the business a QR link for the survey. Returns how many were created. */

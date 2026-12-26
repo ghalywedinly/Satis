@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { isPlatformAdmin } from "@/modules/bookings/queries";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
 import { AnalyticsIdentity } from "@/components/app-shell/analytics-identity";
 import { AppFrame } from "@/components/app-shell/app-frame";
 import { SIDEBAR_COOKIE } from "@/components/app-shell/sidebar-cookie";
@@ -9,6 +10,7 @@ import { getProfile } from "@/lib/auth/session";
 import { formatCount } from "@/lib/i18n/format";
 import { resolveLocale } from "@/lib/i18n/server";
 import { getMemberships, requireMembership } from "@/lib/org/context";
+import { hasFeature } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
 import { countUnread } from "@/modules/feedback/queries";
 
@@ -27,15 +29,17 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
     cookies(),
   ]);
   const admin = await isPlatformAdmin();
+  const product = membership.organization.product_line;
 
   const nav: NavItem[] = [
     { href: "/dashboard", label: "dashboard" },
     { href: "/inbox", label: "inbox", group: "feedback", badge: unread > 0 ? formatCount(locale, Math.min(unread, 99)) + (unread > 99 ? "+" : "") : undefined },
-    { href: "/coupons", label: "coupons", group: "feedback" },
-    ...(can(membership.role, "organization.edit") ? [{ href: "/public-page", label: "score", group: "feedback" } as const] : []),
+    // Each product shows only its own features (lib/org/products.ts).
+    ...(hasFeature(product, "coupons") ? [{ href: "/coupons", label: "coupons", group: "feedback" } as const] : []),
+    ...(hasFeature(product, "publicPage") && can(membership.role, "organization.edit") ? [{ href: "/public-page", label: "score", group: "feedback" } as const] : []),
     { href: "/surveys", label: "surveys", group: "collect" },
     { href: "/studies", label: "studies", group: "collect" },
-    { href: "/locations", label: "locations", group: "collect" },
+    { href: "/locations", label: product === "software" ? "touchpoints" : "locations", group: "collect" },
     { href: "/team", label: "team", group: "setup" },
     ...(can(membership.role, "organization.edit") ? [{ href: "/settings", label: "settings", group: "setup" } as const] : []),
     // The Satis team's own area (demo bookings); hidden for everyone else.
@@ -60,8 +64,17 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
         email={user.email ?? null}
         initialCollapsed={cookieStore.get(SIDEBAR_COOKIE)?.value === "collapsed"}
       >
-        {children}
+        {product === "software" ? <SoftwareWording>{children}</SoftwareWording> : children}
       </AppFrame>
     </div>
   );
+}
+
+/**
+ * Software businesses collect feedback at touchpoints, not branches: the same screens, with the
+ * "locations" wording swapped for "touchpoints" in client components below this point.
+ */
+async function SoftwareWording({ children }: { children: React.ReactNode }) {
+  const messages = await getMessages();
+  return <NextIntlClientProvider messages={{ ...messages, locations: messages.touchpoints }}>{children}</NextIntlClientProvider>;
 }

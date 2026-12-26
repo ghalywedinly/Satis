@@ -31,6 +31,7 @@ export type Database = {
           id: string;
           name: string;
           business_type: Database["public"]["Enums"]["business_type"];
+          product_line: Database["public"]["Enums"]["product_line"];
           default_locale: Database["public"]["Enums"]["app_locale"];
           timezone: string;
           created_by: string | null;
@@ -44,6 +45,7 @@ export type Database = {
           id?: string;
           name: string;
           business_type: Database["public"]["Enums"]["business_type"];
+          product_line?: Database["public"]["Enums"]["product_line"];
           default_locale?: Database["public"]["Enums"]["app_locale"];
           timezone?: string;
           created_by?: string | null;
@@ -330,6 +332,7 @@ export type Database = {
       survey_responses: {
         Row: {
           participant_code: string | null;
+          context: Json | null;
           id: string;
           organization_id: string;
           survey_id: string;
@@ -609,6 +612,7 @@ export type Database = {
           p_default_locale: Database["public"]["Enums"]["app_locale"];
           p_location_name: string;
           p_location_city?: string | null;
+          p_product_line?: Database["public"]["Enums"]["product_line"];
         };
         Returns: string;
       };
@@ -681,6 +685,7 @@ export type Database = {
           p_answers: Json;
           p_device_type: string;
           p_participant_code?: string;
+          p_context?: Json;
         };
         Returns: string;
       };
@@ -748,6 +753,7 @@ export type Database = {
       coupon_discount_type: "percent" | "amount";
       ai_sentiment: "positive" | "neutral" | "negative" | "mixed";
       coupon_offer_status: "active" | "paused" | "archived";
+      product_line: "stores" | "online" | "software";
       business_type: "restaurant" | "cafe" | "retail" | "clinic" | "beauty" | "hotel" | "gym" | "entertainment" | "other";
     };
     CompositeTypes: { [_ in never]: never };
@@ -756,6 +762,7 @@ export type Database = {
 
 export type OrgRole = Database["public"]["Enums"]["org_role"];
 export type BusinessType = Database["public"]["Enums"]["business_type"];
+export type ProductLine = Database["public"]["Enums"]["product_line"];
 export type SurveyStatus = Database["public"]["Enums"]["survey_status"];
 export type ResponseStatus = Database["public"]["Enums"]["response_status"];
 export type RatingSentiment = "positive" | "neutral" | "negative";

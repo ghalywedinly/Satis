@@ -25,7 +25,7 @@ export default async function SurveyEditPage({ params }: PageProps<"/[locale]/su
 
   return (
     <div className="flex flex-col gap-6">
-      <SurveyHeader locale={locale} survey={survey} active="edit" canManage={canManage} />
+      <SurveyHeader locale={locale} survey={survey} active="edit" canManage={canManage} inApp={membership.organization.product_line === "software"} />
       <SurveyBuilder
         surveyId={survey.id}
         initialDraft={toDraft(survey)}

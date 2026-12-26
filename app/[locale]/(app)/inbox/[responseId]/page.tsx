@@ -19,6 +19,9 @@ import { filtersToQuery, parseFilters } from "@/modules/feedback/filters";
 import { getResponse, listTags, type ResponseAnswer } from "@/modules/feedback/queries";
 import { textIn, type Question } from "@/modules/surveys/definition";
 
+
+const CUSTOMER_KEYS = ["user", "plan", "version", "platform"] as const;
+type CustomerKey = (typeof CUSTOMER_KEYS)[number];
 export async function generateMetadata({ params }: PageProps<"/[locale]/inbox/[responseId]">): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const t = await getTranslations({ locale, namespace: "inbox.detail" });
@@ -58,9 +61,9 @@ export default async function ResponsePage({ params, searchParams }: PageProps<"
     return answer.text ?? null;
   };
 
-  const details: { label: string; value: string }[] = [
+  const details: { label: string; value: string; ltr?: boolean }[] = [
     { label: t("detail.survey"), value: response.survey?.name ?? "" },
-    { label: t("detail.location"), value: response.location?.name ?? "" },
+    { label: membership.organization.product_line === "software" ? t("detail.touchpoint") : t("detail.location"), value: response.location?.name ?? "" },
     {
       label: t("detail.submitted"),
       value: formatDate(locale, response.submitted_at, { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }),
@@ -69,6 +72,12 @@ export default async function ResponsePage({ params, searchParams }: PageProps<"
     ...(response.device_type
       ? [{ label: t("detail.device"), value: t(`detail.devices.${response.device_type as "mobile" | "tablet" | "desktop"}`) }]
       : []),
+    // Details the company's app passed in (plan, version...): known keys get a label, others show as sent.
+    ...Object.entries((response.context ?? {}) as Record<string, string>).map(([key, value]) => ({
+      label: CUSTOMER_KEYS.includes(key as CustomerKey) ? t(`detail.customer.${key as CustomerKey}`) : key,
+      value: String(value),
+      ltr: true,
+    })),
   ];
 
   return (
@@ -151,7 +160,7 @@ export default async function ResponsePage({ params, searchParams }: PageProps<"
               {details.map((d) => (
                 <div key={d.label} className="flex flex-col gap-0.5">
                   <dt className="text-muted-foreground">{d.label}</dt>
-                  <dd className="font-medium">{d.value}</dd>
+                  <dd className="font-medium">{d.ltr ? <bdi dir="ltr">{d.value}</bdi> : d.value}</dd>
                 </div>
               ))}
             </dl>
