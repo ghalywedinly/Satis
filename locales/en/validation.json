@@ -14,5 +14,8 @@
   "phone": "Enter a valid mobile number.",
   "meetingLink": "Enter a link starting with https://",
   "slug": "Use 3 to 40 lowercase English letters, numbers or dashes.",
-  "website": "Enter a web address like example.com"
+  "website": "Enter a web address like example.com",
+  "detailKey": "Use lowercase letters, digits and _ (like plan).",
+  "personalDetail": "Rules can't use names, emails or phone numbers.",
+  "eventName": "Use lowercase letters, digits and _ (like exported_report)."
 }

@@ -40,6 +40,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
     { href: "/surveys", label: "surveys", group: "collect" },
     { href: "/studies", label: "studies", group: "collect" },
     { href: "/locations", label: product === "software" ? "touchpoints" : "locations", group: "collect" },
+    ...(hasFeature(product, "inAppWidget") ? [{ href: "/install", label: "install", group: "collect" } as const] : []),
     { href: "/team", label: "team", group: "setup" },
     ...(can(membership.role, "organization.edit") ? [{ href: "/settings", label: "settings", group: "setup" } as const] : []),
     // The Satis team's own area (demo bookings); hidden for everyone else.

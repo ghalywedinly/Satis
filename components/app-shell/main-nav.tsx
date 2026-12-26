@@ -1,14 +1,14 @@
 "use client";
 
-import { BadgeCheck, CalendarCheck, ClipboardList, FlaskConical, LayoutDashboard, MapPin, MessageSquareText, MousePointerClick, Settings, TicketPercent, UsersRound, type LucideIcon } from "lucide-react";
+import { BadgeCheck, CalendarCheck, ClipboardList, FlaskConical, LayoutDashboard, MapPin, MessageSquareText, MousePointerClick, PlugZap, Settings, TicketPercent, UsersRound, type LucideIcon } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export type NavItem = {
-  href: "/dashboard" | "/inbox" | "/surveys" | "/studies" | "/coupons" | "/locations" | "/team" | "/settings" | "/admin/bookings" | "/public-page";
-  label: "dashboard" | "inbox" | "surveys" | "studies" | "coupons" | "locations" | "touchpoints" | "team" | "settings" | "bookings" | "score";
+  href: "/dashboard" | "/inbox" | "/surveys" | "/studies" | "/coupons" | "/locations" | "/install" | "/team" | "/settings" | "/admin/bookings" | "/public-page";
+  label: "dashboard" | "inbox" | "surveys" | "studies" | "coupons" | "locations" | "touchpoints" | "install" | "team" | "settings" | "bookings" | "score";
   /** Pre-formatted count shown next to the label (e.g. unread feedback). */
   badge?: string;
   /** Section heading shown above the item in the expanded sidebar. */
@@ -24,6 +24,7 @@ const ICONS: Record<NavItem["label"], LucideIcon> = {
   coupons: TicketPercent,
   locations: MapPin,
   touchpoints: MousePointerClick,
+  install: PlugZap,
   team: UsersRound,
   settings: Settings,
   score: BadgeCheck,

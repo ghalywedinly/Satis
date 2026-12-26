@@ -6,12 +6,13 @@ import { getActiveMembership, requireMembership } from "@/lib/org/context";
 import { hasFeature } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { AppSetupGuide, AppShareCard } from "@/modules/surveys/components/app-share-card";
+import { AppShareCard, InstallNotice } from "@/modules/surveys/components/app-share-card";
 import { CreateMissingLinks } from "@/modules/surveys/components/create-missing-links";
 import { ShareCard } from "@/modules/surveys/components/share-card";
 import { SurveyHeader } from "@/modules/surveys/components/survey-header";
-import { surveyUrl, widgetScriptUrl } from "@/modules/surveys/links";
+import { surveyUrl } from "@/modules/surveys/links";
 import { getSurvey } from "@/modules/surveys/queries";
+import { parseAudience } from "@/modules/widget/rules";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/surveys/[surveyId]/share">): Promise<Metadata> {
   const locale = await resolveLocale(params);
@@ -32,9 +33,17 @@ export default async function SurveySharePage({ params }: PageProps<"/[locale]/s
   const canManage = can(membership.role, "surveys.manage");
 
   const supabase = await createSupabaseServerClient();
-  const [{ data: links }, { data: locations }] = await Promise.all([
-    supabase.from("survey_links").select("id, public_code, is_active, location:locations(id, name, archived_at)").eq("survey_id", survey.id),
+  const [{ data: links }, { data: locations }, { data: org }] = await Promise.all([
+    supabase
+      .from("survey_links")
+      .select(
+        "id, public_code, is_active, widget_trigger, widget_delay, widget_event, widget_audience, widget_page, widget_repeat_days, widget_sample, location:locations(id, name, archived_at)",
+      )
+      .eq("survey_id", survey.id),
     supabase.from("locations").select("id, name").eq("organization_id", membership.organization.id).is("archived_at", null).order("name"),
+    inApp
+      ? supabase.from("organizations").select("widget_seen_at, widget_seen_events, widget_seen_details").eq("id", membership.organization.id).single()
+      : Promise.resolve({ data: null }),
   ]);
   const visible = (links ?? []).filter((l) => l.location && !l.location.archived_at);
   const linked = new Set(visible.map((l) => l.location!.id));
@@ -48,19 +57,34 @@ export default async function SurveySharePage({ params }: PageProps<"/[locale]/s
       ) : (
         <>
           <p className="max-w-2xl text-muted-foreground">{t("subtitle")}</p>
+          {inApp && <InstallNotice connected={!!org?.widget_seen_at} />}
           <ul className="flex flex-col gap-4">
             {visible
               .sort((a, b) => a.location!.name.localeCompare(b.location!.name))
               .map((link) => {
                 const data = { id: link.id, code: link.public_code, url: surveyUrl(link.public_code), locationName: link.location!.name, isActive: link.is_active };
                 return inApp ? (
-                  <AppShareCard key={link.id} link={data} widgetSrc={widgetScriptUrl()} canManage={canManage} />
+                  <AppShareCard
+                    key={link.id}
+                    link={data}
+                    canManage={canManage}
+                    seenEvents={org?.widget_seen_events ?? []}
+                    seenDetails={org?.widget_seen_details ?? []}
+                    rule={{
+                      trigger: link.widget_trigger,
+                      delay: link.widget_delay,
+                      event: link.widget_event,
+                      audience: parseAudience(link.widget_audience),
+                      page: link.widget_page,
+                      repeatDays: link.widget_repeat_days,
+                      sample: link.widget_sample,
+                    }}
+                  />
                 ) : (
                   <ShareCard key={link.id} surveyId={survey.id} canManage={canManage} link={data} />
                 );
               })}
           </ul>
-          {inApp && visible.length > 0 && <AppSetupGuide />}
           {missing.length > 0 && canManage && (
             <section className="flex flex-col items-start gap-3 rounded-card border border-dashed border-ink-200 p-5">
               <h2 className="font-sans text-base font-semibold">{t("missingTitle")}</h2>

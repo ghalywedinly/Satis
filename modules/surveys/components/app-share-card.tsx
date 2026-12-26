@@ -1,53 +1,33 @@
 "use client";
 
 import { useOptimistic, useState, useTransition } from "react";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, CircleCheck, Copy, ExternalLink, PlugZap } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
+import { RuleEditor } from "@/modules/widget/components/rule-editor";
+import type { WidgetRule } from "@/modules/widget/rules";
 import { setLinkActive } from "../actions";
 import type { ShareLink } from "./share-card";
 
-/** Code shown to developers; never translated. */
-const installCode = (src: string, code: string) => `<script src="${src}" data-survey="${code}" async></script>`;
-const IDENTIFY_CODE = `window.Satis = window.Satis || [];
-Satis.push(["identify", {
-  user: "u_1842",
-  plan: "pro",
-  version: "4.2.0"
-}]);`;
-const OPEN_CODE = `Satis.push(["open"]);`;
-
-function CodeBlock({ code, label }: { code: string; label: string }) {
-  const t = useTranslations("surveys.shareApp");
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="flex flex-col gap-2">
-      <pre dir="ltr" aria-label={label} className="overflow-x-auto rounded-control bg-ink px-4 py-3 text-start font-mono text-[13px] leading-relaxed text-white">
-        <code>{code}</code>
-      </pre>
-      <Button
-        variant="outline"
-        size="sm"
-        className="self-start"
-        onClick={async () => {
-          await navigator.clipboard.writeText(code);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2000);
-        }}
-      >
-        {copied ? <Check aria-hidden strokeWidth={1.75} /> : <Copy aria-hidden strokeWidth={1.75} />}
-        <span aria-live="polite">{copied ? t("codeCopied") : t("copyCode")}</span>
-      </Button>
-    </div>
-  );
-}
-
 /**
- * Sharing for software businesses: the in-app widget code for one touchpoint, how to pass the
- * customer's details, and the plain link for emails and support chats. No QR codes.
+ * Sharing for software businesses: when this touchpoint's survey appears inside the app (set
+ * without code; the app installs Satis once), and the plain link for emails and support chats.
  */
-export function AppShareCard({ link, widgetSrc, canManage }: { link: ShareLink; widgetSrc: string; canManage: boolean }) {
+export function AppShareCard({
+  link,
+  rule,
+  seenEvents,
+  seenDetails,
+  canManage,
+}: {
+  link: ShareLink;
+  rule: WidgetRule;
+  seenEvents: string[];
+  seenDetails: string[];
+  canManage: boolean;
+}) {
   const t = useTranslations("surveys.shareApp");
   const locale = useLocale() as Locale;
   const [copied, setCopied] = useState(false);
@@ -77,20 +57,15 @@ export function AppShareCard({ link, widgetSrc, canManage }: { link: ShareLink; 
         </label>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <section className="flex min-w-0 flex-col gap-2">
-        <h4 className="font-sans text-sm font-semibold">{t("widgetTitle")}</h4>
-        <p className="max-w-[70ch] text-sm text-muted-foreground">{t("widgetHint")}</p>
-        <CodeBlock code={installCode(widgetSrc, link.code)} label={t("widgetTitle")} />
-      </section>
+      <RuleEditor linkId={link.id} initial={rule} seenEvents={seenEvents} seenDetails={seenDetails} canManage={canManage} />
 
-      <section className="flex min-w-0 flex-col gap-2">
+      <section className="flex min-w-0 flex-col gap-2 border-t border-border pt-4">
         <h4 className="font-sans text-sm font-semibold">{t("linkTitle")}</h4>
         <p className="text-sm text-muted-foreground">{t("linkHint")}</p>
-        <bdi dir="ltr" className="truncate text-sm">
-          {link.url}
-        </bdi>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <bdi dir="ltr" className="min-w-0 truncate text-sm">
+            {link.url}
+          </bdi>
           <Button
             variant="outline"
             size="sm"
@@ -111,26 +86,38 @@ export function AppShareCard({ link, widgetSrc, canManage }: { link: ShareLink; 
           </Button>
         </div>
       </section>
-      </div>
     </li>
   );
 }
 
-/** Shown once below the touchpoints: how to pass customer details and open the survey from a menu. */
-export function AppSetupGuide() {
+/** Above the touchpoints: install Satis once, or a short note that it is connected. */
+export function InstallNotice({ connected }: { connected: boolean }) {
   const t = useTranslations("surveys.shareApp");
+  if (connected)
+    return (
+      <p className="flex flex-wrap items-center gap-2 text-sm text-mint-700">
+        <CircleCheck aria-hidden strokeWidth={1.75} className="size-4" />
+        {t("connected")}
+        <Link href="/install" className="font-semibold text-ultramarine underline-offset-4 hover:underline">
+          {t("connectedCta")}
+        </Link>
+      </p>
+    );
   return (
-    <section className="grid gap-5 rounded-card border border-border bg-ink-50 p-5 lg:grid-cols-2">
-      <div className="flex min-w-0 flex-col gap-2">
-        <h2 className="font-sans text-base font-semibold">{t("identifyTitle")}</h2>
-        <p className="text-sm text-muted-foreground">{t("identifyHint")}</p>
-        <CodeBlock code={IDENTIFY_CODE} label={t("identifyTitle")} />
+    <section className="flex flex-wrap items-center gap-4 rounded-card border border-dashed border-ink-200 bg-white p-5">
+      <span className="grid size-10 place-items-center rounded-control bg-zest text-ink">
+        <PlugZap aria-hidden strokeWidth={1.75} className="size-5" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <h2 className="font-sans text-base font-semibold">{t("installTitle")}</h2>
+        <p className="text-sm text-muted-foreground">{t("installBody")}</p>
       </div>
-      <div className="flex min-w-0 flex-col gap-2">
-        <h2 className="font-sans text-base font-semibold">{t("openTitle")}</h2>
-        <p className="text-sm text-muted-foreground">{t("openHint")}</p>
-        <CodeBlock code={OPEN_CODE} label={t("openTitle")} />
-      </div>
+      <Button asChild>
+        <Link href="/install">
+          {t("installCta")}
+          <ArrowRight aria-hidden strokeWidth={1.75} className="rtl:-scale-x-100" />
+        </Link>
+      </Button>
     </section>
   );
 }

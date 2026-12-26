@@ -43,7 +43,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip API routes, auth link handling, analytics/monitoring tunnels, the public survey,
+  // Skip API routes, auth link handling, analytics/monitoring tunnels, the public survey and install guide,
   // Next internals and files with an extension.
-  matcher: ["/((?!api|auth|ingest|monitoring|s/|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api|auth|ingest|monitoring|s/|i/|_next|_vercel|.*\\..*).*)"],
 };

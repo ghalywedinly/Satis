@@ -32,6 +32,7 @@ const load = {
     pricing: (await import("./ar/pricing.json")).default,
     score: (await import("./ar/score.json")).default,
     products: (await import("./ar/products.json")).default,
+    install: (await import("./ar/install.json")).default,
   }),
   en: async () => ({
     common: (await import("./en/common.json")).default,
@@ -63,6 +64,7 @@ const load = {
     pricing: (await import("./en/pricing.json")).default,
     score: (await import("./en/score.json")).default,
     products: (await import("./en/products.json")).default,
+    install: (await import("./en/install.json")).default,
   }),
 } satisfies Record<Locale, () => Promise<unknown>>;
 

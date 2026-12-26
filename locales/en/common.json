@@ -27,7 +27,8 @@
       "collect": "Collect",
       "setup": "Setup"
     },
-    "score": "Satis Score"
+    "score": "Satis Score",
+    "install": "Install"
   },
   "actions": {
     "logIn": "Log in",
