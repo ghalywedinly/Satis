@@ -40,5 +40,73 @@
     "maybe": "Maybe",
     "no": "No",
     "comment": "What should we improve about it?"
+  },
+  "software": {
+    "thankYou": "Thanks for your feedback! Our team reads every answer.",
+    "appNps": {
+      "name": "Product recommendation (NPS)",
+      "nps": "How likely are you to recommend us to a friend or colleague?",
+      "reason": "What's the main reason for your score?"
+    },
+    "feature": {
+      "name": "Feature feedback",
+      "rating": "How useful is this feature for you?",
+      "often": "How often do you use it?",
+      "options": {
+        "daily": "Every day",
+        "weekly": "Every week",
+        "rarely": "Rarely",
+        "first": "This is my first time"
+      },
+      "comment": "What would make it more useful?"
+    },
+    "support": {
+      "name": "After support",
+      "rating": "How satisfied are you with the help you got?",
+      "solved": "Was your problem solved?",
+      "options": {
+        "yes": "Yes",
+        "partly": "Partly",
+        "no": "No"
+      },
+      "comment": "How could we have helped you better?"
+    },
+    "onboarding": {
+      "name": "After getting started",
+      "rating": "How easy was it to get started?",
+      "blockers": "Did anything slow you down?",
+      "options": {
+        "setup": "Setting things up",
+        "understanding": "Understanding how it works",
+        "feature": "A missing feature",
+        "pricing": "Pricing or plans",
+        "nothing": "Nothing, it was smooth"
+      },
+      "comment": "What would have made getting started easier?"
+    },
+    "fit": {
+      "name": "Product fit",
+      "feel": "How would you feel if you could no longer use our product?",
+      "options": {
+        "very": "Very disappointed",
+        "somewhat": "Somewhat disappointed",
+        "not": "Not disappointed"
+      },
+      "benefit": "What's the main benefit you get from it?",
+      "improve": "How can we make it better for you?"
+    },
+    "cancel": {
+      "name": "Why customers cancel",
+      "reason": "What's the main reason you're cancelling?",
+      "options": {
+        "price": "It's too expensive",
+        "feature": "It's missing something I need",
+        "hard": "It's hard to use",
+        "switching": "I'm switching to another product",
+        "noNeed": "I don't need it anymore"
+      },
+      "better": "What could we have done better?",
+      "thankYou": "Thanks for telling us. Your answer helps us improve, and you're welcome back any time."
+    }
   }
 }

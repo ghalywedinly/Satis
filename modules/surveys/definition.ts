@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n/routing";
+import type { ProductLine } from "@/types/database";
 
 /**
  * The survey content model, shared by the builder, the server and the public survey page.
@@ -65,8 +66,17 @@ export const THEME_PRESETS = {
 export type ThemePreset = keyof typeof THEME_PRESETS;
 
 /** Ready-made surveys a team can start from (modules/surveys/template.ts). */
-export const SURVEY_TEMPLATES = ["visit", "delivery", "nps", "product"] as const;
+export const SURVEY_TEMPLATES = ["visit", "delivery", "nps", "product", "appNps", "feature", "support", "onboarding", "fit", "cancel"] as const;
 export type SurveyTemplate = (typeof SURVEY_TEMPLATES)[number];
+
+/** Which templates each product offers; the first is what "Create survey" starts from. */
+export const TEMPLATES_BY_PRODUCT = {
+  stores: ["visit", "delivery", "nps", "product"],
+  online: ["visit", "delivery", "nps", "product"],
+  software: ["appNps", "feature", "support", "onboarding", "fit", "cancel"],
+} as const satisfies Record<ProductLine, readonly SurveyTemplate[]>;
+
+export const templatesFor = (productLine: ProductLine): readonly SurveyTemplate[] => TEMPLATES_BY_PRODUCT[productLine];
 
 /** The theme to render, filling gaps from older versions published before themes existed. */
 export const themeOf = (theme: Partial<SurveyTheme> | undefined): SurveyTheme => ({ ...DEFAULT_THEME, ...theme });

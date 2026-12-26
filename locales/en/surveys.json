@@ -220,7 +220,13 @@
         "visit": "After the visit",
         "delivery": "Orders and delivery",
         "nps": "Recommendation (NPS)",
-        "product": "New product or menu"
+        "product": "New product or menu",
+        "appNps": "Recommendation (NPS)",
+        "feature": "Feature feedback",
+        "support": "After support",
+        "onboarding": "After getting started",
+        "fit": "Product fit",
+        "cancel": "Why customers cancel"
       }
     }
   },

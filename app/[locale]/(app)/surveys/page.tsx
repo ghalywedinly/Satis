@@ -15,7 +15,7 @@ import { getAnalytics, type Analytics } from "@/modules/analytics/queries";
 import { CreateSurveyButton } from "@/modules/surveys/components/create-survey-button";
 import { SurveyCard, type SurveyCardData } from "@/modules/surveys/components/survey-card";
 import { TemplateCard } from "@/modules/surveys/components/template-card";
-import { DEFAULT_THEME, publishIssues, SURVEY_TEMPLATES, textIn, type Question } from "@/modules/surveys/definition";
+import { DEFAULT_THEME, publishIssues, templatesFor, textIn, type Question } from "@/modules/surveys/definition";
 import { buildTemplateDraft } from "@/modules/surveys/template";
 import type { SurveyStatus } from "@/types/database";
 
@@ -158,7 +158,7 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
   // ───── Templates ─────
   const templates = canManage
     ? await Promise.all(
-        SURVEY_TEMPLATES.map(async (template) => {
+        templatesFor(membership.organization.product_line).map(async (template) => {
           const draft = await buildTemplateDraft(locale, template);
           const firstQuestion = draft.questions[0]!;
           return {
@@ -266,7 +266,7 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
             </h2>
             <p className="text-sm text-ink-500">{t("list.templates.subtitle")}</p>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", templates.length % 3 === 0 ? "xl:grid-cols-3" : "xl:grid-cols-4")}>
             {templates.map((tpl) => (
               <TemplateCard key={tpl.template} {...tpl} />
             ))}
