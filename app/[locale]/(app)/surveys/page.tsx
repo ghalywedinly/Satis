@@ -33,6 +33,8 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
   const t = await getTranslations({ locale, namespace: "surveys" });
   const canManage = can(membership.role, "surveys.manage");
   const organizationId = membership.organization.id;
+  // Software businesses collect inside their app at touchpoints, not with QR codes at branches.
+  const inApp = membership.organization.product_line === "software";
 
   const query = await searchParams;
   const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -87,9 +89,12 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
     },
     { label: t("list.summary.rating"), value: ratingLabel(rating(overall)), note: t("list.summary.ratingNote") },
     {
-      label: t("list.summary.qr"),
+      label: inApp ? t("list.summary.app") : t("list.summary.qr"),
       value: count(workingLinks.length),
-      note: missingLinks > 0 ? `${t("list.summary.qrNote", { count: count(openLocations.size) })} · ${t("list.summary.qrMissing", { count: count(missingLinks) })}` : t("list.summary.qrNote", { count: count(openLocations.size) }),
+      note: [
+        inApp ? t("list.summary.appNote", { count: count(openLocations.size) }) : t("list.summary.qrNote", { count: count(openLocations.size) }),
+        ...(missingLinks > 0 ? [inApp ? t("list.summary.appMissing", { count: count(missingLinks) }) : t("list.summary.qrMissing", { count: count(missingLinks) })] : []),
+      ].join(" · "),
     },
   ];
 
@@ -141,17 +146,17 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
     languages: t("list.card.languages"),
     responses: t("list.card.responses"),
     rating: t("list.card.rating"),
-    qr: t("list.card.qr"),
-    branches: t("list.card.branches"),
+    qr: inApp ? t("list.card.app") : t("list.card.qr"),
+    branches: inApp ? t("list.card.touchpoints") : t("list.card.branches"),
     edit: t("list.card.edit"),
-    share: t("list.card.share"),
+    share: inApp ? t("list.card.shareApp") : t("list.card.share"),
     results: t("list.card.results"),
     unpublished: t("list.card.unpublished"),
     reviewChanges: t("list.card.reviewChanges"),
     draftTitle: t("list.card.draftTitle"),
     ready: t("list.card.ready"),
     finish: t("list.card.finish"),
-    pausedNote: t("list.card.pausedNote"),
+    pausedNote: inApp ? t("list.card.pausedNoteApp") : t("list.card.pausedNote"),
     resume: t("list.card.resume"),
   };
 
@@ -186,7 +191,7 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1">
           <h1 className="text-3xl font-bold">{t("title")}</h1>
-          <p className="text-ink-600">{t("subtitle")}</p>
+          <p className="text-ink-600">{inApp ? t("subtitleApp") : t("subtitle")}</p>
         </div>
         {canManage && <CreateSurveyButton />}
       </div>
@@ -253,7 +258,7 @@ export default async function SurveysPage({ params, searchParams }: PageProps<"/
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {cards.map((c) => (
-            <SurveyCard key={c.id} survey={c} labels={cardLabels} />
+            <SurveyCard key={c.id} survey={c} labels={cardLabels} inApp={inApp} />
           ))}
         </div>
       )}

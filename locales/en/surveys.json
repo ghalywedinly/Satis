@@ -178,7 +178,10 @@
       "ratingNote": "Out of 5 · last 30 days",
       "qr": "Working QR codes",
       "qrNote": "Branches: {count}",
-      "qrMissing": "Missing: {count}"
+      "qrMissing": "Missing: {count}",
+      "app": "Live in your app",
+      "appNote": "Touchpoints: {count}",
+      "appMissing": "Not set up: {count}"
     },
     "filters": {
       "label": "Status",
@@ -209,7 +212,11 @@
       "finish": "Finish survey",
       "pausedSince": "Paused since {date}",
       "pausedNote": "Your QR codes tell customers the survey isn't available right now.",
-      "resume": "Open survey"
+      "resume": "Open survey",
+      "app": "In your app",
+      "touchpoints": "touchpoints",
+      "shareApp": "Add to your app",
+      "pausedNoteApp": "Your app doesn't show this survey to customers right now."
     },
     "templates": {
       "title": "Start from a template",
@@ -302,5 +309,6 @@
     "installCta": "Install Satis",
     "connected": "Satis is connected to your app.",
     "connectedCta": "Install details"
-  }
+  },
+  "subtitleApp": "Short surveys your customers answer inside your app, at the moments you choose."
 }

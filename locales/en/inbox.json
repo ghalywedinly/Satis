@@ -16,7 +16,8 @@
   "empty": {
     "title": "No feedback yet",
     "body": "When customers answer your survey, their responses appear here.",
-    "action": "Share your QR codes"
+    "action": "Share your QR codes",
+    "actionApp": "Add Satis to your app"
   },
   "noMatches": {
     "title": "No responses match these filters",

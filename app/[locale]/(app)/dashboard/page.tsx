@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowLeft, Check, ListChecks, Megaphone, MessageSquareText, QrCode } from "lucide-react";
+import { ArrowLeft, Check, ListChecks, Megaphone, MessageSquareText, PlugZap, QrCode } from "lucide-react";
 import { ShareSurveyIllustration } from "@/components/brand/illustrations";
 import { StarBlocks } from "@/components/brand/star-blocks";
 import { Button } from "@/components/ui/button";
@@ -60,6 +60,8 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
   const locale = await resolveLocale(params);
   const { user, membership } = await requireMembership(locale);
   const organizationId = membership.organization.id;
+  // Software businesses collect inside their app, not with QR codes.
+  const inApp = membership.organization.product_line === "software";
   const filters = parseDashboardFilters(await searchParams);
   const range = rangeFor(filters);
   const supabase = await createSupabaseServerClient();
@@ -120,9 +122,9 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
         </Link>
       </Button>
       <Button asChild>
-        <Link href="/surveys">
-          <QrCode aria-hidden strokeWidth={1.75} />
-          {t("head.shareQr")}
+        <Link href={inApp ? "/install" : "/surveys"}>
+          {inApp ? <PlugZap aria-hidden strokeWidth={1.75} /> : <QrCode aria-hidden strokeWidth={1.75} />}
+          {inApp ? t("head.installApp") : t("head.shareQr")}
         </Link>
       </Button>
     </div>
@@ -158,9 +160,9 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
           <CardContent className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
             <div className="flex flex-col items-start gap-4">
               <h2 className="text-xl font-bold">{t("empty.title")}</h2>
-              <p className="max-w-md text-muted-foreground">{t("empty.body")}</p>
+              <p className="max-w-md text-muted-foreground">{inApp ? t("empty.bodyApp") : t("empty.body")}</p>
               <Button asChild variant="outline">
-                <Link href="/surveys">{t("empty.action")}</Link>
+                <Link href={inApp ? "/install" : "/surveys"}>{inApp ? t("empty.actionApp") : t("empty.action")}</Link>
               </Button>
             </div>
             <ShareSurveyIllustration className="h-40 w-auto shrink-0" />

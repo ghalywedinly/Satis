@@ -65,7 +65,9 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
                 <h2 className="text-xl font-bold">{t("empty.title")}</h2>
                 <p className="text-muted-foreground">{t("empty.body")}</p>
                 <Button asChild variant="outline">
-                  <Link href="/surveys">{t("empty.action")}</Link>
+                  <Link href={membership.organization.product_line === "software" ? "/install" : "/surveys"}>
+                    {membership.organization.product_line === "software" ? t("empty.actionApp") : t("empty.action")}
+                  </Link>
                 </Button>
               </>
             )}
