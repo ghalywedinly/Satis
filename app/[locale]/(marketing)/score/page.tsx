@@ -137,7 +137,7 @@ export default async function ScoreDirectoryPage({ params, searchParams }: PageP
               {t("directory.categoriesTitle")}
             </h2>
             {filtered && (
-              <Link href="/score#top" className="inline-flex items-center gap-1.5 rounded-xs text-[15px] font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus">
+              <Link href="/score#top" className="inline-flex items-center gap-1.5 rounded-xs text-[15px] font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus">
                 {t("directory.clear")}
                 <ArrowRight aria-hidden strokeWidth={1.75} className="size-4 rtl:-scale-x-100" />
               </Link>

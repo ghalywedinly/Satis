@@ -83,7 +83,8 @@
   --shadow-lg: 0 4px 8px rgba(11,13,18,.04), 0 18px 44px rgba(11,13,18,.10);
   --shadow-xl: 0 8px 16px rgba(11,13,18,.05), 0 32px 72px rgba(11,13,18,.14);
   --shadow-pressed: inset 0 2px 4px rgba(11,13,18,.18);
-  --shadow-focus: 0 0 0 3px #B6BEFB;
+  /* Focus: yellow ring with a black edge, visible on white, Zest and Ink grounds alike. */
+  --shadow-focus: 0 0 0 2px #FFCF28, 0 0 0 4px #0B0D12;
   --shadow-focus-zest: 0 0 0 3px #FFE383;
 
   --ease-standard: cubic-bezier(.2,.8,.2,1);
@@ -140,7 +141,7 @@
   --card-foreground: #0B0D12;
   --popover: #FFFFFF;
   --popover-foreground: #0B0D12;
-  --primary: #2B3AF3;             /* Ultramarine */
+  --primary: #0B0D12;             /* Ink: primary buttons */
   --primary-foreground: #FFFFFF;
   --secondary: #F2EEE7;           /* Sand 100 */
   --secondary-foreground: #0B0D12;
@@ -151,20 +152,20 @@
   --destructive: #D2492F;         /* Ember 600 */
   --border: #E6E2DA;
   --input: #DCE0E8;
-  --ring: #B6BEFB;
-  --chart-1: #2B3AF3;
+  --ring: #0B0D12;
+  --chart-1: #0B0D12;
   --chart-2: #FFCF28;
   --chart-3: #0FA968;
   --chart-4: #FF6B4A;
   --chart-5: #8B57C4;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #0B0D12;
-  --sidebar-primary: #2B3AF3;
+  --sidebar-primary: #0B0D12;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #EEF0FE;
+  --sidebar-accent: #FFF8E0;
   --sidebar-accent-foreground: #0B0D12;
   --sidebar-border: #E6E2DA;
-  --sidebar-ring: #B6BEFB;
+  --sidebar-ring: #0B0D12;
 }
 
 .dark {

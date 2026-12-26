@@ -135,10 +135,10 @@ function OfferForm({ offer, surveys, locations, onDone }: { offer?: OfferValues;
               key={option}
               className={cn(
                 "flex cursor-pointer items-center gap-2 rounded-control border px-3 py-2.5 text-sm font-semibold has-[:focus-visible]:shadow-focus",
-                type === option ? "border-ultramarine bg-ultra-50" : "border-input",
+                type === option ? "border-ink bg-zest-50" : "border-input",
               )}
             >
-              <input type="radio" name="discountType" value={option} checked={type === option} onChange={() => setType(option)} className="accent-ultramarine" />
+              <input type="radio" name="discountType" value={option} checked={type === option} onChange={() => setType(option)} className="accent-ink" />
               {t(option)}
             </label>
           ))}

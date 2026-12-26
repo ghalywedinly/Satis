@@ -60,7 +60,7 @@ export function ArticleBody({ blocks, locale }: { blocks: Block[]; locale: Local
           }
           case "callout":
             return (
-              <div key={i} className="flex flex-col gap-2 rounded-card bg-ultra-50 p-5 sm:p-6">
+              <div key={i} className="flex flex-col gap-2 rounded-card bg-zest-50 p-5 sm:p-6">
                 <p className="text-lg leading-snug font-bold text-ink sm:text-xl">
                   <Inline text={block.title} />
                 </p>

@@ -24,7 +24,7 @@ export default async function SignupPage({ params, searchParams }: PageProps<"/[
           {t("haveAccount")}{" "}
           <Link
             href={typeof next === "string" ? `/login?next=${encodeURIComponent(next)}` : "/login"}
-            className="font-semibold text-ultramarine hover:underline"
+            className="font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink"
           >
             {t("logIn")}
           </Link>

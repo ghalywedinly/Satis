@@ -78,7 +78,7 @@ export function InboxFilterBar({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
         {(["unread", "important", "comments"] as const).map((name) => (
           <label key={name} className="flex items-center gap-2">
-            <input type="checkbox" name={name} value="1" defaultChecked={filters[name]} onChange={submit} className="size-4 accent-ultramarine" />
+            <input type="checkbox" name={name} value="1" defaultChecked={filters[name]} onChange={submit} className="size-4 accent-ink" />
             {t(name)}
           </label>
         ))}
@@ -87,7 +87,7 @@ export function InboxFilterBar({
             {t("apply")}
           </Button>
         </noscript>
-        <Link href="/inbox" className="ms-auto font-semibold text-ultramarine underline-offset-4 hover:underline">
+        <Link href="/inbox" className="ms-auto font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
           {t("clear")}
         </Link>
       </div>

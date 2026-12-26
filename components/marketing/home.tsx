@@ -46,7 +46,7 @@ export function Hero() {
           <h1 className="text-[clamp(40px,5.5vw,60px)] leading-[1.35] font-bold">{t.rich("headline", { hl: (chunks) => <span className="block text-zest">{chunks}</span> })}</h1>
           <p className="max-w-[40ch] text-lg leading-[1.85] text-ink-200">{t("body")}</p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="h-[52px] rounded-[12px] px-6 text-base">
+            <Button asChild size="lg" className="h-[52px] rounded-[12px] bg-zest px-6 text-base text-ink hover:bg-zest-500">
               <Link href="/book">{t("primaryCta")}</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-[52px] rounded-[12px] border-ink-600 bg-transparent px-6 text-base text-white hover:bg-ink-800 hover:text-white">
@@ -87,7 +87,7 @@ export function Hero() {
             </span>
             <span className="text-[17px] leading-snug font-bold">{m("question")}</span>
             <StarBlocks score={4} size="md" />
-            <span className="rounded-[10px] bg-ultramarine py-2.5 text-center text-sm font-semibold text-white">{m("send")}</span>
+            <span className="rounded-[10px] bg-ink py-2.5 text-center text-sm font-semibold text-white">{m("send")}</span>
           </div>
 
           {/* Team side: the response lands and the score moves */}
@@ -290,7 +290,7 @@ export function CustomerFlow({ qrSvg }: { qrSvg: string }) {
                   <span className="rounded-full bg-ink px-3 py-1.5 text-white">{m("staff")}</span>
                   <span className="rounded-full border border-ink-100 px-3 py-1.5">{m("wait")}</span>
                 </span>
-                <span className="mt-auto flex h-[46px] items-center justify-center rounded-[12px] bg-ultramarine text-[15px] font-semibold text-white">{m("send")}</span>
+                <span className="mt-auto flex h-[46px] items-center justify-center rounded-[12px] bg-ink text-[15px] font-semibold text-white">{m("send")}</span>
               </div>
             </div>
             <div className="absolute -bottom-20 -end-4 flex w-[230px] rotate-[3deg] items-start gap-3 rounded-[18px] border-2 border-ink bg-white p-4 shadow-[8px_8px_0_#0B0D12] sm:-end-10">
@@ -434,7 +434,7 @@ export function FinalCta() {
           <h2 className="text-[clamp(32px,4.5vw,48px)] leading-snug font-bold">{t("title")}</h2>
           <p className="text-lg leading-[1.85] text-ink-200">{t("body")}</p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="h-[52px] rounded-[12px] px-6 text-base">
+            <Button asChild size="lg" className="h-[52px] rounded-[12px] bg-zest px-6 text-base text-ink hover:bg-zest-500">
               <Link href="/book">{t("primary")}</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="h-[52px] rounded-[12px] border-ink-600 bg-transparent px-6 text-base text-white hover:bg-ink-800 hover:text-white">

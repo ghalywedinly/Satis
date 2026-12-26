@@ -83,7 +83,7 @@ export function DailyChart({
                     className={cn(
                       // Slanted like the brand's slices.
                       "w-full max-w-6 -skew-x-[12deg] rounded-t-[3px] transition-colors duration-[140ms]",
-                      active === i ? "bg-ultra-700" : "bg-ultramarine",
+                      active === i ? "bg-zest" : "bg-ink",
                     )}
                     style={{ height: `${y(p.value ?? 0)}%`, minHeight: p.value ? 2 : 0 }}
                   />
@@ -95,10 +95,10 @@ export function DailyChart({
               <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
                 {activePoint && <line x1={x(active!)} x2={x(active!)} y1={0} y2={100} className="stroke-ink-200" strokeWidth={1} vectorEffect="non-scaling-stroke" />}
                 {segments.map(({ area }) => (
-                  <path key={`a${area}`} d={area} className="fill-ultramarine/10" />
+                  <path key={`a${area}`} d={area} className="fill-zest/30" />
                 ))}
                 {segments.map(({ d }) => (
-                  <path key={d} d={d} fill="none" className="stroke-ultramarine" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                  <path key={d} d={d} fill="none" className="stroke-ink" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 ))}
               </svg>
               {points.map((p, i) =>
@@ -107,7 +107,7 @@ export function DailyChart({
                     key={p.day}
                     aria-hidden
                     className={cn(
-                      "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ultramarine ring-2 ring-white",
+                      "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zest ring-2 ring-ink",
                       active === i ? "scale-125" : n > 31 && "hidden",
                     )}
                     style={{ left: `${x(i)}%`, top: `${100 - y(p.value)}%` }}

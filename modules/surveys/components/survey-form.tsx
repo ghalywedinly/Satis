@@ -208,7 +208,7 @@ export function SurveyForm({
                   setAnswers({});
                   setDone(false);
                 }}
-                className="rounded-control px-3 py-2 text-sm font-semibold text-ultra-300 outline-none hover:underline focus-visible:shadow-focus"
+                className="rounded-control px-3 py-2 text-sm font-semibold text-zest outline-none hover:underline focus-visible:shadow-focus"
               >
                 {labels.startOver}
               </button>
@@ -251,7 +251,7 @@ export function SurveyForm({
                   setCodeError(false);
                 }}
                 className={cn(
-                  "h-12 w-full rounded-control border px-3 font-mono text-base tracking-wider uppercase outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus",
+                  "h-12 w-full rounded-control border px-3 font-mono text-base tracking-wider uppercase outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus",
                   surface.darkPage ? "border-ink-600 bg-white/5 text-sand" : "border-input bg-white",
                 )}
               />
@@ -474,7 +474,7 @@ function QuestionCard({
           value={answer && "text" in answer ? answer.text : ""}
           onChange={(e) => onAnswer(e.target.value ? { text: e.target.value } : null)}
           className={cn(
-            "w-full resize-y rounded-control border px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus",
+            "w-full resize-y rounded-control border px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus",
             dark ? "border-ink-600 bg-white/5 text-sand placeholder:text-ink-400" : "border-input bg-white placeholder:text-muted-foreground",
           )}
         />

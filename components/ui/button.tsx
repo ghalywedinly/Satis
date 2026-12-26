@@ -8,12 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-ultra-600",
+        default: "bg-primary text-primary-foreground hover:bg-ink-700",
         destructive: "bg-ember-600 text-white hover:bg-ember-700",
         outline: "border border-input bg-white text-ink hover:bg-sand-100",
         secondary: "bg-secondary text-secondary-foreground hover:bg-sand-200",
         ghost: "text-ink hover:bg-sand-100",
-        link: "text-ultramarine underline-offset-4 hover:underline",
+        link: "text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink",
       },
       size: {
         default: "h-10 px-4 has-[>svg]:px-3",

@@ -90,13 +90,13 @@ export function WidgetGallery({ origin, slug, pageUrl }: { origin: string; slug:
                   key={s}
                   className={cn(
                     "flex cursor-pointer flex-col gap-0.5 rounded-control border bg-white px-4 py-3 transition-colors duration-[140ms] has-[:focus-visible]:shadow-focus",
-                    style === s ? "border-ultramarine bg-ultra-50" : "border-border hover:bg-ink-50",
+                    style === s ? "border-ink bg-zest-50" : "border-border hover:bg-ink-50",
                   )}
                 >
                   <input type="radio" name="widget-style" value={s} checked={style === s} onChange={() => setStyle(s)} className="sr-only" />
                   <span className="flex items-center justify-between gap-2 font-semibold">
                     {t(`styles.${s}.name`)}
-                    {style === s && <Check aria-hidden strokeWidth={1.75} className="size-4 text-ultramarine" />}
+                    {style === s && <Check aria-hidden strokeWidth={1.75} className="size-4 text-ink" />}
                   </span>
                   <span className="text-[13px] text-ink-500">{t(`styles.${s}.where`)}</span>
                 </label>
@@ -145,7 +145,7 @@ export function WidgetGallery({ origin, slug, pageUrl }: { origin: string; slug:
           <button
             type="button"
             onClick={() => copy("code")}
-            className="inline-flex h-10 items-center gap-2 rounded-control bg-ultramarine px-4 text-sm font-semibold text-white outline-none transition-colors duration-[140ms] hover:bg-ultra-600 focus-visible:shadow-focus active:translate-y-px"
+            className="inline-flex h-10 items-center gap-2 rounded-control bg-ink px-4 text-sm font-semibold text-white outline-none transition-colors duration-[140ms] hover:bg-ink-700 focus-visible:shadow-focus active:translate-y-px"
           >
             {copied === "code" ? <Check aria-hidden strokeWidth={1.75} className="size-4" /> : <Copy aria-hidden strokeWidth={1.75} className="size-4" />}
             {copied === "code" ? t("copied") : t("copy")}
@@ -177,7 +177,7 @@ function Choice<T extends string>({ legend, hint, value, onChange, options }: { 
             key={v}
             className={cn(
               "cursor-pointer rounded-control border px-3 py-1.5 text-sm font-semibold has-[:focus-visible]:shadow-focus",
-              value === v ? "border-ultramarine bg-ultra-50 text-ultramarine" : "border-ink-100 hover:bg-ink-50",
+              value === v ? "border-ink bg-zest text-ink" : "border-ink-100 hover:bg-ink-50",
             )}
           >
             <input type="radio" name={legend} value={v} checked={value === v} onChange={() => onChange(v)} className="sr-only" />

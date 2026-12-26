@@ -130,7 +130,7 @@ export function LocationCard({ data, labels, canManage }: { data: LocationCardDa
         <Link
           href={`/inbox?location=${location.id}`}
           aria-label={data.commentsLabel}
-          className="ms-auto inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-ultramarine underline underline-offset-4 outline-none hover:text-ultra-600 focus-visible:shadow-focus"
+          className="ms-auto inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus"
         >
           {labels.comments}
           <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 ltr:rotate-180" />

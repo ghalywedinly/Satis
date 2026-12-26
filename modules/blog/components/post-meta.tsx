@@ -9,7 +9,7 @@ export async function PostKicker({ post, locale, className }: { post: Post; loca
   const t = await getTranslations({ locale, namespace: "blog" });
   return (
     <div className={cn("flex flex-wrap items-center gap-2 text-[13px]", className)}>
-      <span className="font-semibold text-ultramarine">{t(`categories.${post.category}`)}</span>
+      <span className="font-semibold text-ink">{t(`categories.${post.category}`)}</span>
       <span aria-hidden className="text-ink-300">
         {"·"}
       </span>

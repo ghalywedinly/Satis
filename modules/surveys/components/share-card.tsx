@@ -32,7 +32,7 @@ export function ShareCard({ surveyId, link, canManage }: { surveyId: string; lin
         <label className="flex items-center gap-2 text-sm">
           <input
             type="checkbox"
-            className="size-4 accent-ultramarine"
+            className="size-4 accent-ink"
             checked={isActive}
             disabled={!canManage || pending}
             aria-label={t("toggle", { location: link.locationName })}

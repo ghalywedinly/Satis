@@ -50,7 +50,7 @@ export function ReachCalculator({ namespace, fields, factor = 1 }: { namespace: 
                   value={values[f.key]}
                   aria-valuetext={display(f)}
                   onChange={(e) => setValues((v) => ({ ...v, [f.key]: Number(e.target.value) }))}
-                  className="h-2 w-full cursor-pointer accent-ultramarine"
+                  className="h-2 w-full cursor-pointer accent-ink"
                 />
               </div>
             ))}

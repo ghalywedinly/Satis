@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/admin/bo
 }
 
 const STATUS_CHIP = {
-  new: "bg-ultra-50 text-ultramarine",
+  new: "bg-zest-100 text-ink",
   confirmed: "bg-mint-50 text-mint-700",
   held: "bg-sand-100 text-ink-700",
   customer: "bg-mint-50 text-mint-700",

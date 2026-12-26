@@ -49,7 +49,7 @@ export default async function BlogPage({ params, searchParams }: PageProps<"/[lo
       <main id="content" className="flex-1">
         <section className="mx-auto flex w-full max-w-[1216px] flex-wrap items-end gap-8 px-4 pt-12 pb-7 sm:px-6 sm:pt-16">
           <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-4">
-            <span className="eyebrow text-ultramarine">{t("eyebrow")}</span>
+            <span className="eyebrow text-ink">{t("eyebrow")}</span>
             <h1 className="max-w-[18ch] text-[clamp(34px,4.6vw,56px)] leading-[1.12] font-extrabold tracking-[-0.03em] text-ink">
               {t.rich("title", { hl: (chunks) => <SliceHighlight tone="ink" className="mt-1 px-[0.25em] font-extrabold">{chunks}</SliceHighlight> })}
             </h1>
@@ -105,10 +105,10 @@ export default async function BlogPage({ params, searchParams }: PageProps<"/[lo
               <PostCover post={featured} locale={locale} large className="min-h-[240px] flex-[1_1_480px] sm:min-h-[360px]" />
               <div className="flex flex-[1_1_380px] flex-col justify-center gap-4 p-6 sm:p-10">
                 <PostKicker post={featured} locale={locale} />
-                <h2 className="text-[clamp(24px,2.6vw,34px)] leading-snug font-bold text-ink group-hover:text-ultramarine">{featured.content[locale].title}</h2>
+                <h2 className="text-[clamp(24px,2.6vw,34px)] leading-snug font-bold text-ink decoration-zest decoration-2 underline-offset-4 group-hover:underline">{featured.content[locale].title}</h2>
                 <p className="text-base leading-relaxed text-ink-600 sm:text-[17px]">{featured.content[locale].excerpt}</p>
                 <div className="flex items-center gap-2.5 pt-1 text-sm">
-                  <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-ultra-50 font-bold text-ultramarine">
+                  <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-zest-100 font-bold text-ink">
                     {t("authorInitial")}
                   </span>
                   <span className="font-semibold text-ink">{t("author")}</span>

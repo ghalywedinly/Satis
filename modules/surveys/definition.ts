@@ -52,14 +52,14 @@ export type SurveyTheme = {
   logo?: SurveyLogo | null;
 };
 
-export const DEFAULT_THEME: SurveyTheme = { accent: "ultramarine", background: "sand", ratingStyle: "slices" };
+export const DEFAULT_THEME: SurveyTheme = { accent: "ink", background: "sand", ratingStyle: "slices" };
 
 /** Ready-made looks the builder offers as a starting point. They keep the survey's font and logo. */
 export const THEME_PRESETS = {
   classic: DEFAULT_THEME,
   warm: { accent: "ember", background: "tint", ratingStyle: "faces" },
   fresh: { accent: "mint", background: "white", ratingStyle: "stars" },
-  night: { accent: "ultramarine", background: "ink", ratingStyle: "numbers" },
+  night: { accent: "ink", background: "ink", ratingStyle: "numbers" },
   playful: { accent: "grape", background: "tint", ratingStyle: "hearts" },
 } as const satisfies Record<string, SurveyTheme>;
 export type ThemePreset = keyof typeof THEME_PRESETS;

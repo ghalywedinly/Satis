@@ -41,7 +41,7 @@ export function AppShareCard({
         <label className="flex items-center gap-2 text-sm">
           <input
             type="checkbox"
-            className="size-4 accent-ultramarine"
+            className="size-4 accent-ink"
             checked={isActive}
             disabled={!canManage || pending}
             aria-label={t("toggle", { location: link.locationName })}
@@ -98,7 +98,7 @@ export function InstallNotice({ connected }: { connected: boolean }) {
       <p className="flex flex-wrap items-center gap-2 text-sm text-mint-700">
         <CircleCheck aria-hidden strokeWidth={1.75} className="size-4" />
         {t("connected")}
-        <Link href="/install" className="font-semibold text-ultramarine underline-offset-4 hover:underline">
+        <Link href="/install" className="font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
           {t("connectedCta")}
         </Link>
       </p>

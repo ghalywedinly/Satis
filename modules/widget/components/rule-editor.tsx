@@ -15,7 +15,7 @@ const TRACK_CODE = `Satis.push(["track", "exported_report"]);`;
 const EXAMPLES = { event: "exported_report", detail: "plan", value: "free", page: "/reports" };
 
 const field =
-  "h-10 rounded-control border border-ink-100 bg-white px-3 text-sm outline-none transition-colors duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus aria-invalid:border-ember-700";
+  "h-10 rounded-control border border-ink-100 bg-white px-3 text-sm outline-none transition-colors duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus aria-invalid:border-ember-700";
 
 /**
  * When a touchpoint's survey appears inside the app, for whom, where and how often. Written so a
@@ -91,13 +91,13 @@ export function RuleEditor({ linkId, initial, seenEvents, seenDetails, canManage
               key={o.value}
               className={cn(
                 "flex cursor-pointer flex-col gap-1 rounded-control border px-4 py-3 transition-colors duration-[140ms] has-[:focus-visible]:shadow-focus",
-                rule.trigger === o.value ? "border-ultramarine bg-ultra-50" : "border-border bg-white hover:bg-ink-50",
+                rule.trigger === o.value ? "border-ink bg-zest-50" : "border-border bg-white hover:bg-ink-50",
               )}
             >
               <input type="radio" name={`${id}-trigger`} value={o.value} checked={rule.trigger === o.value} onChange={() => set({ trigger: o.value })} className="sr-only" />
               <span className="flex items-center justify-between gap-2 text-sm font-semibold">
                 {o.label}
-                {rule.trigger === o.value && <Check aria-hidden strokeWidth={1.75} className="size-4 text-ultramarine" />}
+                {rule.trigger === o.value && <Check aria-hidden strokeWidth={1.75} className="size-4 text-ink" />}
               </span>
               <span className="text-[13px] text-ink-500">{o.hint}</span>
             </label>
@@ -170,7 +170,7 @@ export function RuleEditor({ linkId, initial, seenEvents, seenDetails, canManage
               key={String(v)}
               className={cn(
                 "cursor-pointer rounded-control border px-3 py-1.5 text-sm font-semibold has-[:focus-visible]:shadow-focus",
-                targeted === v ? "border-ultramarine bg-ultra-50 text-ultramarine" : "border-ink-100 bg-white hover:bg-ink-50",
+                targeted === v ? "border-ink bg-zest text-ink" : "border-ink-100 bg-white hover:bg-ink-50",
               )}
             >
               <input

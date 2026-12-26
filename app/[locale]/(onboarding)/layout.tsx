@@ -15,7 +15,7 @@ export default async function OnboardingLayout({ children, params }: LayoutProps
     <div className="flex min-h-dvh flex-col bg-sand">
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-5 sm:px-6">
         <span aria-label={t("appName")}>
-          <SatisLogo size={24} tone="ink-ultra" locale={locale} />
+          <SatisLogo size={24} tone="zest-ink" locale={locale} />
         </span>
         <div className="flex items-center gap-1">
           <LanguageSwitcher persist />

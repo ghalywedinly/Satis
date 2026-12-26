@@ -32,7 +32,7 @@ Satis is a **customer satisfaction platform** (feedback surveys, CSAT, NPS, sent
 - Four brand colours at **equal weight**, rotated across sections: **Zest #FFCF28**, **Ember #FF6B4A**, **Mint #0FA968**, **Ultramarine #2B3AF3** (700 shades: #F5B800, #A8321F, #0D8B57, #1D28C9).
 - Text on Zest, Ember and Mint is Ink; text on Ultramarine and Ink is white. Mint text on white uses #0A6F45.
 - Ground: page **white #FFFFFF**, feature sections **Ink #0B0D12**, subtle fills **#F4F5F7**. **No sand.** Cards white, 20px radius, 1px #ECEEF2 border, no shadow.
-- Ultramarine stays the colour of primary buttons, links and focus.
+- **Accent is black and yellow, never blue** (owner's decision, overrides the handoff): primary buttons Ink with white text (hover ink-700); selected options, active tabs, progress and highlights Zest with Ink text; links Ink, underlined in Zest (`decoration-zest decoration-2`); checkboxes and toggles Ink; on dark grounds the accent turns Zest. Ultramarine remains only one of the four decorative brand colours (section tiles, illustrations), never for actions.
 - Data status: Mint = good, Zest = neutral, Ember = needs attention.
 - Logo: the S-mark is all Zest. On Ink: Zest mark + white wordmark. On white: Zest mark + Ink wordmark. On Zest: all Ink.
 - Customer-facing ratings: five stars (filled Zest, empty #E5DFD5, or #3C4658 on Ink) and one decimal out of 5 (4.7). **Never percentages in customer-facing ratings**; percentages are fine in team dashboards.
@@ -43,10 +43,10 @@ Satis is a **customer satisfaction platform** (feedback surveys, CSAT, NPS, sent
 - Utilities: `slice`, `slice-sm|md|lg` (clip-path parallelogram), `eyebrow`.
 
 ## Design skill
-`.claude/skills/design-taste-frontend-v1` guides layout, motion and polish. Where it conflicts with this file, this file wins: brand colours (Ultramarine for primary actions), fonts (Bricolage Grotesque, Instrument Sans, Readex Pro), lucide-react icons, CSS motion with reduced-motion support, Arabic-first RTL, and no new dependencies without a reason.
+`.claude/skills/design-taste-frontend-v1` guides layout, motion and polish. Where it conflicts with this file, this file wins: brand colours (Ink and Zest for actions, never Ultramarine), fonts (Bricolage Grotesque, Instrument Sans, Readex Pro), lucide-react icons, CSS motion with reduced-motion support, Arabic-first RTL, and no new dependencies without a reason.
 
 ## UI defaults
 - Controls radius 10px, cards 20px with 1px `border-border` and **no shadow at rest**; dialogs 28px.
-- Hover darkens one step (500 → 600); press moves 1px down; focus = 3px ring `#B6BEFB`. Never remove focus.
+- Hover darkens one step (500 → 600); press moves 1px down; focus = `shadow-focus` (2px Zest ring with a 2px Ink edge). Never remove focus.
 - Motion: 140ms state, 200ms enter, 320ms progress; `ease-[var(--ease-standard)]`. `--ease-pop` only for delight moments (top score submitted). Respect reduced motion.
 - Icons: lucide-react, stroke 1.75, size 16/20/24, `currentColor`.

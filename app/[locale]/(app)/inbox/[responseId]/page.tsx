@@ -83,7 +83,7 @@ export default async function ResponsePage({ params, searchParams }: PageProps<"
   return (
     <div className="flex flex-col gap-6">
       {canTriage && !response.is_read && <MarkRead responseId={response.id} />}
-      <Link href={backHref} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ultramarine underline-offset-4 hover:underline">
+      <Link href={backHref} className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
         <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 rtl:-scale-x-100" />
         {t("detail.back")}
       </Link>

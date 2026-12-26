@@ -46,7 +46,7 @@ type Labels = {
 const outline =
   "inline-flex h-10 items-center gap-2 rounded-control border border-ink-200 bg-white px-3.5 text-sm font-semibold text-ink outline-none transition-colors duration-[140ms] ease-[var(--ease-standard)] hover:bg-ink-50 focus-visible:shadow-focus active:translate-y-px";
 const primary =
-  "inline-flex h-10 items-center gap-2 rounded-control bg-ultramarine px-4 text-sm font-semibold text-white outline-none transition-colors duration-[140ms] ease-[var(--ease-standard)] hover:bg-ultra-600 focus-visible:shadow-focus active:translate-y-px";
+  "inline-flex h-10 items-center gap-2 rounded-control bg-ink px-4 text-sm font-semibold text-white outline-none transition-colors duration-[140ms] ease-[var(--ease-standard)] hover:bg-ink-700 focus-visible:shadow-focus active:translate-y-px";
 
 /** A small line of daily responses, oldest first; time runs in the reading direction. */
 function Spark({ values }: { values: number[] }) {
@@ -57,7 +57,7 @@ function Spark({ values }: { values: number[] }) {
   const d = line.map((v, i) => `${i ? "L" : "M"}${((i / (line.length - 1)) * 92 + 2).toFixed(1)} ${(29 - ((v - lo) / (hi - lo || 1)) * 26).toFixed(1)}`).join(" ");
   return (
     <svg aria-hidden viewBox="0 0 96 32" className="h-7 w-20 shrink-0 rtl:-scale-x-100">
-      <path d={d} fill="none" className="stroke-ultramarine" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" className="stroke-ink" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -79,7 +79,7 @@ function ResultsLink({ id, label, name }: { id: string; label: string; name: str
     <Link
       href={`/dashboard?survey=${id}`}
       aria-label={name}
-      className="ms-auto inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-ultramarine underline underline-offset-4 outline-none hover:text-ultra-600 focus-visible:shadow-focus"
+      className="ms-auto inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus"
     >
       {label}
       <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 ltr:rotate-180" />

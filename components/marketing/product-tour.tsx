@@ -165,8 +165,8 @@ export function ProductTour({ screens, labels }: { screens: TourScreen[]; labels
                 style={s.spot.x > 70 ? { insetInlineEnd: `${100 - s.spot.x}%`, top: `${s.spot.y}%` } : { insetInlineStart: `${s.spot.x}%`, top: `${s.spot.y}%` }}
               >
                 <span className="relative flex size-4 shrink-0">
-                  <span className="absolute inset-0 animate-ping-ring rounded-full bg-ultramarine" />
-                  <span className="relative size-4 rounded-full border-[3px] border-white bg-ultramarine" />
+                  <span className="absolute inset-0 animate-ping-ring rounded-full bg-zest" />
+                  <span className="relative size-4 rounded-full border-[3px] border-ink bg-zest" />
                 </span>
                 <span className="hidden max-w-[240px] rounded-[12px] border-2 border-ink bg-zest px-3 py-2 text-sm leading-snug font-bold text-ink shadow-[4px_4px_0_#0B0D12] sm:block">
                   {s.callout}

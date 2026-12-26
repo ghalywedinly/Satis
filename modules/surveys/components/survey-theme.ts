@@ -80,15 +80,15 @@ const CUSTOM: AccentStyle = {
   link: "text-[var(--sv-accent-on-light)]",
 };
 
-/** On dark cards an Ink accent would disappear, so it turns to Sand there. */
+/** On dark cards an Ink accent would disappear, so it turns to Zest there: black on light, yellow on dark. */
 const INK_ON_DARK: AccentStyle = {
-  solid: "bg-sand text-ink hover:bg-sand-200",
+  solid: "bg-zest text-ink hover:bg-zest-500",
   soft: "bg-white/10",
-  border: "border-sand",
-  bar: "bg-sand",
-  icon: "fill-sand text-sand",
+  border: "border-zest",
+  bar: "bg-zest",
+  icon: "fill-zest text-zest",
   tint: "bg-ink",
-  link: "text-sand",
+  link: "text-zest",
 };
 
 export function accentStyle(accent: SurveyTheme["accent"], dark: boolean): AccentStyle {

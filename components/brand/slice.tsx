@@ -48,7 +48,7 @@ export function RatingSlices({
     <div role={onChange ? "radiogroup" : "img"} aria-label={label} className={cn("flex gap-1", className)}>
       {Array.from({ length: max }, (_, i) => {
         const n = i + 1;
-        const color = n === value ? "bg-zest" : n < value ? "bg-ultramarine" : onDark ? "bg-ink-700" : "bg-ink-100";
+        const color = n === value ? "bg-zest" : n < value ? (onDark ? "bg-white" : "bg-ink") : onDark ? "bg-ink-700" : "bg-ink-100";
         const slice = <span className={cn("block transition-colors duration-[140ms] ease-[var(--ease-standard)]", h, clip, color)} />;
         if (!onChange) return <div key={n} className="flex-1">{slice}</div>;
         // The visible slice is thin; the button's vertical padding gives a 44px-class touch target.

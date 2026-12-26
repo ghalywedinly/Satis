@@ -29,7 +29,7 @@ export function OrgSwitcher({ current, organizations, compact = false, onInk = f
       <DropdownMenuTrigger asChild>
         {compact ? (
           <Button variant="ghost" size="icon" className={cn("size-11", onInk && "hover:bg-ink-800")} disabled={pending} aria-label={`${t("label")}: ${current.name}`} title={current.name}>
-            <span aria-hidden className="flex size-8 items-center justify-center rounded-[9px] bg-ultramarine font-display text-sm font-bold text-white">
+            <span aria-hidden className="flex size-8 items-center justify-center rounded-[9px] bg-zest font-display text-sm font-bold text-ink">
               {Array.from(current.name)[0]}
             </span>
           </Button>
@@ -38,7 +38,7 @@ export function OrgSwitcher({ current, organizations, compact = false, onInk = f
             variant="ghost"
             className={cn("h-auto w-full justify-start gap-2.5 px-2 py-1.5", onInk && "border border-ink-700 bg-ink-800 text-white hover:bg-ink-700 hover:text-white")}
             disabled={pending} aria-label={`${t("label")}: ${current.name}`}>
-            <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-ultramarine font-display text-sm font-bold text-white">
+            <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-zest font-display text-sm font-bold text-ink">
               {Array.from(current.name)[0]}
             </span>
             <span className="flex-1 truncate text-start">{current.name}</span>

@@ -13,7 +13,7 @@ export function OnboardingProgress({ current, label }: { current: number; label:
             key={i}
             className={cn(
               "slice-sm h-2 flex-1 transition-colors duration-[320ms] ease-[var(--ease-standard)]",
-              i < current ? "bg-ultramarine" : "bg-ink-100",
+              i < current ? "bg-zest" : "bg-ink-100",
             )}
           />
         ))}

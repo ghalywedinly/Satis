@@ -104,7 +104,7 @@ export default async function InstallPage({ params }: PageProps<"/[locale]/insta
                   <Bot aria-hidden strokeWidth={1.75} className="size-5" />
                 </span>
                 <h2 className="text-xl font-bold">{t("ai.title")}</h2>
-                <span className="rounded-full bg-ultra-50 px-2.5 py-0.5 text-xs font-semibold text-ultramarine">{t("ai.badge")}</span>
+                <span className="rounded-full bg-zest px-2.5 py-0.5 text-xs font-semibold text-ink">{t("ai.badge")}</span>
               </div>
               <p className="max-w-[70ch] text-sm text-ink-500">{t("ai.body")}</p>
               <CopyBlock text={t("ai.prompt", { url: guideUrl(org.widget_key) })} copyLabel={t("ai.copy")} copiedLabel={t("ai.copied")} primary code={false} />

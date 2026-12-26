@@ -127,7 +127,7 @@ function ScaleBody({ q, t, f }: { q: ScaleReport; t: T; f: Format }) {
                 <span className="text-end font-display text-sm font-bold tabular">{f.count(value)}</span>
                 <div className="flex flex-col gap-1">
                   <Bar ratio={preCount / total.pre} className="bg-ink-200" label={t("beforeShare", { percent: isolate(f.percent(preCount / total.pre)) })} />
-                  <Bar ratio={postCount / total.post} className="bg-ultramarine" label={t("afterShare", { percent: isolate(f.percent(postCount / total.post)) })} />
+                  <Bar ratio={postCount / total.post} className="bg-zest" label={t("afterShare", { percent: isolate(f.percent(postCount / total.post)) })} />
                 </div>
               </div>
             );
@@ -149,7 +149,7 @@ function Average({ label, value, n, muted, t, f }: { label: string; value: numbe
   return (
     <div className="flex flex-col gap-1">
       <span className="text-xs font-semibold text-muted-foreground">{label}</span>
-      <span className={cn("font-display text-5xl leading-none font-extrabold tracking-[-0.04em] tabular", muted ? "text-ink-400" : "text-ultramarine")}>
+      <span className={cn("font-display text-5xl leading-none font-extrabold tracking-[-0.04em] tabular", muted ? "text-ink-400" : "text-ink")}>
         {value === null ? "–" : f.decimal(value)}
       </span>
       <span className="text-xs text-muted-foreground">{t("n", { count: f.count(n) })}</span>
@@ -176,7 +176,7 @@ function Legend({ t }: { t: T }) {
         {t("before")}
       </span>
       <span className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-full bg-ultramarine" />
+        <span className="size-2.5 rounded-full bg-zest" />
         {t("after")}
       </span>
     </div>
@@ -194,7 +194,7 @@ function TestLine({ test, t, f }: { test: TestResult | null; t: T; f: Format }) 
   return (
     <div className="flex flex-col gap-2 rounded-tile bg-sand-50 px-4 py-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", significant ? "bg-ultra-50 text-ultramarine" : "bg-sand-100 text-ink-600")}>
+        <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", significant ? "bg-zest-100 text-ink" : "bg-sand-100 text-ink-600")}>
           {significant ? t("significant") : t("notSignificant")}
         </span>
       </div>
@@ -230,7 +230,7 @@ function ChoiceBody({ q, locale, fallback, t, f }: { q: ChoiceReport; locale: Lo
               <span className="font-medium">{option ? textIn(option.label, locale, fallback) : row.id}</span>
               <div className="flex flex-col gap-1">
                 <Bar ratio={row.pre} className="bg-ink-200" label={t("beforeShare", { percent: isolate(f.percent(row.pre)) })} />
-                <Bar ratio={row.post} className="bg-ultramarine" label={t("afterShare", { percent: isolate(f.percent(row.post)) })} />
+                <Bar ratio={row.post} className="bg-zest" label={t("afterShare", { percent: isolate(f.percent(row.post)) })} />
               </div>
               <span className={cn("text-sm font-bold tabular sm:text-end", change > 0 ? "text-mint-700" : change < 0 ? "text-ember-700" : "text-muted-foreground")}>
                 {change === 0 ? t("noChange") : t("points", { value: isolate(f.signed(change)) })}

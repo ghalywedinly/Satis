@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/admin/bo
 const HOURS = [10, 11, 12, 13, 14, 15, 16];
 /** Block colours by status: new ones need attention, confirmed are calm, the rest are done. */
 const BLOCK: Record<Booking["status"], string> = {
-  new: "bg-ultramarine text-white border-s-4 border-ultra-700",
+  new: "bg-zest text-ink border-s-4 border-ink",
   confirmed: "bg-mint-50 text-mint-700 border-s-4 border-mint-600",
   held: "bg-sand-100 text-ink-700 border-s-4 border-ink-400",
   customer: "bg-sand-100 text-ink-700 border-s-4 border-mint-600",
@@ -134,7 +134,7 @@ export default async function BookingsWeekPage({ params, searchParams }: PagePro
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 pt-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
-              <span className="size-3 rounded-[3px] bg-ultramarine" />
+              <span className="size-3 rounded-[3px] bg-zest" />
               {t("week.legendNew")}
             </span>
             <span className="flex items-center gap-1.5">
@@ -203,7 +203,7 @@ export default async function BookingsWeekPage({ params, searchParams }: PagePro
                 {t("reply.title")}
               </h2>
               {needsReply.length > 0 && (
-                <span className="ms-auto rounded-full bg-ultramarine px-2 py-0.5 text-xs font-bold text-white tabular">{formatCount(locale, needsReply.length)}</span>
+                <span className="ms-auto rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white tabular">{formatCount(locale, needsReply.length)}</span>
               )}
             </div>
             {needsReply.length === 0 ? (

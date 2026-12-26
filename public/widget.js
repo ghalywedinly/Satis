@@ -251,7 +251,7 @@
     button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-expanded", "false");
     button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>' + label + "</span>";
-    css(button, { position: "fixed", bottom: "20px", [side]: "20px", zIndex: "2147483645", display: "inline-flex", alignItems: "center", gap: "8px", padding: "12px 18px", border: "0", borderRadius: "999px", background: "#2B3AF3", color: "#fff", font: "600 15px/1 system-ui, -apple-system, Segoe UI, sans-serif", cursor: "pointer", boxShadow: "0 0 0 2px #0B0D12, 4px 4px 0 2px #0B0D12" });
+    css(button, { position: "fixed", bottom: "20px", [side]: "20px", zIndex: "2147483645", display: "inline-flex", alignItems: "center", gap: "8px", padding: "12px 18px", border: "0", borderRadius: "999px", background: "#FFCF28", color: "#0B0D12", font: "600 15px/1 system-ui, -apple-system, Segoe UI, sans-serif", cursor: "pointer", boxShadow: "0 0 0 2px #0B0D12, 4px 4px 0 2px #0B0D12" });
     button.addEventListener("click", function () { open(); });
     document.body.appendChild(button);
   }

@@ -35,9 +35,9 @@ export function YearChart({ months }: { months: ScoreProfile["months"] }) {
             </text>
           </g>
         ))}
-        <polyline points={points.map((p) => `${p.x},${y(p.score)}`).join(" ")} fill="none" stroke="#2B3AF3" strokeWidth={2} strokeLinejoin="round" />
+        <polyline points={points.map((p) => `${p.x},${y(p.score)}`).join(" ")} fill="none" stroke="#0B0D12" strokeWidth={2} strokeLinejoin="round" />
         {points.map((p) => (
-          <circle key={p.month} cx={p.x} cy={y(p.score)} r={p === last ? 5 : 3} fill={p === last ? "#FFCF28" : "#2B3AF3"} stroke={p === last ? "#0B0D12" : "none"} strokeWidth={1.5} />
+          <circle key={p.month} cx={p.x} cy={y(p.score)} r={p === last ? 5 : 3} fill={p === last ? "#FFCF28" : "#0B0D12"} stroke={p === last ? "#0B0D12" : "none"} strokeWidth={1.5} />
         ))}
         <text x={PAD} y={H + 14} fontSize={9} fill="#8A94A6">
           {monthName(months[0].month)}

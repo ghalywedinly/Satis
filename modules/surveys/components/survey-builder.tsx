@@ -143,7 +143,7 @@ export function SurveyBuilder({
                   <label key={locale} className="flex items-center gap-2 text-sm">
                     <input
                       type="checkbox"
-                      className="size-4 accent-ultramarine"
+                      className="size-4 accent-ink"
                       checked={draft.locales.includes(locale)}
                       disabled={disabled || (draft.locales.length === 1 && draft.locales.includes(locale))}
                       onChange={(e) => toggleLocale(locale, e.target.checked)}
@@ -438,7 +438,7 @@ function QuestionEditor({
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              className="size-4 accent-ultramarine"
+              className="size-4 accent-ink"
               checked={question.required}
               disabled={disabled}
               onChange={(e) => onChange({ ...question, required: e.target.checked })}
@@ -449,7 +449,7 @@ function QuestionEditor({
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
-                className="size-4 accent-ultramarine"
+                className="size-4 accent-ink"
                 checked={question.role === "csat"}
                 disabled={disabled}
                 onChange={(e) => onCsat(e.target.checked)}
@@ -517,7 +517,7 @@ function LocalizedTextarea({
         maxLength={maxLength}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full resize-y rounded-control border border-input bg-white px-3 py-2 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus disabled:opacity-50 md:text-sm"
+        className="w-full resize-y rounded-control border border-input bg-white px-3 py-2 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus disabled:opacity-50 md:text-sm"
       />
     </div>
   );

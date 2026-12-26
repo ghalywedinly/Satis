@@ -436,7 +436,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
                   {note.cta && note.href && (
                     <Link
                       href={note.href}
-                      className="inline-flex items-center gap-1 rounded-sm font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus"
+                      className="inline-flex items-center gap-1 rounded-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus"
                     >
                       {note.cta}
                       <ArrowLeft aria-hidden strokeWidth={1.75} className="size-3.5 ltr:rotate-180" />
@@ -463,7 +463,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
           {sectionTitle(
             t("latest.title"),
             undefined,
-            <Link href="/inbox" className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus">
+            <Link href="/inbox" className="inline-flex items-center gap-1 rounded-sm text-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus">
               {t("latest.all")}
               <ArrowLeft aria-hidden strokeWidth={1.75} className="size-3.5 ltr:rotate-180" />
             </Link>,

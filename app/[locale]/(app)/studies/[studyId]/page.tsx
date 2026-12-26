@@ -83,7 +83,7 @@ export default async function StudyPage({ params }: PageProps<"/[locale]/studies
         </div>
         {study.match_participants && (
           <div className="flex gap-3 rounded-tile border border-border bg-white/70 p-4 text-sm">
-            <KeyRound aria-hidden strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-ultramarine" />
+            <KeyRound aria-hidden strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-ink" />
             <div className="flex flex-col gap-1">
               <span className="font-semibold">{t("surveys.codesTitle")}</span>
               <span className="text-muted-foreground">{t("surveys.codesBody")}</span>
@@ -139,7 +139,7 @@ function SurveyCard({
       <div className="flex items-start gap-3">
         <span
           aria-hidden
-          className={cn("slice-sm flex h-8 w-14 shrink-0 items-center justify-center text-xs font-bold", phase === "pre" ? "bg-ink text-sand" : "bg-ultramarine text-white")}
+          className={cn("slice-sm flex h-8 w-14 shrink-0 items-center justify-center text-xs font-bold", phase === "pre" ? "bg-ink text-sand" : "bg-zest text-ink")}
         >
           {t(`phase.${phase}`)}
         </span>

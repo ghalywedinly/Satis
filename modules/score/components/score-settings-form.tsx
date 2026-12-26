@@ -89,7 +89,7 @@ export function ScoreSettingsForm({
           dir="auto"
           aria-describedby={`${aboutId}-hint`}
           defaultValue={values?.about ?? page.about}
-          className="rounded-control border border-input bg-white px-3 py-2 text-base outline-none focus-visible:border-ultramarine focus-visible:shadow-focus"
+          className="rounded-control border border-input bg-white px-3 py-2 text-base outline-none focus-visible:border-ink focus-visible:shadow-focus"
         />
         <p id={`${aboutId}-hint`} className="text-xs text-muted-foreground">
           {t("aboutHint")}

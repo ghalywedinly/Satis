@@ -37,7 +37,7 @@ export function CapSelect({ initial, canEdit }: { initial: number; canEdit: bool
               setSaved(result.ok);
             });
           }}
-          className="h-10 rounded-control border border-ink-100 bg-white px-3 text-sm outline-none focus-visible:border-ultramarine focus-visible:shadow-focus"
+          className="h-10 rounded-control border border-ink-100 bg-white px-3 text-sm outline-none focus-visible:border-ink focus-visible:shadow-focus"
         >
           {CAP_DAYS.map((d) => (
             <option key={d} value={d}>

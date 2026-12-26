@@ -295,7 +295,7 @@ function ColorField({ label, value, disabled, onChange }: { label: string; value
           const hex = next.startsWith("#") ? next : `#${next}`;
           if (isHex(hex)) onChange(hex.toUpperCase());
         }}
-        className="h-10 w-28 rounded-control border border-input bg-white px-3 font-mono text-sm uppercase outline-none focus-visible:border-ultramarine focus-visible:shadow-focus"
+        className="h-10 w-28 rounded-control border border-input bg-white px-3 font-mono text-sm uppercase outline-none focus-visible:border-ink focus-visible:shadow-focus"
       />
     </div>
   );

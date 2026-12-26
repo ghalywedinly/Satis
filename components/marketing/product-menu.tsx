@@ -92,7 +92,7 @@ export function ProductMenu() {
             <Link
               href="/products"
               onClick={close}
-              className="mt-auto flex items-center justify-between rounded-[14px] px-4 py-3 text-sm font-semibold text-ultramarine outline-none transition-colors duration-[140ms] hover:bg-ink-50 focus-visible:shadow-focus"
+              className="mt-auto flex items-center justify-between rounded-[14px] px-4 py-3 text-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none transition-colors duration-[140ms] hover:bg-ink-50 focus-visible:shadow-focus"
             >
               {t("menu.all")}
               <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 ltr:rotate-180" />

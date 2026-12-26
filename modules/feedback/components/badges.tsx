@@ -44,7 +44,7 @@ export function StatusBadge({ status }: { status: ResponseStatus }) {
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold",
-        status === "new" ? "bg-ultra-50 text-ultra-700" : status === "in_progress" ? "bg-grape-50 text-grape-600" : "bg-sand-100 text-ink-600",
+        status === "new" ? "bg-zest-100 text-ink" : status === "in_progress" ? "bg-grape-50 text-grape-600" : "bg-sand-100 text-ink-600",
       )}
     >
       {t(status)}

@@ -10,7 +10,7 @@ export function NativeSelect({ className, children, ...props }: React.ComponentP
     <div className="relative">
       <select
         className={cn(
-          "h-10 w-full cursor-pointer appearance-none rounded-control border border-input bg-white ps-3 pe-9 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive md:text-sm",
+          "h-10 w-full cursor-pointer appearance-none rounded-control border border-input bg-white ps-3 pe-9 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive md:text-sm",
           className,
         )}
         {...props}

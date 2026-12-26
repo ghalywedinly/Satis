@@ -306,7 +306,7 @@ export function Benefits() {
           visual={
             <span className="flex w-full max-w-[280px] flex-col gap-2.5 rounded-[20px] bg-white p-4 shadow-[8px_8px_0_#FFCF28]">
               <span className="flex items-center gap-2 text-xs font-bold">
-                <Sparkles strokeWidth={2} className="size-4 text-ultramarine" />
+                <Sparkles strokeWidth={2} className="size-4 text-ink" />
                 {t("summary")}
               </span>
               <span className="text-[13px] leading-relaxed">{m("insight")}</span>
@@ -322,7 +322,7 @@ export function Benefits() {
             <ScorePill name={m("teamOwner")} score={4.7} satisfied={1962} />
             <ScorePill name={m("teamOwner")} score={4.7} satisfied={1962} size="small" />
           </div>
-          <Link href="/#badge" className="inline-flex items-center gap-1.5 rounded-xs text-[15px] font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus">
+          <Link href="/#badge" className="inline-flex items-center gap-1.5 rounded-xs text-[15px] font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus">
             {tb("eyebrow")}
             <ArrowLeft aria-hidden strokeWidth={1.75} className="size-4 ltr:rotate-180" />
           </Link>
@@ -472,7 +472,7 @@ export function BadgeStory() {
               <span className="text-xl leading-snug font-bold">{t("product")}</span>
               <span className="font-display text-2xl font-extrabold tabular">{formatSar(locale, 6900)}</span>
               <ScorePill name={t("store")} score={4.7} satisfied={1962} className="self-start" />
-              <span className="mt-auto flex h-12 items-center justify-center rounded-[12px] bg-ultramarine text-[15px] font-semibold text-white">{t("addToCart")}</span>
+              <span className="mt-auto flex h-12 items-center justify-center rounded-[12px] bg-ink text-[15px] font-semibold text-white">{t("addToCart")}</span>
             </div>
           </div>
         </div>

@@ -70,7 +70,7 @@ function AppShell({ t, current, children }: { t: T; current: (typeof NAV)[number
         {NAV.map(({ key, Icon }) => (
           <span
             key={key}
-            className={cn("flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm font-semibold", key === current ? "bg-ultramarine/10 text-ultramarine" : "text-ink-500")}
+            className={cn("flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm font-semibold", key === current ? "bg-zest text-ink" : "text-ink-500")}
           >
             <Icon strokeWidth={1.75} className="size-4" />
             {t(`app.${key}`)}
@@ -91,7 +91,7 @@ function Scale({ locale, selected, size = "md" }: { locale: Locale; selected: nu
           className={cn(
             "flex items-center justify-center rounded-[6px] font-semibold tabular-nums transition-colors duration-[140ms]",
             size === "sm" ? "h-6 text-[10px]" : "h-8 text-xs",
-            n === selected ? "bg-ultramarine text-white" : "bg-ink-50 text-ink-600",
+            n === selected ? "bg-ink text-white" : "bg-ink-50 text-ink-600",
           )}
         >
           {formatCount(locale, n)}
@@ -118,7 +118,7 @@ function BuildScene({ step, t, locale }: SceneProps) {
               key={name}
               className={cn(
                 "rounded-[10px] border px-3 py-2.5 text-sm font-semibold transition-colors duration-[320ms]",
-                i === 0 && step >= 1 ? "border-ultramarine bg-ultramarine/10 text-ultramarine" : "border-ink-100 text-ink-700",
+                i === 0 && step >= 1 ? "border-ink bg-zest-50 text-ink" : "border-ink-100 text-ink-700",
               )}
             >
               {name}
@@ -140,7 +140,7 @@ function BuildScene({ step, t, locale }: SceneProps) {
           <span
             className={cn(
               "flex h-11 items-center justify-center gap-2 rounded-[10px] text-sm font-bold transition-[background-color,transform] duration-[140ms]",
-              step >= 4 ? "translate-y-px bg-mint text-ink" : "bg-ultramarine text-white",
+              step >= 4 ? "translate-y-px bg-mint text-ink" : "bg-ink text-white",
             )}
           >
             {step >= 4 && <Check strokeWidth={2.25} className="size-4" />}
@@ -190,7 +190,7 @@ function AnswerScene({ step, t, locale }: SceneProps) {
         <span className="h-2.5 w-3/4 rounded-full bg-ink-100" />
         <span
           className={cn(
-            "absolute end-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-ultramarine px-3 py-1.5 text-xs font-bold text-white transition-transform duration-[140ms]",
+            "absolute end-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-white transition-transform duration-[140ms]",
             step >= 1 && "translate-y-px",
           )}
         >
@@ -226,7 +226,7 @@ function AnswerScene({ step, t, locale }: SceneProps) {
               </div>
               <span
                 className={cn(
-                  "flex h-9 items-center justify-center rounded-[10px] bg-ultramarine text-xs font-bold text-white transition-[opacity,transform] duration-[140ms]",
+                  "flex h-9 items-center justify-center rounded-[10px] bg-ink text-xs font-bold text-white transition-[opacity,transform] duration-[140ms]",
                   step >= 3 ? "opacity-100" : "opacity-40",
                   step >= 4 && "translate-y-px",
                 )}

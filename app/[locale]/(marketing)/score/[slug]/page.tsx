@@ -138,7 +138,7 @@ export default async function ScoreProfilePage({ params, searchParams }: Props) 
                 {profile.website && (
                   <span className="inline-flex items-center gap-2">
                     <span aria-hidden>{"·"}</span>
-                    <a href={`https://${profile.website}`} rel="nofollow noopener" target="_blank" className="rounded-xs font-semibold text-ultramarine outline-none hover:underline focus-visible:shadow-focus">
+                    <a href={`https://${profile.website}`} rel="nofollow noopener" target="_blank" className="rounded-xs font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus">
                       <bdi dir="ltr">{profile.website}</bdi>
                     </a>
                   </span>
@@ -376,7 +376,7 @@ export default async function ScoreProfilePage({ params, searchParams }: Props) 
                 {t("profile.owner.title", { name: profile.name })}
               </h2>
               <p className="text-sm leading-relaxed text-ultra-100">{t("profile.owner.body")}</p>
-              <Button asChild variant="outline" className="h-10 border-white bg-white text-ink hover:bg-ultra-50">
+              <Button asChild variant="outline" className="h-10 border-white bg-white text-ink hover:bg-zest-50">
                 <Link href="/public-page">{t("profile.owner.cta")}</Link>
               </Button>
             </section>

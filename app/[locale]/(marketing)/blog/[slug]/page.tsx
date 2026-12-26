@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/blog/
                 <li>
                   <Link
                     href={`/blog?category=${post.category}`}
-                    className="rounded-xs font-semibold text-ultramarine underline-offset-4 outline-none hover:underline focus-visible:shadow-focus"
+                    className="rounded-xs font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 outline-none hover:decoration-ink focus-visible:shadow-focus"
                   >
                     {t(`categories.${post.category}`)}
                   </Link>
@@ -92,7 +92,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/blog/
               <Inline text={excerpt} />
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-ultra-50 font-bold text-ultramarine">
+              <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-zest-100 font-bold text-ink">
                 {t("authorInitial")}
               </span>
               <div className="flex flex-col gap-0.5">

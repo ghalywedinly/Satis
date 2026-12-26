@@ -57,7 +57,7 @@ export function PublishConsent({
         onChange={(e) => setName(e.target.value)}
         maxLength={40}
         autoComplete="given-name"
-        className="h-11 rounded-control border border-ink-200 bg-white px-3 text-base outline-none focus-visible:border-ultramarine focus-visible:shadow-focus"
+        className="h-11 rounded-control border border-ink-200 bg-white px-3 text-base outline-none focus-visible:border-ink focus-visible:shadow-focus"
       />
       {state === "error" && (
         <p role="alert" className="text-sm text-ember-700">
@@ -67,7 +67,7 @@ export function PublishConsent({
       <button
         type="submit"
         disabled={pending}
-        className="flex h-11 items-center justify-center gap-2 rounded-control bg-ultramarine px-4 text-[15px] font-semibold text-white outline-none transition-colors duration-[140ms] hover:bg-ultra-600 focus-visible:shadow-focus active:translate-y-px disabled:opacity-60"
+        className="flex h-11 items-center justify-center gap-2 rounded-control bg-ink px-4 text-[15px] font-semibold text-white outline-none transition-colors duration-[140ms] hover:bg-ink-700 focus-visible:shadow-focus active:translate-y-px disabled:opacity-60"
       >
         {pending && <Loader2 aria-hidden strokeWidth={1.75} className="size-4 animate-spin" />}
         {labels.button}

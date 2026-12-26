@@ -27,7 +27,7 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
       footer={
         <>
           {t("noAccount")}{" "}
-          <Link href="/signup" className="font-semibold text-ultramarine hover:underline">
+          <Link href="/signup" className="font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
             {t("createAccount")}
           </Link>
         </>

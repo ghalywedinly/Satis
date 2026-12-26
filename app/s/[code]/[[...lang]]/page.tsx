@@ -53,7 +53,7 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
     const messages = await Promise.all(languages.map(async (l) => ({ locale: l, text: (await loadMessages(l)).publicSurvey })));
     return (
       <main className="mx-auto flex min-h-dvh max-w-[460px] flex-col items-center justify-center gap-8 px-6 text-center">
-        <SatisMark tone="ink-ultra" className="h-12" />
+        <SatisMark tone="zest-ink" className="h-12" />
         {messages.map(({ locale: l, text }, i) => (
           <section key={l} lang={l} dir={l === "ar" ? "rtl" : "ltr"} className="flex flex-col gap-2">
             {i === 0 ? (

@@ -31,7 +31,7 @@ export function ActionEmail({ locale, appName, tagline, heading, body, action, f
           <EmailButton href={action.url} label={action.label} />
           <Section style={{ backgroundColor: emailColors.quote, borderRadius: 14, padding: "14px 16px", marginTop: 20 }}>
             <Text style={{ fontSize: 13, color: emailColors.muted, margin: "0 0 4px" }}>{action.fallbackLabel}</Text>
-            <Link href={action.url} dir="ltr" style={{ fontSize: 13, color: emailColors.ultramarine, wordBreak: "break-all" }}>
+            <Link href={action.url} dir="ltr" style={{ fontSize: 13, color: emailColors.ink, wordBreak: "break-all" }}>
               {action.url}
             </Link>
           </Section>

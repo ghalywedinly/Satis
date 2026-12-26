@@ -49,7 +49,7 @@ export function BookingForm({ booking, when }: { booking: Booking; when: string 
                   selected
                     ? value === "cancelled"
                       ? "border-ember-600 bg-ember-50 text-ember-700"
-                      : "border-ultramarine bg-ultra-50 text-ultramarine"
+                      : "border-ink bg-zest text-ink"
                     : value === "cancelled"
                       ? "border-border bg-white text-ember-700 hover:bg-ember-50"
                       : "border-border bg-white hover:bg-sand-100",
@@ -95,7 +95,7 @@ export function BookingForm({ booking, when }: { booking: Booking; when: string 
           maxLength={2000}
           defaultValue={state.values?.notes ?? booking.notes ?? ""}
           aria-describedby={`${notesId}-hint`}
-          className="w-full resize-y rounded-control border border-input bg-white px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus md:text-sm"
+          className="w-full resize-y rounded-control border border-input bg-white px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus md:text-sm"
         />
         <p id={`${notesId}-hint`} className={cn("text-xs", state.fieldErrors?.notes ? "font-medium text-ember-700" : "text-muted-foreground")}>
           {state.fieldErrors?.notes ? tv(state.fieldErrors.notes) : t("details.notesHint")}

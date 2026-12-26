@@ -72,7 +72,7 @@ export default async function PrintQrPage({ params }: PageProps<"/[locale]/surve
             {" · "}
             <span lang="en">{en("time")}</span>
           </span>
-          <SatisLogo size={14} tone="ink-ultra" />
+          <SatisLogo size={14} tone="zest-ink" />
         </div>
       </article>
     </div>

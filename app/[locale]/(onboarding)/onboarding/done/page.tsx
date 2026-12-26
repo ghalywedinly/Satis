@@ -37,7 +37,7 @@ export default async function OnboardingDonePage({ params }: PageProps<"/[locale
       <ul className="flex flex-col gap-3">
         {tips.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-3 rounded-tile border border-border bg-white p-4">
-            <Icon aria-hidden strokeWidth={1.75} className="size-5 shrink-0 text-ultramarine rtl:-scale-x-100" />
+            <Icon aria-hidden strokeWidth={1.75} className="size-5 shrink-0 text-ink rtl:-scale-x-100" />
             <span className="font-medium">{text}</span>
           </li>
         ))}

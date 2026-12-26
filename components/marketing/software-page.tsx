@@ -107,7 +107,7 @@ export function SoftwareDashboard() {
               {NPS.map((v, i) => (
                 <span key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                   <span className="font-display text-sm font-extrabold tabular-nums">{formatCount(locale, v)}</span>
-                  <span className={cn("w-full rounded-t-[8px]", i >= 4 ? "bg-mint" : "bg-ultramarine/25")} style={{ height: `${(v / 50) * 100}%` }} />
+                  <span className={cn("w-full rounded-t-[8px]", i >= 4 ? "bg-mint" : "bg-ink/15")} style={{ height: `${(v / 50) * 100}%` }} />
                   <span className="text-xs font-semibold text-ink-500">{formatDate(locale, new Date(Date.UTC(2026, 6 + i, 15)), { month: "short" })}</span>
                 </span>
               ))}
