@@ -7,8 +7,8 @@ import type { ProductLine } from "@/types/database";
 const FEATURES = {
   /** Thank-you discount codes for the next visit or order. */
   coupons: ["stores", "online"],
-  /** Public Satis Score page and website badge. */
-  publicPage: ["stores", "online"],
+  /** Public Satis Score page, website badges and review widgets. */
+  publicPage: ["stores", "online", "software"],
   /** Printable QR codes for each place. */
   qrCodes: ["stores"],
   /** A survey shown inside the company's own app, with customer details (plan, version...). */

@@ -10,11 +10,10 @@ import { resolveLocale } from "@/lib/i18n/server";
 import { requireMembership } from "@/lib/org/context";
 import { hasFeature } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
-import { siteOrigin } from "@/lib/seo";
+import { siteOrigin, siteUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-import { BadgeCode } from "@/modules/score/components/badge-code";
-import { ScorePill } from "@/modules/score/components/score-pill";
 import { ScoreSettingsForm } from "@/modules/score/components/score-settings-form";
+import { WidgetGallery } from "@/modules/score/components/widget-gallery";
 import { MIN_RATINGS, oneDecimal, suggestSlug } from "@/modules/score/definition";
 import { getScoreSettings } from "@/modules/score/queries";
 
@@ -92,19 +91,10 @@ export default async function PublicPageSettings({ params }: PageProps<"/[locale
       <Card>
         <CardContent className="flex flex-col gap-5">
           <div className="flex flex-col gap-1">
-            <h2 className="text-xl font-bold">{t("badge.title")}</h2>
-            <p className="text-sm text-ink-500">{live ? t("badge.body") : t("badge.off")}</p>
+            <h2 className="text-xl font-bold">{t("widgets.title")}</h2>
+            <p className="max-w-[70ch] text-sm text-ink-500">{live ? t("widgets.body") : t("widgets.off")}</p>
           </div>
-          {live && (
-            <BadgeCode
-              origin={origin}
-              slug={slug}
-              preview={{
-                full: <ScorePill name={org.name} score={score} satisfied={data.satisfied} />,
-                small: <ScorePill name={org.name} score={score} satisfied={data.satisfied} size="small" />,
-              }}
-            />
-          )}
+          {live && <WidgetGallery origin={origin} slug={slug} pageUrl={siteUrl(locale, `/score/${slug}`)} />}
         </CardContent>
       </Card>
     </div>

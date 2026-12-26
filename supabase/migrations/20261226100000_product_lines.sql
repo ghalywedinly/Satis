@@ -241,8 +241,3 @@ as restrictive for update to authenticated
 using (true)
 with check (exists (select 1 from public.organizations o where o.id = organization_id and o.product_line <> 'software'));
 
--- The public Satis Score page is for Stores and Online only.
-create policy "Public page is for Stores and Online" on public.organizations
-as restrictive for update to authenticated
-using (true)
-with check (not public_enabled or product_line <> 'software');

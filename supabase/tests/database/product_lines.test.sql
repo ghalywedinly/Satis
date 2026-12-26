@@ -1,5 +1,5 @@
 begin;
-select plan(16);
+select plan(14);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', 'founder@example.com');
@@ -28,19 +28,6 @@ select pg_temp.act_as('aaaaaaaa-0000-0000-0000-00000000000a');
 select throws_ok(
   $$update public.organizations set product_line = 'stores' where name = 'Ledgerly'$$,
   '42501', null, 'owners cannot switch product themselves (it is part of the subscription)'
-);
-reset role;
-
--- ───── Features from other products ─────
-set local role authenticated;
-select pg_temp.act_as('aaaaaaaa-0000-0000-0000-00000000000a');
-select throws_ok(
-  $$update public.organizations set public_enabled = true, public_slug = 'ledgerly' where name = 'Ledgerly'$$,
-  '42501', null, 'Software businesses cannot switch on the public Satis Score page'
-);
-select lives_ok(
-  $$update public.organizations set public_enabled = true, public_slug = 'corner-cafe' where name = 'Corner Café'$$,
-  'Stores businesses still can'
 );
 reset role;
 

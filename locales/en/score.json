@@ -130,7 +130,16 @@
     "verified": "Verified by Satis",
     "satisfied": "{count} satisfied customers",
     "label": "{name}'s Satis Score: {score} out of 5",
-    "collectingLabel": "{name}'s Satis Score: collecting ratings"
+    "collectingLabel": "{name}'s Satis Score: collecting ratings",
+    "ratings": "{count} ratings",
+    "satisfiedLabel": "Satisfied customers",
+    "verifiedReviews": "Verified reviews by Satis",
+    "live": "Updated live",
+    "outOf5": "out of 5",
+    "seeAll": "See all reviews on Satis",
+    "verifiedReview": "Verified review",
+    "anonymous": "Verified customer",
+    "ratingsLabel": "Ratings"
   },
   "settings": {
     "metaTitle": "Satis Score",
@@ -163,17 +172,103 @@
       "save": "Save page",
       "saved": "Your page is saved."
     },
-    "badge": {
-      "title": "Your website badge",
-      "body": "Paste this code into your website. The badge shows your score and opens your page when tapped.",
-      "style": "Badge style",
-      "full": "Full",
-      "small": "Small",
-      "code": "Code",
+    "widgets": {
+      "title": "Badges and widgets",
+      "body": "Show your Satis Score on your website. Every badge and widget opens your Satis page, and the numbers update by themselves as new ratings come in.",
+      "off": "Turn on your public page first for badges and widgets to show.",
+      "groups": {
+        "badges": "Badges",
+        "hero": "Hero",
+        "score": "Score",
+        "reviews": "Reviews"
+      },
+      "styles": {
+        "badge": {
+          "name": "Rating badge",
+          "where": "Footer, pricing page, about page"
+        },
+        "small": {
+          "name": "Compact badge",
+          "where": "Under the sign-up button, mobile"
+        },
+        "line": {
+          "name": "Pricing line",
+          "where": "One line under your plans"
+        },
+        "seal": {
+          "name": "Satis seal",
+          "where": "Trust row, next to security logos"
+        },
+        "hero": {
+          "name": "Hero score",
+          "where": "Top of your hero: seal, score and stars, no background"
+        },
+        "section": {
+          "name": "Satisfied customers section",
+          "where": "Right under your hero, as the second section"
+        },
+        "card": {
+          "name": "Score card",
+          "where": "Next to the sign-up form, with the full rating breakdown"
+        },
+        "pill": {
+          "name": "Floating pill",
+          "where": "Corner of every page; shows the newest review on hover"
+        },
+        "carousel": {
+          "name": "Review carousel",
+          "where": "Hero or near the call to action"
+        },
+        "wall": {
+          "name": "Review wall",
+          "where": "Testimonials section"
+        },
+        "masonry": {
+          "name": "Masonry wall",
+          "where": "A testimonials page, reviews of any length"
+        },
+        "scroll": {
+          "name": "Scrolling reviews",
+          "where": "Two moving rows between sections"
+        },
+        "spotlight": {
+          "name": "Spotlight review",
+          "where": "One big review next to your sign-up form"
+        },
+        "summary": {
+          "name": "Score and reviews",
+          "where": "Your score with the newest reviews beside it"
+        }
+      },
+      "options": {
+        "language": "Language",
+        "auto": "Auto",
+        "arabic": "Arabic",
+        "english": "English",
+        "theme": "Background it sits on",
+        "light": "Light",
+        "dark": "Dark",
+        "size": "Size",
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large",
+        "number": "Number to show",
+        "satisfied": "Satisfied customers",
+        "ratings": "Ratings",
+        "none": "None",
+        "numberHint": "Satisfied customers are those who gave 4 or 5 stars."
+      },
+      "preview": "Live preview",
+      "previewTitle": "Preview of the selected widget",
+      "opens": "Clicking it opens your page:",
+      "add": "Add it to your website",
+      "builders": "Webflow, Framer or WordPress: paste it into an Embed or Custom HTML block. Any other site: paste it where the widget should appear.",
       "copy": "Copy code",
       "copied": "Code copied",
-      "preview": "Preview",
-      "off": "Turn on your public page first for the badge to show."
+      "copyAi": "Copy for your AI tool",
+      "aiCopied": "Copied. Paste it into your AI coding tool.",
+      "aiPrompt": "Add this Satis widget to my website ({where}). Paste the code exactly as it is, and don't change it:\n\n{code}",
+      "reviewsNote": "Review widgets show only comments customers agreed to publish."
     }
   },
   "reply": {
