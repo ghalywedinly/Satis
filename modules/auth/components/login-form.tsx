@@ -38,7 +38,7 @@ export function LoginForm({ next }: { next?: string }) {
           required
           error={state.fieldErrors?.password}
         />
-        <Link href="/forgot-password" className="self-start text-sm font-medium text-ultramarine hover:underline">
+        <Link href="/forgot-password" className="self-start text-sm font-medium text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
           {t("login.forgotPassword")}
         </Link>
       </div>

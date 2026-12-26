@@ -149,7 +149,7 @@ export function OnboardingWizard({ skipWelcome }: { skipWelcome: boolean }) {
                 return (
                   <label
                     key={value}
-                    className="flex cursor-pointer flex-col items-start gap-3 rounded-tile border border-border bg-white p-4 transition-colors duration-[140ms] ease-[var(--ease-standard)] hover:border-ink-300 has-[:checked]:border-ultramarine has-[:checked]:bg-ultra-50 has-[:focus-visible]:shadow-focus"
+                    className="flex cursor-pointer flex-col items-start gap-3 rounded-tile border border-border bg-white p-4 transition-colors duration-[140ms] ease-[var(--ease-standard)] hover:border-ink-300 has-[:checked]:border-ink has-[:checked]:bg-zest-50 has-[:focus-visible]:shadow-focus"
                   >
                     <input
                       type="radio"

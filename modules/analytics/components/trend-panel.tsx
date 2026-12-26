@@ -42,7 +42,7 @@ function Sparkline({ values, good }: { values: (number | null)[]; good: boolean 
   });
   return (
     <svg aria-hidden viewBox="0 0 96 32" className="hidden h-8 w-24 shrink-0 sm:block">
-      <path d={d} fill="none" className={good === false ? "stroke-ember" : "stroke-ultramarine"} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" className={good === false ? "stroke-ember" : "stroke-ink"} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -106,11 +106,11 @@ export function TrendPanel({ series, labels, aside }: { series: TrendSeries[]; l
                 i % 2 === 1 && "border-s",
                 i >= 2 && "border-t xl:border-t-0",
                 i === 2 && "xl:border-s",
-                on ? "bg-ultra-50/60" : "hover:bg-ink-50",
+                on ? "bg-zest-50" : "hover:bg-ink-50",
               )}
             >
-              {on && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-ultramarine" />}
-              <span className={cn("text-sm font-medium", on ? "text-ultra-700" : "text-ink-500")}>{m.label}</span>
+              {on && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-zest" />}
+              <span className={cn("text-sm font-medium", on ? "text-ink" : "text-ink-500")}>{m.label}</span>
               <span className="flex w-full items-end gap-3">
                 <span className="flex-1 font-display text-3xl leading-none font-extrabold tracking-tight tabular sm:text-4xl">{m.value}</span>
                 <Sparkline values={smoothSeries(m.points.map((p) => p.current))} good={m.delta?.good ?? null} />
@@ -133,7 +133,7 @@ export function TrendPanel({ series, labels, aside }: { series: TrendSeries[]; l
             <p className="text-xs text-ink-500">{s.subtitle}</p>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs text-ink-600">
-            <span aria-hidden className="h-[3px] w-4 rounded-full bg-ultramarine" />
+            <span aria-hidden className="h-[3px] w-4 rounded-full bg-ink" />
             {labels.current}
           </span>
           <span className="inline-flex items-center gap-1.5 text-xs text-ink-600">
@@ -157,14 +157,14 @@ export function TrendPanel({ series, labels, aside }: { series: TrendSeries[]; l
             <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
               {point && <line x1={x(active!)} x2={x(active!)} y1={0} y2={100} className="stroke-ink" strokeWidth={1} strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />}
               <path d={line((p) => p.previous)} fill="none" className="stroke-ink-400" strokeWidth={2} strokeDasharray="5 4" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              <path d={line((p) => p.current)} fill="none" className="stroke-ultramarine" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              <path d={line((p) => p.current)} fill="none" className="stroke-ink" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
             {s.points.map((p, i) =>
               p.current === null || (i !== active && i !== lastIndex) ? null : (
                 <span
                   key={i}
                   aria-hidden
-                  className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ultramarine ring-2 ring-white"
+                  className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-zest ring-2 ring-ink"
                   style={{ left: `${x(i)}%`, top: `${y(p.current)}%` }}
                 />
               ),
@@ -183,7 +183,7 @@ export function TrendPanel({ series, labels, aside }: { series: TrendSeries[]; l
               >
                 <span className="text-ink-300">{point.dayLabel}</span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-ultra-300" />
+                  <span className="size-2 rounded-full bg-ink" />
                   {labels.current}: <span className="font-bold">{point.currentLabel}</span>
                 </span>
                 <span className="flex items-center gap-1.5">

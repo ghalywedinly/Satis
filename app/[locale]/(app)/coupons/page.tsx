@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Ticket } from "lucide-react";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Card } from "@/components/ui/card";
 import { formatCount, formatNumber } from "@/lib/i18n/format";
 import { resolveLocale } from "@/lib/i18n/server";
 import { requireMembership } from "@/lib/org/context";
+import { hasFeature } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/coupons"
 export default async function CouponsPage({ params }: PageProps<"/[locale]/coupons">) {
   const locale = await resolveLocale(params);
   const { membership } = await requireMembership(locale);
+  if (!hasFeature(membership.organization.product_line, "coupons")) notFound();
   const organizationId = membership.organization.id;
   const canManage = can(membership.role, "coupons.manage");
   const canRedeem = can(membership.role, "coupons.redeem");

@@ -39,7 +39,7 @@ export function NotificationPreferencesForm({ initial }: { initial: Preferences 
       />
       <span
         aria-hidden
-        className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-ink-200 transition-colors duration-[140ms] peer-checked:bg-ultramarine peer-focus-visible:shadow-focus after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:duration-[140ms] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
+        className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-ink-200 transition-colors duration-[140ms] peer-checked:bg-ink peer-focus-visible:shadow-focus after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:duration-[140ms] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
       />
     </label>
   );
@@ -57,7 +57,7 @@ export function NotificationPreferencesForm({ initial }: { initial: Preferences 
       }}
     >
       {row("negativeAlerts", BellRing, "bg-ember-50 text-ember-700")}
-      {row("weeklyReport", CalendarDays, "bg-ultra-50 text-ultramarine")}
+      {row("weeklyReport", CalendarDays, "bg-zest-100 text-ink")}
       {message && <FormAlert tone={message.tone}>{message.text}</FormAlert>}
       <Button type="submit" className="self-start" disabled={pending}>
         {t("save")}

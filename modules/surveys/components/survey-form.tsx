@@ -28,7 +28,11 @@ import { accentStyle, surfaceStyle } from "./survey-theme";
 
 export type SurveyLabels = Messages["publicSurvey"];
 
-type Mode = { kind: "live"; code: string; versionId: string } | { kind: "preview" };
+/**
+ * `context`: details about the customer that came with the link or the in-app widget (plan, version...).
+ * `embedded`: shown inside a software company's app by the Satis widget, so it fits its frame.
+ */
+type Mode = { kind: "live"; code: string; versionId: string; context?: Record<string, string>; embedded?: boolean } | { kind: "preview" };
 
 /**
  * The customer-facing survey (spec §14): mobile-first, one screen, no account.
@@ -117,11 +121,14 @@ export function SurveyForm({
         answers: cleaned,
         website: honeypot.current?.value ?? "",
         participantCode: code ?? undefined,
+        context: mode.context,
       });
       if ("ok" in result) {
         setCoupon(result.coupon ?? null);
         setCanPublish(!!result.canPublish);
         setDone(true);
+        // Tell the widget around us that the customer has answered, so it can close itself.
+        if (mode.embedded) window.parent.postMessage({ source: "satis", type: "done" }, "*");
       }
       else {
         setError(result.error);
@@ -131,15 +138,17 @@ export function SurveyForm({
   };
 
   const thanksBody = textIn(definition.thankYou, locale, fallback) || labels.thanksBody;
+  const embedded = mode.kind === "live" && !!mode.embedded;
 
   return (
-    <div className={cn("flex min-h-dvh w-full flex-col font-sans", surface.page)} style={themeVars(theme)} data-survey-font={theme.font ?? "satis"}>
+    <div className={cn("flex w-full flex-col font-sans", embedded ? "min-h-full" : "min-h-dvh", surface.page)} style={themeVars(theme)} data-survey-font={theme.font ?? "satis"}>
     <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col gap-4 px-4 pt-6 pb-8">
       {theme.logo && <SurveyLogoImage logo={theme.logo} alt={organizationName} className="pb-1" />}
-      <header className="flex items-start justify-between gap-3">
+      {/* Embedded: leave room for the widget's close button in the top corner. */}
+      <header className={cn("flex items-start justify-between gap-3", embedded && "pe-12")}>
         <div className="flex min-w-0 flex-col">
           <span className="truncate font-display text-lg font-bold">{organizationName}</span>
-          {locationName && <span className={cn("truncate text-sm", surface.muted(surface.darkPage))}>{locationName}</span>}
+          {locationName && !embedded && <span className={cn("truncate text-sm", surface.muted(surface.darkPage))}>{locationName}</span>}
         </div>
         {otherLanguageHref && (
           <a
@@ -199,7 +208,7 @@ export function SurveyForm({
                   setAnswers({});
                   setDone(false);
                 }}
-                className="rounded-control px-3 py-2 text-sm font-semibold text-ultra-300 outline-none hover:underline focus-visible:shadow-focus"
+                className="rounded-control px-3 py-2 text-sm font-semibold text-zest outline-none hover:underline focus-visible:shadow-focus"
               >
                 {labels.startOver}
               </button>
@@ -242,7 +251,7 @@ export function SurveyForm({
                   setCodeError(false);
                 }}
                 className={cn(
-                  "h-12 w-full rounded-control border px-3 font-mono text-base tracking-wider uppercase outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus",
+                  "h-12 w-full rounded-control border px-3 font-mono text-base tracking-wider uppercase outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus",
                   surface.darkPage ? "border-ink-600 bg-white/5 text-sand" : "border-input bg-white",
                 )}
               />
@@ -465,7 +474,7 @@ function QuestionCard({
           value={answer && "text" in answer ? answer.text : ""}
           onChange={(e) => onAnswer(e.target.value ? { text: e.target.value } : null)}
           className={cn(
-            "w-full resize-y rounded-control border px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus",
+            "w-full resize-y rounded-control border px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus",
             dark ? "border-ink-600 bg-white/5 text-sand placeholder:text-ink-400" : "border-input bg-white placeholder:text-muted-foreground",
           )}
         />

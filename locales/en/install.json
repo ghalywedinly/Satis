@@ -1,0 +1,54 @@
+{
+  "metaTitle": "Install Satis",
+  "title": "Install Satis in your app",
+  "subtitle": "Install once. Then choose when each survey appears from Surveys, without touching code again.",
+  "status": {
+    "connected": "Connected",
+    "connectedOn": "Running on {host}",
+    "lastSeen": "Last heard from {time}",
+    "waiting": "Not connected yet",
+    "waitingHint": "Install the code, open your app once, then refresh this page.",
+    "refresh": "Check again"
+  },
+  "ai": {
+    "badge": "Easiest",
+    "title": "Install with AI",
+    "body": "Copy this line into your AI coding tool (Claude Code, Cursor, Copilot or any other) while it has your app open. It reads the steps from Satis, adds the code in the right place and passes the customer details.",
+    "copy": "Copy line",
+    "copied": "Copied. Paste it into your AI coding tool.",
+    "prompt": "Install the Satis feedback widget in this app by following the steps at {url}"
+  },
+  "manual": {
+    "title": "Or paste it yourself",
+    "step1": "Paste this before the closing body tag of every page of your app.",
+    "step2": "After sign-in, tell Satis who is using the app. Send an internal ID and attributes such as plan, never an email or a name.",
+    "step3": "Send the actions your rules can react to, at the moment they happen.",
+    "gtm": "Using Google Tag Manager? Add the first code as a Custom HTML tag that fires on all pages.",
+    "copy": "Copy code",
+    "copied": "Code copied."
+  },
+  "received": {
+    "title": "What Satis has received",
+    "body": "Names only, never the values. Use them when you choose who sees a survey and when.",
+    "events": "Actions",
+    "details": "Customer details",
+    "none": "Nothing yet"
+  },
+  "rules": {
+    "title": "Choose when surveys appear",
+    "body": "Open a survey, go to Add to your app, and set a rule for each touchpoint: after time on a page, after an action, for some plans only, and how often.",
+    "cta": "Go to surveys"
+  },
+  "guide": {
+    "title": "Install the Satis feedback widget",
+    "intro": "You are adding Satis, a customer feedback widget, to this web app. Follow these steps exactly and keep the code as given.",
+    "step1": "Load the script once on every page of the app, including pages after sign-in. Put it in the root layout or main HTML file: in Next.js, app/layout.tsx with next/script and strategy \"afterInteractive\"; in a React, Vue or Svelte app, index.html just before the closing body tag; in a server-rendered app, the base template.",
+    "step2": "Tell Satis who is using the app, wherever the app knows the signed-in user (after sign-in and when the app loads with a session). Send an internal user ID and plain attributes such as the plan and app version: up to 10 keys in lowercase snake_case, with text, number or true/false values.",
+    "step2Rule": "Never send an email address, a name or a phone number. Satis drops them, and they must not be sent at all.",
+    "step3": "Send the actions that matter for feedback at the moment they happen, with lowercase snake_case names. Good candidates: finished onboarding, used a main feature for the first time, exported or shared something, upgraded or downgraded, contacted support. Don't send page views.",
+    "step4": "Optional: if the app has a help or account menu, add a \"Give feedback\" item that opens the survey.",
+    "step5": "If the app sends a Content Security Policy, allow {origin} in script-src, connect-src and frame-src.",
+    "step6": "Check it: run the app and open any page. The Satis Install page shows \"Connected\" within a minute, with the actions and details it received.",
+    "finish": "When you are done, list the files you changed and the action names you added, so the team can choose them in Satis."
+  }
+}

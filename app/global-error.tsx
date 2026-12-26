@@ -26,7 +26,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             <h2 className="text-2xl font-extrabold">{enErrors.page.title}</h2>
             <p>{enErrors.page.body}</p>
           </section>
-          <button type="button" onClick={reset} className="self-start rounded-control bg-ultramarine px-4 py-2.5 font-semibold text-white">
+          <button type="button" onClick={reset} className="self-start rounded-control bg-ink px-4 py-2.5 font-semibold text-white">
             {arCommon.actions.tryAgain} · <span lang="en">{enCommon.actions.tryAgain}</span>
           </button>
         </main>

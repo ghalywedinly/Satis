@@ -51,7 +51,7 @@ export function PublicReplyForm({ responseId, reply, canEdit }: { responseId: st
         rows={4}
         maxLength={1000}
         dir="auto"
-        className="rounded-control border border-input bg-white px-3 py-2 text-base outline-none focus-visible:border-ultramarine focus-visible:shadow-focus"
+        className="rounded-control border border-input bg-white px-3 py-2 text-base outline-none focus-visible:border-ink focus-visible:shadow-focus"
       />
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={pending || !text.trim() || text.trim() === (reply ?? "")}>

@@ -142,7 +142,7 @@ export function EmailFrame({ locale, appName, tagline, preview, badge, footer, c
               {footer.link ? (
                 <>
                   {" "}
-                  <Link href={footer.link.url} style={{ color: emailColors.ultramarine }}>
+                  <Link href={footer.link.url} style={{ color: emailColors.ink, textDecoration: "underline", textDecorationColor: emailColors.zest }}>
                     {footer.link.label}
                   </Link>
                 </>
@@ -155,14 +155,14 @@ export function EmailFrame({ locale, appName, tagline, preview, badge, footer, c
   );
 }
 
-/** Primary (Ultramarine) or secondary (outlined) button. Buttons are full width on phones by nature of the card. */
+/** Primary (Ink) or secondary (outlined) button. Buttons are full width on phones by nature of the card. */
 export function EmailButton({ href, label, variant = "primary" }: { href: string; label: string; variant?: "primary" | "secondary" }) {
   const primary = variant === "primary";
   return (
     <Button
       href={href}
       style={{
-        backgroundColor: primary ? emailColors.ultramarine : emailColors.white,
+        backgroundColor: primary ? emailColors.ink : emailColors.white,
         color: primary ? emailColors.white : emailColors.ink,
         border: primary ? "0" : `1px solid ${emailColors.ink}`,
         borderRadius: 10,

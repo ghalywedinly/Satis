@@ -22,7 +22,7 @@ export function ResponseList({ rows, backQuery }: { rows: InboxRow[]; backQuery:
           >
             <div className="flex w-3 shrink-0 justify-center pt-2.5">
               {!row.is_read && (
-                <span className="size-2.5 rounded-full bg-ultramarine">
+                <span className="size-2.5 rounded-full bg-ink">
                   <span className="sr-only">{t("unread")}</span>
                 </span>
               )}

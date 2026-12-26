@@ -11,6 +11,7 @@
     "inbox": "الآراء",
     "mainNavigation": "التنقل الرئيسي",
     "locations": "الفروع",
+    "touchpoints": "نقاط التواصل",
     "team": "الفريق",
     "settings": "الإعدادات",
     "surveys": "الاستبيانات",
@@ -26,7 +27,8 @@
       "collect": "الجمع",
       "setup": "الإعداد"
     },
-    "score": "تقييم ساتيس"
+    "score": "تقييم ساتيس",
+    "install": "التثبيت"
   },
   "actions": {
     "logIn": "تسجيل الدخول",

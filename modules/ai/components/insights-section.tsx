@@ -87,7 +87,7 @@ export async function AiInsightsSection({
                   <ul className="flex flex-col gap-1.5">
                     {text.actions.map((action) => (
                       <li key={action} className="flex gap-2 text-sm">
-                        <span aria-hidden className="slice-sm mt-1.5 h-2 w-3 shrink-0 bg-ultramarine" />
+                        <span aria-hidden className="slice-sm mt-1.5 h-2 w-3 shrink-0 bg-zest" />
                         {action}
                       </li>
                     ))}

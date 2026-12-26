@@ -8,9 +8,9 @@ export type Trend = { direction: "up" | "down" | "same"; label: string; good: bo
  * Ink on Ember, as the brand pairs them); glass is the quiet default.
  */
 const TONES = {
-  glass: { tile: "glass border", label: "text-muted-foreground", detail: "text-muted-foreground", chip: "bg-ultra-50 text-ultramarine", slices: "bg-ink" },
+  glass: { tile: "glass border", label: "text-muted-foreground", detail: "text-muted-foreground", chip: "bg-zest-100 text-ink", slices: "bg-ink" },
   ultra: { tile: "border-ultramarine bg-ultramarine text-white", label: "text-ultra-100", detail: "text-ultra-100", chip: "bg-white/15 text-white", slices: "bg-white" },
-  ink: { tile: "border-ink bg-ink text-sand", label: "text-ink-300", detail: "text-ink-300", chip: "bg-white/10 text-sand", slices: "bg-ultramarine" },
+  ink: { tile: "border-ink bg-ink text-sand", label: "text-ink-300", detail: "text-ink-300", chip: "bg-white/10 text-sand", slices: "bg-zest" },
   ember: { tile: "border-ember bg-ember text-ink", label: "text-ink-700", detail: "text-ink-700", chip: "bg-ink/10 text-ink", slices: "bg-ink" },
 } as const;
 
@@ -103,7 +103,7 @@ export function MiniBars({ values, onColor = false, className }: { values: numbe
         return (
           <span
             key={i}
-            className={cn("w-1.5 -skew-x-[14deg] rounded-t-[2px]", onColor ? (last ? "bg-white" : "bg-white/45") : last ? "bg-ultramarine" : "bg-ultra-200")}
+            className={cn("w-1.5 -skew-x-[14deg] rounded-t-[2px]", onColor ? (last ? "bg-white" : "bg-white/45") : last ? "bg-ink" : "bg-ink-200")}
             style={{ height: `${Math.max((v / max) * 100, 8)}%` }}
           />
         );
@@ -113,7 +113,7 @@ export function MiniBars({ values, onColor = false, className }: { values: numbe
 }
 
 const RING = {
-  ultra: ["stroke-ultra-50", "stroke-ultramarine"],
+  ultra: ["stroke-ink-100", "stroke-ink"],
   mint: ["stroke-mint-50", "stroke-mint-600"],
   ink: ["stroke-ink-100", "stroke-ink"],
   sand: ["stroke-white/15", "stroke-sand"],

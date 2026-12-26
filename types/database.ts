@@ -31,6 +31,7 @@ export type Database = {
           id: string;
           name: string;
           business_type: Database["public"]["Enums"]["business_type"];
+          product_line: Database["public"]["Enums"]["product_line"];
           default_locale: Database["public"]["Enums"]["app_locale"];
           timezone: string;
           created_by: string | null;
@@ -39,11 +40,18 @@ export type Database = {
           public_slug: string | null;
           public_about: string | null;
           public_website: string | null;
+          widget_key: string;
+          widget_cap_days: number;
+          widget_seen_at: string | null;
+          widget_seen_host: string | null;
+          widget_seen_events: string[];
+          widget_seen_details: string[];
         };
         Insert: OptionalTimestamps & {
           id?: string;
           name: string;
           business_type: Database["public"]["Enums"]["business_type"];
+          product_line?: Database["public"]["Enums"]["product_line"];
           default_locale?: Database["public"]["Enums"]["app_locale"];
           timezone?: string;
           created_by?: string | null;
@@ -55,6 +63,7 @@ export type Database = {
           default_locale?: Database["public"]["Enums"]["app_locale"];
           timezone?: string;
           created_by?: string | null;
+          widget_cap_days?: number;
           public_enabled?: boolean;
           public_reviews_enabled?: boolean;
           public_slug?: string | null;
@@ -300,6 +309,13 @@ export type Database = {
           location_id: string;
           public_code: string;
           is_active: boolean;
+          widget_trigger: Database["public"]["Enums"]["widget_trigger"];
+          widget_delay: number;
+          widget_event: string | null;
+          widget_audience: Json;
+          widget_page: string | null;
+          widget_repeat_days: number;
+          widget_sample: number;
         };
         Insert: OptionalTimestamps & {
           id?: string;
@@ -316,6 +332,13 @@ export type Database = {
           location_id?: string;
           public_code?: string;
           is_active?: boolean;
+          widget_trigger?: Database["public"]["Enums"]["widget_trigger"];
+          widget_delay?: number;
+          widget_event?: string | null;
+          widget_audience?: Json;
+          widget_page?: string | null;
+          widget_repeat_days?: number;
+          widget_sample?: number;
         };
         Relationships: [
           {
@@ -330,6 +353,7 @@ export type Database = {
       survey_responses: {
         Row: {
           participant_code: string | null;
+          context: Json | null;
           id: string;
           organization_id: string;
           survey_id: string;
@@ -609,6 +633,7 @@ export type Database = {
           p_default_locale: Database["public"]["Enums"]["app_locale"];
           p_location_name: string;
           p_location_city?: string | null;
+          p_product_line?: Database["public"]["Enums"]["product_line"];
         };
         Returns: string;
       };
@@ -681,6 +706,7 @@ export type Database = {
           p_answers: Json;
           p_device_type: string;
           p_participant_code?: string;
+          p_context?: Json;
         };
         Returns: string;
       };
@@ -727,6 +753,14 @@ export type Database = {
         Args: { p_slug: string; p_stars?: number | null; p_offset?: number; p_limit?: number };
         Returns: Json;
       };
+      get_widget_config: {
+        Args: { p_key: string };
+        Returns: Json;
+      };
+      record_widget_seen: {
+        Args: { p_key: string; p_host: string; p_events: string[]; p_details: string[] };
+        Returns: undefined;
+      };
       get_score_badge: {
         Args: { p_slug: string };
         Returns: Json;
@@ -748,6 +782,8 @@ export type Database = {
       coupon_discount_type: "percent" | "amount";
       ai_sentiment: "positive" | "neutral" | "negative" | "mixed";
       coupon_offer_status: "active" | "paused" | "archived";
+      product_line: "stores" | "online" | "software";
+      widget_trigger: "button" | "time" | "event";
       business_type: "restaurant" | "cafe" | "retail" | "clinic" | "beauty" | "hotel" | "gym" | "entertainment" | "other";
     };
     CompositeTypes: { [_ in never]: never };
@@ -756,6 +792,8 @@ export type Database = {
 
 export type OrgRole = Database["public"]["Enums"]["org_role"];
 export type BusinessType = Database["public"]["Enums"]["business_type"];
+export type ProductLine = Database["public"]["Enums"]["product_line"];
+export type WidgetTrigger = Database["public"]["Enums"]["widget_trigger"];
 export type SurveyStatus = Database["public"]["Enums"]["survey_status"];
 export type ResponseStatus = Database["public"]["Enums"]["response_status"];
 export type RatingSentiment = "positive" | "neutral" | "negative";

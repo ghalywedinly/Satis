@@ -64,7 +64,7 @@ export function QuestionResults({ definition, stats, surveyId }: { definition: S
           );
         } else {
           body = (
-            <Link href={`/inbox?survey=${surveyId}&comments=1`} className="w-fit text-sm font-semibold text-ultramarine underline-offset-4 hover:underline">
+            <Link href={`/inbox?survey=${surveyId}&comments=1`} className="w-fit text-sm font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
               {t("questions.readComments")}
             </Link>
           );

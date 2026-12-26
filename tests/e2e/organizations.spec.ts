@@ -61,6 +61,9 @@ test.describe("businesses and teams", () => {
     await page.getByRole("dialog").getByRole("button", { name: "Add location" }).click();
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(page.getByText("Riyadh - Olaya")).toBeVisible();
+    const card = page.getByRole("article").filter({ hasText: "Riyadh - Olaya" });
+    await expect(card).toContainText("No ratings");
+    await expect(card.getByRole("link", { name: "All comments for Riyadh - Olaya" })).toHaveAttribute("href", /\/en\/inbox\?location=/);
 
     await page.getByRole("button", { name: "Edit Riyadh - Olaya" }).click();
     await page.getByRole("dialog").locator('input[name="name"]').fill("Riyadh - Olaya Street");

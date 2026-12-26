@@ -14,6 +14,7 @@ const load = {
     organization: (await import("./ar/organization.json")).default,
     onboarding: (await import("./ar/onboarding.json")).default,
     locations: (await import("./ar/locations.json")).default,
+    touchpoints: (await import("./ar/touchpoints.json")).default,
     team: (await import("./ar/team.json")).default,
     invite: (await import("./ar/invite.json")).default,
     settings: (await import("./ar/settings.json")).default,
@@ -30,6 +31,8 @@ const load = {
     blog: (await import("./ar/blog.json")).default,
     pricing: (await import("./ar/pricing.json")).default,
     score: (await import("./ar/score.json")).default,
+    products: (await import("./ar/products.json")).default,
+    install: (await import("./ar/install.json")).default,
   }),
   en: async () => ({
     common: (await import("./en/common.json")).default,
@@ -43,6 +46,7 @@ const load = {
     organization: (await import("./en/organization.json")).default,
     onboarding: (await import("./en/onboarding.json")).default,
     locations: (await import("./en/locations.json")).default,
+    touchpoints: (await import("./en/touchpoints.json")).default,
     team: (await import("./en/team.json")).default,
     invite: (await import("./en/invite.json")).default,
     settings: (await import("./en/settings.json")).default,
@@ -59,6 +63,8 @@ const load = {
     blog: (await import("./en/blog.json")).default,
     pricing: (await import("./en/pricing.json")).default,
     score: (await import("./en/score.json")).default,
+    products: (await import("./en/products.json")).default,
+    install: (await import("./en/install.json")).default,
   }),
 } satisfies Record<Locale, () => Promise<unknown>>;
 

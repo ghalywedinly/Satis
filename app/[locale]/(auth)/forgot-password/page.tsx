@@ -19,7 +19,7 @@ export default async function ForgotPasswordPage({ params }: PageProps<"/[locale
       title={t("title")}
       subtitle={t("subtitle")}
       footer={
-        <Link href="/login" className="font-semibold text-ultramarine hover:underline">
+        <Link href="/login" className="font-semibold text-ink underline decoration-zest decoration-2 underline-offset-4 hover:decoration-ink">
           {t("backToLogin")}
         </Link>
       }

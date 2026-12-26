@@ -136,10 +136,10 @@ export function BookingWidget({ days, taken, today }: { days: BookingDay[]; take
                             "animate-in fade-in fill-mode-both duration-200",
                             "transition-[background-color,border-color,color] duration-[140ms] ease-[var(--ease-standard)] focus-visible:shadow-focus active:translate-y-px",
                             selected
-                              ? "border-ultramarine bg-ultramarine text-white"
+                              ? "border-ink bg-ink text-white"
                               : isTaken
                                 ? "cursor-not-allowed border-transparent bg-sand-100 text-ink-300 line-through"
-                                : "border-border bg-white hover:border-ultramarine hover:text-ultramarine",
+                                : "border-border bg-white hover:border-ink",
                           )}
                         >
                           {time(s)}
@@ -163,14 +163,14 @@ export function BookingWidget({ days, taken, today }: { days: BookingDay[]; take
       ) : (
         <form key="details" action={formAction} noValidate className="mt-7 flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center gap-4 rounded-[16px] bg-sand-100 p-4">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ultramarine">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-ink">
               <CalendarCheck2 aria-hidden strokeWidth={1.75} className="size-5" />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="text-xs text-muted-foreground">{t("yourMeeting")}</span>
               <span className="font-semibold">{slot && when(slot)}</span>
             </div>
-            <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)} className="text-ultramarine hover:text-ultramarine">
+            <Button type="button" variant="ghost" size="sm" onClick={() => setStep(1)} className="text-ink underline decoration-zest decoration-2 underline-offset-4">
               {t("change")}
             </Button>
           </div>
@@ -254,7 +254,7 @@ function Steps({ step }: { step: 1 | 2 }) {
         {[1, 2].map((n) => (
           <span
             key={n}
-            className={cn("slice-sm h-1.5 flex-1 transition-colors duration-[320ms] ease-[var(--ease-standard)]", n <= step ? "bg-ultramarine" : "bg-ink-100")}
+            className={cn("slice-sm h-1.5 flex-1 transition-colors duration-[320ms] ease-[var(--ease-standard)]", n <= step ? "bg-zest" : "bg-ink-100")}
           />
         ))}
       </div>

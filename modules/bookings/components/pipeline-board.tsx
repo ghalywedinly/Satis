@@ -14,7 +14,7 @@ import { BOOKING_STATUSES, PIPELINE, type Booking, type BookingStatus } from "..
 export type PipelineCard = Pick<Booking, "id" | "full_name" | "company" | "locale" | "status" | "notes"> & { when: string; overdue: boolean };
 
 const COLUMN = {
-  new: { bg: "bg-ultra-50", dot: "bg-ultramarine" },
+  new: { bg: "bg-zest-50", dot: "bg-zest" },
   confirmed: { bg: "bg-sand-100", dot: "bg-ink" },
   held: { bg: "bg-ember-50", dot: "bg-ember" },
   customer: { bg: "bg-mint-50", dot: "bg-mint-600" },
@@ -67,7 +67,7 @@ export function PipelineBoard({ cards }: { cards: PipelineCard[] }) {
               className={cn(
                 "flex min-h-40 flex-col gap-2.5 rounded-card p-3 transition-shadow duration-[140ms]",
                 COLUMN[column].bg,
-                over === column && "ring-2 ring-ultramarine",
+                over === column && "ring-2 ring-ink",
               )}
             >
               <div className="flex items-center gap-2 px-1 pt-1">

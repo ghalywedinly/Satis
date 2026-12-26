@@ -12,16 +12,19 @@ export async function SurveyHeader({
   survey,
   active,
   canManage,
+  inApp = false,
 }: {
   locale: Locale;
   survey: SurveyRow;
   active: "edit" | "share";
   canManage: boolean;
+  /** Software businesses share surveys as an in-app widget, not QR codes. */
+  inApp?: boolean;
 }) {
   const [t, ts] = await Promise.all([getTranslations({ locale, namespace: "surveys" }), getTranslations({ locale, namespace: "studies" })]);
   const tabs = [
     { key: "edit", href: `/surveys/${survey.id}`, label: t("tabs.edit") },
-    { key: "share", href: `/surveys/${survey.id}/share`, label: t("tabs.share") },
+    { key: "share", href: `/surveys/${survey.id}/share`, label: inApp ? t("tabs.shareApp") : t("tabs.share") },
   ] as const;
 
   return (
@@ -36,7 +39,7 @@ export async function SurveyHeader({
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="me-auto text-3xl font-extrabold">{survey.name}</h1>
         {survey.study_phase && (
-          <span className={cn("slice-sm px-2.5 py-1 text-xs font-bold", survey.study_phase === "pre" ? "bg-ink text-sand" : "bg-ultramarine text-white")}>
+          <span className={cn("slice-sm px-2.5 py-1 text-xs font-bold", survey.study_phase === "pre" ? "bg-ink text-sand" : "bg-zest text-ink")}>
             {ts(`phaseLong.${survey.study_phase}`)}
           </span>
         )}
@@ -54,7 +57,7 @@ export async function SurveyHeader({
             aria-current={active === tab.key ? "page" : undefined}
             className={cn(
               "-mb-px border-b-2 px-3 py-2.5 text-sm font-semibold outline-none focus-visible:shadow-focus",
-              active === tab.key ? "border-ultramarine text-ink" : "border-transparent text-muted-foreground hover:text-ink",
+              active === tab.key ? "border-zest text-ink" : "border-transparent text-muted-foreground hover:text-ink",
             )}
           >
             {tab.label}

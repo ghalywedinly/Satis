@@ -21,5 +21,56 @@
     "address": "العنوان"
   },
   "empty": "لا توجد فروع بعد.",
-  "readOnly": "تحتاج إلى صلاحية مدير أو أعلى لتعديل الفروع."
+  "readOnly": "تحتاج إلى صلاحية مدير أو أعلى لتعديل الفروع.",
+  "list": {
+    "summary": {
+      "label": "ملخص الفروع",
+      "active": "الفروع النشطة",
+      "cities": "المدن: {count}",
+      "citiesArchived": "المدن: {count} · المؤرشفة: {archived}",
+      "responses": "إجابات آخر 30 يومًا",
+      "vsPrevious": "{change} عن الـ30 يومًا السابقة",
+      "allBranches": "من كل الفروع",
+      "best": "الأعلى تقييمًا",
+      "bestNote": "تقييم {score} من 5",
+      "attention": "يحتاج انتباهك",
+      "attentionNote": "تقييم {score} من 5",
+      "none": "لا يوجد",
+      "noneNote": "كل الفروع بتقييم 4 أو أعلى"
+    },
+    "filters": {
+      "city": "المدينة",
+      "allCities": "كل المدن",
+      "sort": "الترتيب",
+      "sortBy": {
+        "rating": "التقييم",
+        "responses": "الإجابات",
+        "name": "الاسم"
+      },
+      "search": "ابحث عن فرع",
+      "noMatch": "لا توجد فروع تطابق بحثك."
+    },
+    "card": {
+      "rank": "المرتبة {rank}",
+      "score": "تقييم ساتيس · آخر 30 يومًا",
+      "responses": "{count} إجابة",
+      "scale": "من 1 إلى 5 نجوم",
+      "noRatings": "لا توجد تقييمات في آخر 30 يومًا.",
+      "status": {
+        "good": "ممتاز",
+        "ok": "مقبول",
+        "low": "يحتاج انتباهك",
+        "none": "بلا تقييمات"
+      },
+      "latest": "آخر تعليق · {when}",
+      "noComment": "لا توجد تعليقات بعد.",
+      "results": "نتائج الفرع",
+      "qr": "رموز QR",
+      "qrCount": "رموز QR في الفرع: {count}",
+      "comments": "كل التعليقات",
+      "commentsFor": "كل تعليقات {name}"
+    },
+    "archivedHint": "لا تجمع آراء جديدة، وتبقى نتائجها السابقة محفوظة.",
+    "archivedMeta": "أُرشف في {date} · {count} إجابة سابقة"
+  }
 }

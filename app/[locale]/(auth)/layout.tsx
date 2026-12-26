@@ -11,7 +11,7 @@ export default async function AuthLayout({ children, params }: LayoutProps<"/[lo
     <div className="flex min-h-dvh flex-col bg-sand">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
         <Link href="/" aria-label={t("appName")} className="rounded-control outline-none focus-visible:shadow-focus">
-          <SatisLogo size={26} tone="ink-ultra" locale={locale} />
+          <SatisLogo size={26} tone="zest-ink" locale={locale} />
         </Link>
         <LanguageSwitcher />
       </header>

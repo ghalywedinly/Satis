@@ -1,0 +1,671 @@
+{
+  "menu": {
+    "label": "Product",
+    "open": "Show product categories",
+    "all": "See all products",
+    "storesAll": "All stores",
+    "footer": "Who it's for"
+  },
+  "metaTitle": "Satis for every kind of business",
+  "metaDescription": "Customer satisfaction surveys for stores, online shops and apps, in Arabic and English.",
+  "overview": {
+    "eyebrow": "Product",
+    "title": "One platform for every place your customers meet you",
+    "body": "In a branch, on your website or inside your app, Satis asks at the right moment and shows you what to fix first."
+  },
+  "momentsTitle": "Where your customers rate you",
+  "cta": "Book a meeting",
+  "pricing": "See pricing",
+  "back": "All products",
+  "industriesTitle": "Built for every kind of store",
+  "items": {
+    "stores": {
+      "name": "Stores",
+      "short": "Branches, counters and visits",
+      "title": "Hear from every customer who walks in",
+      "body": "A QR code on the table, the counter or the receipt. Customers rate their visit in seconds, and you see every branch side by side.",
+      "moments": [
+        {
+          "title": "At the table or counter",
+          "body": "A code in plain sight, so rating takes ten seconds before they leave."
+        },
+        {
+          "title": "On the receipt",
+          "body": "Each receipt links to the branch it came from."
+        },
+        {
+          "title": "After the visit",
+          "body": "Send a short survey by WhatsApp or text once the visit ends."
+        }
+      ],
+      "features": [
+        {
+          "title": "One survey for every branch",
+          "body": "Codes on tables, counters and receipts, all managed from one place."
+        },
+        {
+          "title": "An alert for every manager",
+          "body": "Each branch manager hears about a low rating straight away."
+        },
+        {
+          "title": "Branches side by side",
+          "body": "See your best and weakest branches and what makes the difference."
+        },
+        {
+          "title": "A public Satis Score",
+          "body": "Show your score at the door and online to win new customers."
+        }
+      ]
+    },
+    "restaurants": {
+      "name": "Restaurants and cafés",
+      "short": "Food, service and wait time",
+      "title": "Hear from every table",
+      "body": "Hear what your guests think of the food, service and wait, and use the numbers to make every visit better.",
+      "moments": [
+        {
+          "title": "On the table",
+          "body": "Diners scan while they wait for the bill."
+        },
+        {
+          "title": "With delivery and takeaway",
+          "body": "A code on the bag asks how the order arrived."
+        },
+        {
+          "title": "At peak hours",
+          "body": "See which hours drag the rating down and staff up for them."
+        }
+      ],
+      "features": [
+        {
+          "title": "Questions for food, service and wait",
+          "body": "Ready-made restaurant questions in Arabic and English, so you can start the same day."
+        },
+        {
+          "title": "Know what to improve first",
+          "body": "Comments are grouped into topics like wait time and food quality, so you see what guests mention most."
+        },
+        {
+          "title": "Every branch and every hour",
+          "body": "Compare branches and see which hours pull the score down."
+        },
+        {
+          "title": "A score guests trust",
+          "body": "Show your Satis Score at the door and online to win new guests."
+        }
+      ]
+    },
+    "retail": {
+      "name": "Retail",
+      "short": "Staff, stock and checkout",
+      "title": "Find out why shoppers leave without buying",
+      "body": "Hear about missing sizes, long queues and helpful staff from the shoppers themselves, and compare every branch.",
+      "moments": [
+        {
+          "title": "At the checkout",
+          "body": "A code by the till asks how the visit went."
+        },
+        {
+          "title": "In the fitting room",
+          "body": "Learn what shoppers could not find."
+        },
+        {
+          "title": "On the receipt",
+          "body": "Each receipt points to its branch and its team."
+        }
+      ],
+      "features": [
+        {
+          "title": "At the till and on the receipt",
+          "body": "A code at checkout and on every receipt catches customers before they forget."
+        },
+        {
+          "title": "Alerts for the store manager",
+          "body": "Complaints about staff, stock or queues reach the right store straight away."
+        },
+        {
+          "title": "Stores and teams compared",
+          "body": "See which store, shift or department pulls the score down."
+        },
+        {
+          "title": "A score on your shopfront",
+          "body": "Show your Satis Score in store and online so new shoppers trust you."
+        }
+      ]
+    },
+    "hotels": {
+      "name": "Hotels and resorts",
+      "short": "Stay, rooms and guest service",
+      "title": "Fix a guest's stay while they're still with you",
+      "body": "Short surveys during and after the stay tell you about rooms, cleaning and service, so the front desk can act before check-out.",
+      "moments": [
+        {
+          "title": "In the room",
+          "body": "A card with a code invites guests to rate their room."
+        },
+        {
+          "title": "At check-out",
+          "body": "Ask how the whole stay went, in their language."
+        },
+        {
+          "title": "At the restaurant and pool",
+          "body": "Rate every service on its own, not just the stay."
+        }
+      ],
+      "features": [
+        {
+          "title": "In the room and at the desk",
+          "body": "Guests rate the room, the stay and the staff from a code on the pillow or at check-out."
+        },
+        {
+          "title": "Fix it before they leave",
+          "body": "A low rating alerts reception while the guest is still in the hotel."
+        },
+        {
+          "title": "Every outlet in one view",
+          "body": "Rooms, restaurant, pool and spa each get their own score."
+        },
+        {
+          "title": "Ratings that bring bookings",
+          "body": "Show your Satis Score on your booking page."
+        }
+      ]
+    },
+    "clinics": {
+      "name": "Clinics and medical services",
+      "short": "Patients, reception and waiting",
+      "title": "Understand the patient experience beyond the treatment",
+      "body": "Patients rate reception, waiting time and how clearly things were explained, so you know why they don't come back.",
+      "moments": [
+        {
+          "title": "In the waiting area",
+          "body": "A code at reception asks about booking and waiting."
+        },
+        {
+          "title": "After the appointment",
+          "body": "A message asks how the visit went, with no personal data needed."
+        },
+        {
+          "title": "For every doctor and branch",
+          "body": "Compare satisfaction across clinics and teams."
+        }
+      ],
+      "features": [
+        {
+          "title": "Questions made for care",
+          "body": "Ask about waiting time, the doctor and reception in a calm, private way."
+        },
+        {
+          "title": "Quick follow-up",
+          "body": "An unhappy patient alerts the clinic manager so someone can call back the same day."
+        },
+        {
+          "title": "Each doctor and branch",
+          "body": "See ratings by doctor, department and branch."
+        },
+        {
+          "title": "Trust before the first visit",
+          "body": "Show your Satis Score so new patients choose you with confidence."
+        }
+      ]
+    },
+    "carServices": {
+      "name": "Car services",
+      "short": "Workshops, car washes and rentals",
+      "title": "Make sure every car leaves with a happy driver",
+      "body": "From maintenance to car washes and rentals, hear how the service, the price and the waiting time felt.",
+      "moments": [
+        {
+          "title": "At handover",
+          "body": "A code on the invoice when the car is returned."
+        },
+        {
+          "title": "In the waiting lounge",
+          "body": "Ask about the wait while customers are still there."
+        },
+        {
+          "title": "After the service",
+          "body": "A short message a day later catches problems on the road."
+        }
+      ],
+      "features": [
+        {
+          "title": "At handover and in the lounge",
+          "body": "Customers rate the work, the wait and the advice when they collect the car."
+        },
+        {
+          "title": "Alerts for the service manager",
+          "body": "A low rating reaches the manager before the customer drives off."
+        },
+        {
+          "title": "Centres and advisors compared",
+          "body": "See which centre or advisor earns the best and weakest scores."
+        },
+        {
+          "title": "A score drivers can check",
+          "body": "Show your Satis Score so new drivers book with you."
+        }
+      ]
+    },
+    "salons": {
+      "name": "Salons and spas",
+      "short": "Stylists, treatments and comfort",
+      "title": "Turn every appointment into the next booking",
+      "body": "Clients rate their stylist, the treatment and the place, and you reward them with a coupon for their next visit.",
+      "moments": [
+        {
+          "title": "At the mirror",
+          "body": "A code at the station when the service ends."
+        },
+        {
+          "title": "For each specialist",
+          "body": "See ratings per stylist or therapist."
+        },
+        {
+          "title": "With a reward",
+          "body": "Thank clients with a discount for their next visit."
+        }
+      ],
+      "features": [
+        {
+          "title": "Rating at the mirror",
+          "body": "Clients rate the result and the specialist from a code at the mirror."
+        },
+        {
+          "title": "A score for each specialist",
+          "body": "See who clients love and who needs coaching."
+        },
+        {
+          "title": "Rewards for rating",
+          "body": "Thank clients with a discount on their next visit and bring them back."
+        },
+        {
+          "title": "A score that fills the diary",
+          "body": "Show your Satis Score on your booking page."
+        }
+      ]
+    },
+    "entertainment": {
+      "name": "Entertainment centres",
+      "short": "Rides, events and family outings",
+      "title": "Know what made the day fun, and what didn't",
+      "body": "Families rate rides, cleanliness, queues and staff, so every weekend is better than the last.",
+      "moments": [
+        {
+          "title": "At the exit",
+          "body": "A code by the gate asks how the day went."
+        },
+        {
+          "title": "At each ride or zone",
+          "body": "Find the queue or zone that spoils the visit."
+        },
+        {
+          "title": "On the ticket",
+          "body": "The ticket links to a short survey after the visit."
+        }
+      ],
+      "features": [
+        {
+          "title": "At the exit and in every zone",
+          "body": "Families rate rides, cleanliness and staff from codes in each zone and at the exit."
+        },
+        {
+          "title": "Alerts on busy days",
+          "body": "A low rating for a ride or zone reaches the duty manager in minutes."
+        },
+        {
+          "title": "Zones side by side",
+          "body": "See which ride, zone or branch needs attention."
+        },
+        {
+          "title": "A score parents trust",
+          "body": "Show your Satis Score so families choose you for the weekend."
+        }
+      ]
+    },
+    "ecommerce": {
+      "name": "E-commerce",
+      "short": "Checkout, delivery and returns",
+      "title": "Hear from shoppers after checkout and delivery",
+      "body": "Ask at the right moment of the order, from checkout to delivery, and see which products, carriers or cities need attention.",
+      "moments": [
+        {
+          "title": "After checkout",
+          "body": "A short question on the thank-you page."
+        },
+        {
+          "title": "When the order arrives",
+          "body": "A message after delivery asks about speed and packaging."
+        },
+        {
+          "title": "After a return",
+          "body": "Learn why the product came back."
+        }
+      ],
+      "features": [
+        {
+          "title": "After checkout and delivery",
+          "body": "Ask on the thank-you page, when the order arrives and after a return."
+        },
+        {
+          "title": "Alerts on late or damaged orders",
+          "body": "A low rating reaches support before it becomes a public review."
+        },
+        {
+          "title": "Every step of the order",
+          "body": "See separate scores for the website, payment, delivery and returns."
+        },
+        {
+          "title": "A score shoppers trust",
+          "body": "Show your Satis Score on your product and checkout pages."
+        }
+      ]
+    },
+    "software": {
+      "name": "Software and apps",
+      "short": "In-app surveys, NPS and feedback",
+      "title": "Hear from your customers, inside your product",
+      "body": "Short surveys in your app and after support. Track NPS and see what customers ask for.",
+      "moments": [
+        {
+          "title": "Inside the app",
+          "body": "A Feedback button or banner opens a short survey on any device."
+        },
+        {
+          "title": "After a support chat",
+          "body": "Send the survey link when a conversation closes."
+        },
+        {
+          "title": "After a release",
+          "body": "Ask the same questions before and after a change to see if it worked."
+        }
+      ],
+      "features": [
+        {
+          "title": "Surveys in your product",
+          "body": "Add your survey link to a button, banner or menu. It opens in seconds on phone or desktop."
+        },
+        {
+          "title": "NPS and satisfaction",
+          "body": "Track NPS and satisfaction month by month, and by touchpoint."
+        },
+        {
+          "title": "Before and after a release",
+          "body": "Run a before-and-after study to see whether a change really helped."
+        },
+        {
+          "title": "Know what to build next",
+          "body": "Comments are grouped into topics, so you see what customers ask for most."
+        }
+      ]
+    }
+  },
+  "featuresEyebrow": "What you get",
+  "featuresTitle": "What Satis does for {name}",
+  "restaurantsPage": {
+    "story": {
+      "eyebrow": "From feedback to a better café",
+      "title": "How guests showed one café group what to improve",
+      "body": "An example of what a restaurant learns in its first six weeks with Satis.",
+      "steps": [
+        {
+          "time": "Week 1",
+          "title": "Every table can give feedback",
+          "body": "A code on each table and receipt. Guests rate the food, service and wait in ten seconds, in Arabic or English."
+        },
+        {
+          "time": "Week 2",
+          "title": "The numbers point to one thing",
+          "body": "The food scores 4.6, but wait time drops to 3.6 on Thursday evenings, and 38 guests mention it."
+        },
+        {
+          "time": "Week 3",
+          "title": "Guests' own words explain why",
+          "body": "Their comments say the mains take too long when the café is full."
+        },
+        {
+          "time": "Week 4",
+          "title": "The team makes a change",
+          "body": "One more cook on Thursday evenings, and the slowest dishes are prepared ahead."
+        },
+        {
+          "time": "Week 6",
+          "title": "The guests confirm it worked",
+          "body": "Wait time rises from 3.6 to 4.4, and the Satis Score from 4.2 to 4.6."
+        }
+      ],
+      "responses": "Ratings this week",
+      "food": "Food",
+      "service": "Service",
+      "wait": "Wait time",
+      "quote": "The food was great, but we waited 30 minutes for our mains.",
+      "quoteTag": "Waiting time",
+      "change1": "Extra cook, Thursday 7–11 pm",
+      "change2": "Slow dishes prepared ahead",
+      "before": "Before",
+      "after": "After",
+      "score": "Satis Score"
+    },
+    "morning": {
+      "eyebrow": "The next morning",
+      "title": "What you see in your dashboard",
+      "body": "Every rating is grouped by branch, by hour and by topic, so you know what to fix first.",
+      "example": "Example data",
+      "branchesTitle": "Satis Score by branch",
+      "branches": [
+        "Olaya",
+        "Al Malqa",
+        "Corniche",
+        "Al Khobar"
+      ],
+      "hoursTitle": "Rating by hour, Thursday",
+      "hoursNote": "The dip at 9 pm is your kitchen at full capacity. Add a cook for that hour.",
+      "hourStart": "12 pm",
+      "hourMid": "6 pm",
+      "hourEnd": "12 am",
+      "topicsTitle": "What guests talk about",
+      "topics": [
+        "Friendly staff",
+        "Waiting time",
+        "Food temperature"
+      ],
+      "mentions": "{count} mentions"
+    },
+    "calculator": {
+      "eyebrow": "Your numbers",
+      "title": "How many guests will you hear from?",
+      "body": "Move the sliders to match your restaurant. It is a rough estimate from your own numbers.",
+      "guests": "Guests a day, per branch",
+      "branches": "Branches",
+      "answer": "Guests who answer",
+      "resultLabel": "Guests you hear from each month",
+      "resultBody": "That's {count} opinions every month about your food, service and wait, by branch and by hour.",
+      "note": "Without it, you mostly hear from the few guests who write a review online."
+    }
+  },
+  "softwarePage": {
+    "story": {
+      "eyebrow": "From feedback to a better product",
+      "title": "How customers showed one app team what to fix",
+      "body": "An example of what a software team learns in its first two months with Satis.",
+      "steps": [
+        {
+          "time": "Week 1",
+          "title": "Ask inside the product",
+          "body": "A Feedback button in the app and a short survey after each support chat. Customers answer in seconds, in Arabic or English."
+        },
+        {
+          "time": "Week 2",
+          "title": "The numbers point to setup",
+          "body": "NPS is 31. Customers like the product, but rate setup 3.4 out of 5."
+        },
+        {
+          "time": "Week 3",
+          "title": "Customers explain why",
+          "body": "46 comments mention setup. Most say connecting their data takes too long."
+        },
+        {
+          "time": "Week 5",
+          "title": "The team ships a fix",
+          "body": "A guided setup goes live, and a before-and-after study asks the same questions again."
+        },
+        {
+          "time": "Week 8",
+          "title": "The numbers confirm it",
+          "body": "Setup rises from 3.4 to 4.3, and NPS from 31 to 44."
+        }
+      ],
+      "responses": "Answers this week",
+      "nps": "NPS",
+      "setup": "Setup",
+      "ease": "Ease of use",
+      "support": "Support",
+      "quote": "Great product, but connecting our data took us two days.",
+      "quoteTag": "Setup",
+      "shipped": "Guided setup released",
+      "study": "Before-and-after study started"
+    },
+    "dashboard": {
+      "eyebrow": "Every month",
+      "title": "What you see in your dashboard",
+      "body": "NPS and satisfaction over time, by touchpoint, with the topics customers raise most.",
+      "example": "Example data",
+      "npsTitle": "NPS by month",
+      "npsNote": "NPS rose 13 points after the guided setup.",
+      "touchTitle": "Satisfaction by touchpoint",
+      "touchpoints": [
+        "Inside the app",
+        "After support",
+        "During setup"
+      ],
+      "topicsTitle": "What customers ask for",
+      "topics": [
+        "Easy to use",
+        "Setup takes long",
+        "More reports"
+      ],
+      "mentions": "{count} mentions"
+    },
+    "calculator": {
+      "eyebrow": "Your numbers",
+      "title": "How many customers will you hear from?",
+      "body": "Move the sliders to match your product. It is a rough estimate from your own numbers.",
+      "customers": "Active customers a month",
+      "see": "Customers who see the survey",
+      "answer": "Of those, who answer",
+      "resultLabel": "Customers you hear from each month",
+      "resultBody": "That's {count} opinions every month about your product, support and setup.",
+      "note": "Without it, you mostly hear from the few customers who email support or leave an app-store review."
+    },
+    "demo": {
+      "eyebrow": "See it working",
+      "title": "What Satis does for your product, step by step",
+      "body": "Five short demos of the real product, with example data. Pick one, or let them play.",
+      "nav": "Product demos",
+      "live": "Example data",
+      "pause": "Pause the demos",
+      "play": "Play the demos",
+      "app": {
+        "dashboard": "Dashboard",
+        "surveys": "Surveys",
+        "feedback": "Feedback",
+        "insights": "Insights",
+        "studies": "Studies"
+      },
+      "tabs": [
+        {
+          "title": "Build a survey",
+          "body": "Start from a template and publish in a minute."
+        },
+        {
+          "title": "Customers answer",
+          "body": "A short survey opens inside your app."
+        },
+        {
+          "title": "Read every answer",
+          "body": "Scores, comments and alerts in one inbox."
+        },
+        {
+          "title": "See what to fix",
+          "body": "A weekly summary with suggested actions."
+        },
+        {
+          "title": "Prove it worked",
+          "body": "Compare answers before and after a release."
+        }
+      ],
+      "build": {
+        "templates": "Start from a template",
+        "nps": "Recommendation (NPS)",
+        "csat": "Customer satisfaction",
+        "support": "After a support chat",
+        "q1": "How likely are you to recommend us to a colleague?",
+        "q2": "What should we improve?",
+        "q2hint": "Optional comment",
+        "publish": "Publish survey",
+        "published": "Published",
+        "link": "Survey link",
+        "copy": "Copy link",
+        "copied": "Copied",
+        "place": "Add it to a button, banner or menu in your app."
+      },
+      "answer": {
+        "feedback": "Feedback",
+        "q1": "How likely are you to recommend us to a colleague?",
+        "notLikely": "Not likely",
+        "veryLikely": "Very likely",
+        "q2": "What should we improve?",
+        "comment": "Reports are great. Connecting our data could be faster.",
+        "send": "Send feedback",
+        "thanks": "Thanks for your feedback",
+        "thanksBody": "It goes straight to the product team."
+      },
+      "inbox": {
+        "title": "Feedback",
+        "newest": "Newest first",
+        "positive": "Positive",
+        "negative": "Negative",
+        "mixed": "Mixed",
+        "r1": "Reports are great. Connecting our data could be faster.",
+        "r2": "Setup took us two days. We almost gave up.",
+        "r3": "Support solved my issue in ten minutes.",
+        "tag": "Setup",
+        "important": "Important",
+        "ago1": "Just now",
+        "ago2": "4 min ago",
+        "ago3": "1 hour ago",
+        "alertTitle": "Unhappy customer alert",
+        "alertBody": "A customer rated 2 out of 5: “Setup took us two days.”",
+        "alertVia": "Email to your team",
+        "outOf5": "{score}/5",
+        "nps": "NPS {score}"
+      },
+      "insights": {
+        "title": "This week's insights",
+        "basedOn": "From 184 analysed comments",
+        "summary": "Customers love the reports, but many say setup takes too long, especially connecting their data.",
+        "topics": "What customers talk about",
+        "complaints": "Complaints",
+        "praise": "Praise",
+        "t1": "Speed and waiting",
+        "t2": "Quality",
+        "t3": "Price",
+        "actions": "Suggested actions",
+        "a1": "Add a guided setup for connecting data.",
+        "a2": "Follow up with customers who rated setup low.",
+        "disclaimer": "AI can make mistakes. Check the comments themselves before acting on it."
+      },
+      "study": {
+        "title": "Guided setup study",
+        "subtitle": "Same questions, before and after the release",
+        "matched": "38 customers answered both",
+        "before": "Before",
+        "after": "After",
+        "q1": "Setup was easy",
+        "q2": "I found what I needed",
+        "q3": "I'd recommend the product",
+        "change": "Setup score rose from 2.9 to 4.2."
+      }
+    }
+  }
+}

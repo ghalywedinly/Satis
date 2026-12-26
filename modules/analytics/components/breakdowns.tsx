@@ -35,8 +35,8 @@ export function BarList({ rows }: { rows: { key: string; label: string; share: n
       {rows.map((row) => (
         <li key={row.key} className="grid grid-cols-[minmax(4rem,9rem)_minmax(0,1fr)_auto] items-center gap-3 text-sm">
           <span className="truncate text-muted-foreground">{row.label}</span>
-          <span className="h-3 rounded-[4px] bg-ultra-50">
-            <span className="block h-full rounded-[4px] bg-ultramarine" style={{ width: `${Math.max(row.share * 100, row.share > 0 ? 2 : 0)}%` }} />
+          <span className="h-3 rounded-[4px] bg-ink-50">
+            <span className="block h-full rounded-[4px] bg-zest" style={{ width: `${Math.max(row.share * 100, row.share > 0 ? 2 : 0)}%` }} />
           </span>
           <span className="font-semibold whitespace-nowrap tabular">{row.value}</span>
         </li>
@@ -48,8 +48,8 @@ export function BarList({ rows }: { rows: { key: string; label: string; share: n
 /** A ratio against 100%: the filled part in Ultramarine on a lighter step of the same hue. */
 export function Meter({ ratio, label }: { ratio: number; label: string }) {
   return (
-    <span role="img" aria-label={label} className="block h-2 w-full min-w-16 rounded-full bg-ultra-50">
-      <span className="block h-full rounded-full bg-ultramarine" style={{ width: `${ratio * 100}%` }} />
+    <span role="img" aria-label={label} className="block h-2 w-full min-w-16 rounded-full bg-ink-100">
+      <span className="block h-full rounded-full bg-ink" style={{ width: `${ratio * 100}%` }} />
     </span>
   );
 }

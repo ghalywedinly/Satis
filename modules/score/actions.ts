@@ -6,6 +6,7 @@ import { fieldErrorsFrom, text, type ErrorKey, type FormState } from "@/lib/form
 import type { Locale } from "@/lib/i18n/routing";
 import { captureServerEvent } from "@/lib/observability/analytics";
 import { getActiveMembership } from "@/lib/org/context";
+import { hasFeature } from "@/lib/org/products";
 import { can } from "@/lib/permissions";
 import { dbErrorKey } from "@/lib/supabase/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -21,7 +22,9 @@ export async function updateScoreSettings(
 ): Promise<FormState<ScoreSettingsField>> {
   const user = await requireUser(locale);
   const membership = await getActiveMembership();
-  if (!membership || !can(membership.role, "organization.edit")) return { status: "error", formError: "forbidden" };
+  if (!membership || !can(membership.role, "organization.edit") || !hasFeature(membership.organization.product_line, "publicPage")) {
+    return { status: "error", formError: "forbidden" };
+  }
 
   const raw = {
     slug: text(formData, "slug").trim().toLowerCase(),

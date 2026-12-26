@@ -53,7 +53,7 @@ export function StudyForm(props: Props) {
           defaultValue={state.values?.description ?? initial.description}
           aria-invalid={state.fieldErrors?.description ? true : undefined}
           aria-describedby={`${descriptionId}-hint`}
-          className="w-full resize-y rounded-control border border-input bg-white px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ultramarine focus-visible:shadow-focus md:text-sm"
+          className="w-full resize-y rounded-control border border-input bg-white px-3 py-2.5 text-base outline-none transition-[border-color,box-shadow] duration-[140ms] focus-visible:border-ink focus-visible:shadow-focus md:text-sm"
         />
         <p id={`${descriptionId}-hint`} className={cn("text-xs", state.fieldErrors?.description ? "font-medium text-ember-700" : "text-muted-foreground")}>
           {state.fieldErrors?.description ? tv(state.fieldErrors.description) : t("new.descriptionHint")}
@@ -86,7 +86,7 @@ export function StudyForm(props: Props) {
         <input type="checkbox" role="switch" name="matchParticipants" defaultChecked={initial.matchParticipants} className="peer sr-only" />
         <span
           aria-hidden
-          className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-ink-200 transition-colors duration-[140ms] peer-checked:bg-ultramarine peer-focus-visible:shadow-focus after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:duration-[140ms] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
+          className="relative mt-1 h-6 w-11 shrink-0 rounded-full bg-ink-200 transition-colors duration-[140ms] peer-checked:bg-ink peer-focus-visible:shadow-focus after:absolute after:top-0.5 after:start-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform after:duration-[140ms] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5"
         />
       </label>
 

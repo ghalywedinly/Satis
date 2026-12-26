@@ -35,7 +35,7 @@ export default async function OnboardingSurveyPage({ params }: PageProps<"/[loca
       <ol className="flex flex-col gap-3 rounded-card border border-border bg-white p-5">
         {(["rating", "liked", "nps", "comment"] as const).map((key) => (
           <li key={key} className="flex items-start gap-3">
-            <CheckCircle2 aria-hidden strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-ultramarine" />
+            <CheckCircle2 aria-hidden strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-ink" />
             <span>{tt(key)}</span>
           </li>
         ))}

@@ -27,4 +27,5 @@ export type AnalyticsEvent =
   | "subscription_started"
   | "score_page_saved"
   | "review_published"
-  | "review_replied";
+  | "review_replied"
+  | "widget_rule_saved";
