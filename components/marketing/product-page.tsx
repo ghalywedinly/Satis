@@ -20,7 +20,7 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
   const t = useTranslations("products");
   return (
     <div className="flex flex-col gap-7">
-      <span className="inline-flex items-center gap-2.5 self-start text-sm font-bold text-ink-500">
+      <span className={cn("inline-flex items-center gap-2.5 self-start text-sm font-bold", item?.heroDark ? "text-ink-300" : "text-ink-500")}>
         {item && (
           <span aria-hidden className={cn("flex size-9 items-center justify-center rounded-[10px]", item.tone)}>
             <item.Icon strokeWidth={1.75} className="size-[18px]" />
@@ -28,13 +28,18 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
         )}
         {eyebrow}
       </span>
-      <h1 className="max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-balance text-ink">{title}</h1>
-      <p className={cn("max-w-[52ch] text-lg leading-[1.85] text-ink-500", item?.heroBody)}>{body}</p>
+      <h1 className={cn("max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-balance", item?.heroDark ? "text-white" : "text-ink")}>{title}</h1>
+      <p className={cn("max-w-[52ch] text-lg leading-[1.85]", item?.heroDark ? "text-ink-200" : "text-ink-500", item?.heroBody)}>{body}</p>
       <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg" className="h-[52px] rounded-[12px] px-6 text-base">
+        <Button asChild size="lg" className={cn("h-[52px] rounded-[12px] px-6 text-base", item?.heroDark && "bg-zest text-ink hover:bg-zest-500")}>
           <Link href="/book">{t("cta")}</Link>
         </Button>
-        <Button asChild size="lg" variant="outline" className="h-[52px] rounded-[12px] bg-white px-6 text-base">
+        <Button
+          asChild
+          size="lg"
+          variant="outline"
+          className={cn("h-[52px] rounded-[12px] px-6 text-base", item?.heroDark ? "border-white/30 bg-ink text-white hover:bg-ink-700 hover:text-white" : "bg-white")}
+        >
           <Link href="/pricing">{t("pricing")}</Link>
         </Button>
       </div>
@@ -44,16 +49,35 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
 
 /** Industry hero: the illustration fills the whole section and the text sits on its open side. */
 function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: string; title: string; body: string }) {
+  const locale = useLocale();
+  const arabicArt = item.heroAr && locale === "ar";
   return (
     <section className="px-3 sm:px-6">
-      <div className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-ink-50 sm:rounded-[40px] xl:flex xl:min-h-[min(calc(100dvh-96px),700px)] xl:items-center">
+      <div
+        className={cn(
+          "relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[32px] sm:rounded-[40px] xl:flex xl:min-h-[min(calc(100dvh-96px),700px)] xl:items-center",
+          item.heroDark ? "bg-ink" : "bg-ink-50",
+        )}
+      >
         <div className="w-full px-6 pt-12 pb-8 sm:px-14 sm:pt-16 xl:py-20">
           <div className="xl:max-w-[38%]">
             <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
           </div>
         </div>
         <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
-          <Image src={`/product/scenes/${item.slug}-hero.webp`} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className={cn("object-cover object-[78%_50%] rtl:-scale-x-100", item.heroCrop ?? "xl:object-[58%_50%]")} priority />
+          <Image
+            src={`/product/scenes/${item.slug}-hero${arabicArt ? "-ar" : ""}.webp`}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 1240px, 100vw"
+            className={cn(
+              "object-cover",
+              // Images drawn for one direction are flipped in the other, unless an Arabic drawing exists.
+              arabicArt ? "object-[22%_50%]" : "object-[78%_50%] rtl:-scale-x-100",
+              item.heroCrop ?? (arabicArt ? "xl:object-[42%_50%]" : "xl:object-[58%_50%]"),
+            )}
+            priority
+          />
         </div>
       </div>
     </section>
