@@ -186,6 +186,7 @@
   },
   "branches": {
     "title": "Branch comparison",
+    "titleApp": "Touchpoint comparison",
     "subtitle": "Average rating out of 5",
     "meta": "{percent} satisfied · {count} ratings",
     "noRatings": "No ratings yet",

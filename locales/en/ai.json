@@ -11,6 +11,13 @@
     "facilities": "Facilities",
     "booking": "Booking and orders",
     "parking": "Parking and access",
+    "ease_of_use": "Ease of use",
+    "reliability": "Bugs and errors",
+    "performance": "App speed",
+    "features": "Features",
+    "support": "Support",
+    "onboarding": "Getting started",
+    "integrations": "Integrations",
     "other": "Other"
   },
   "sentiment": {

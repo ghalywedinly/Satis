@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Link } from "@/lib/i18n/navigation";
-import { THEMES } from "@/modules/ai/taxonomy";
+import type { Theme } from "@/modules/ai/taxonomy";
 import { PERIODS, SENTIMENTS, STATUSES, type InboxFilters } from "../filters";
 
 type Option = { id: string; name: string };
@@ -21,11 +21,14 @@ export function InboxFilterBar({
   surveys,
   locations,
   tags,
+  themes,
 }: {
   filters: InboxFilters;
   surveys: Option[];
   locations: Option[];
   tags: Option[];
+  /** The topics this business's comments are tagged with. */
+  themes: readonly Theme[];
 }) {
   const t = useTranslations("inbox.filters");
   const tStatus = useTranslations("inbox.status");
@@ -73,7 +76,7 @@ export function InboxFilterBar({
         {select("survey", t("survey"), filters.survey, surveys.map((s) => ({ value: s.id, label: s.name })), t("allSurveys"))}
         {select("location", t("location"), filters.location, locations.map((l) => ({ value: l.id, label: l.name })), t("allLocations"))}
         {select("tag", t("tag"), filters.tag, tags.map((g) => ({ value: g.id, label: g.name })), t("allTags"))}
-        {select("theme", t("theme"), filters.theme, THEMES.map((theme) => ({ value: theme, label: tThemes(theme) })), t("allThemes"))}
+        {select("theme", t("theme"), filters.theme, themes.map((theme) => ({ value: theme, label: tThemes(theme) })), t("allThemes"))}
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
         {(["unread", "important", "comments"] as const).map((name) => (

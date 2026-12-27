@@ -11,6 +11,13 @@
     "facilities": "المرافق",
     "booking": "الحجز والطلبات",
     "parking": "المواقف والوصول",
+    "ease_of_use": "سهولة الاستخدام",
+    "reliability": "الأعطال والأخطاء",
+    "performance": "سرعة التطبيق",
+    "features": "المزايا",
+    "support": "الدعم",
+    "onboarding": "البدء والإعداد",
+    "integrations": "الربط مع الأدوات",
     "other": "أخرى"
   },
   "sentiment": {

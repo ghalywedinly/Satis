@@ -12,6 +12,12 @@ const KEYWORDS: Record<string, { praise: RegExp; complaint: RegExp }> = {
   cleanliness: { praise: /نظيف|clean/i, complaint: /وسخ|غير نظيف|dirty/i },
   quality: { praise: /لذيذ|ممتاز|رائع|great|delicious/i, complaint: /بارد|سيئ|bad|cold/i },
   price: { praise: /رخيص|cheap/i, complaint: /غالي|expensive/i },
+  // Software topics (themes outside a business's list are dropped after analysis).
+  ease_of_use: { praise: /سهل|easy|simple/i, complaint: /معقد|صعب|confusing|hard to/i },
+  reliability: { praise: /مستقر|stable|reliable/i, complaint: /خطأ|يعلق|عطل|bug|crash|error/i },
+  performance: { praise: /سريع|fast/i, complaint: /بطيء|ثقيل|slow|lag/i },
+  features: { praise: /ميزة|feature/i, complaint: /ينقص|أتمنى إضافة|missing|wish it had/i },
+  support: { praise: /الدعم ممتاز|support was great|helpful support/i, complaint: /الدعم لم|no reply|support never/i },
 };
 
 function analyze(text: string) {
