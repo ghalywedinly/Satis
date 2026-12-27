@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { ReactNode } from "react";
 import { ArrowLeft, BellRing, ChartColumn, QrCode, Star, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -64,23 +64,52 @@ function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: s
             <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
           </div>
         </div>
-        <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
-          <Image
-            src={`/product/scenes/${item.slug}-hero${arabicArt ? "-ar" : ""}.webp`}
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 1240px, 100vw"
-            className={cn(
-              "object-cover",
-              // Images drawn for one direction are flipped in the other, unless an Arabic drawing exists.
-              arabicArt ? "object-[22%_50%]" : "object-[78%_50%] rtl:-scale-x-100",
-              item.heroCrop ?? (arabicArt ? "xl:object-[42%_50%]" : "xl:object-[58%_50%]"),
-            )}
-            priority
-          />
-        </div>
+        {item.heroMobile ? (
+          <ArtPicture slug={item.slug} arabic={!!arabicArt} />
+        ) : (
+          <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
+            <Image
+              src={`/product/scenes/${item.slug}-hero${arabicArt ? "-ar" : ""}.webp`}
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 1240px, 100vw"
+              className={cn(
+                "object-cover",
+                // Images drawn for one direction are flipped in the other, unless an Arabic drawing exists.
+                arabicArt ? "object-[22%_50%]" : "object-[78%_50%] rtl:-scale-x-100",
+                item.heroCrop ?? (arabicArt ? "xl:object-[42%_50%]" : "xl:object-[58%_50%]"),
+              )}
+              priority
+            />
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Hero art with its own drawing for phones (<slug>-hero-mobile.webp, a closer crop with bigger details): the browser
+ * downloads only the one that fits the screen. Below md the phone drawing sits under the text; from xl the wide one
+ * fills the section behind it.
+ */
+function ArtPicture({ slug, arabic }: { slug: string; arabic: boolean }) {
+  const suffix = arabic ? "-ar" : "";
+  const common = { alt: "", sizes: "(min-width: 1280px) 1240px, 100vw" };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src: `/product/scenes/${slug}-hero${suffix}.webp`, width: 3344, height: 1882, priority: true });
+  const {
+    props: { srcSet: phone, ...rest },
+  } = getImageProps({ ...common, src: `/product/scenes/${slug}-hero-mobile${suffix}.webp`, width: 2144, height: 1800, priority: true });
+  return (
+    <div aria-hidden className="relative aspect-[1072/900] w-full md:aspect-[16/10] xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
+      <picture>
+        <source media="(min-width: 768px)" srcSet={wide} />
+        <source srcSet={phone} />
+        <img {...rest} alt="" className="absolute inset-0 size-full object-cover" />
+      </picture>
+    </div>
   );
 }
 

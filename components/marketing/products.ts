@@ -42,6 +42,8 @@ export type ProductItem = {
   heroBody?: string;
   heroDark?: boolean;
   heroAr?: boolean;
+  /** `<slug>-hero-mobile.webp` (and `-mobile-ar` with heroAr) exists: a closer drawing for phones. */
+  heroMobile?: boolean;
 };
 
 /** Kinds of store, shown under Stores in the menu and on the Stores page. */
@@ -59,7 +61,7 @@ export const STORE_TYPES: ProductItem[] = [
 export const CATEGORIES: (ProductItem & { children?: ProductItem[] })[] = [
   { key: "stores", slug: "stores", Icon: Store, tone: "bg-zest text-ink", children: STORE_TYPES },
   { key: "ecommerce", slug: "ecommerce", Icon: ShoppingCart, tone: "bg-ember text-ink" },
-  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white", art: true, heroBody: "xl:max-w-[30ch]", heroDark: true, heroAr: true },
+  { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white", art: true, heroBody: "xl:max-w-[30ch]", heroDark: true, heroAr: true, heroMobile: true },
 ];
 
 export const ALL_PRODUCTS: ProductItem[] = [...CATEGORIES, ...STORE_TYPES];

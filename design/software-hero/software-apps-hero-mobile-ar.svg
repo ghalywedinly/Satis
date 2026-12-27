@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1072 900" width="1072" height="900">
+  <style>@font-face{font-family:"Bricolage Grotesque";src:url(bric.woff2) format("woff2");font-weight:200 800}</style>
+  <g transform="matrix(-1 0 0 1 1672 0)">
+  <!-- Ground -->
+  <rect width="1672" height="941" fill="#0B0D12"/>
+  <!-- Floor swoop -->
+  <path d="M0 575 C 260 690, 560 735, 900 720 L 900 941 L 0 941 Z" fill="#141C8A"/>
+  <path d="M0 790 C 120 820, 180 870, 210 941 L 0 941 Z" fill="#1D28C9"/>
+  <!-- Arch wall -->
+  <path d="M1050 0 C 930 180, 860 420, 850 941 L 1672 941 L 1672 0 Z" fill="#141C8A"/>
+  <path d="M1065 0 L 1672 0 L 1672 941 L 1060 941 Z" fill="#1D28C9"/>
+  <!-- Wall columns -->
+  <rect x="1065" y="0" width="135" height="941" fill="#141C8A"/>
+  <rect x="1200" y="0" width="22" height="941" fill="#0E1466"/>
+  <rect x="1222" y="0" width="230" height="941" fill="#2B3AF3"/>
+  <rect x="1300" y="0" width="80" height="941" fill="#3A49F5"/>
+  <rect x="1440" y="0" width="28" height="941" fill="#0B0D12"/>
+  <!-- Window -->
+  <rect x="1468" y="0" width="204" height="941" fill="#2B3AF3"/>
+  <path d="M1468 330 L1672 230 L1672 941 L1468 941 Z" fill="#1D28C9"/>
+  <rect x="1525" y="340" width="70" height="420" fill="#141C8A"/>
+  <rect x="1600" y="250" width="72" height="510" fill="#0E1466"/>
+  <g fill="#FFCF28">
+    <rect x="1593" y="378" width="10" height="26"/><rect x="1611" y="374" width="10" height="26"/>
+    <rect x="1593" y="426" width="10" height="26"/><rect x="1611" y="422" width="10" height="26"/>
+    <rect x="1612" y="150" width="7" height="16"/>
+    <rect x="1640" y="300" width="9" height="20"/>
+  </g>
+  <path d="M1474 0 L1672 0 L1672 222 L1474 300 Z" fill="#3A49F5"/>
+  <path d="M1520 0 L1580 0 L1490 300 L1474 300 L1474 120 Z" fill="#4C5AF6"/>
+  <!-- Window mullions -->
+  <path d="M1462 312 L1672 230" stroke="#0B0D12" stroke-width="20"/>
+  <rect x="1458" y="0" width="16" height="941" fill="#0B0D12"/>
+  <!-- Lamp light (flat, no gradient) -->
+  <path d="M1170 262 L 1405 230 L 1490 860 L 1010 860 Z" fill="#FFCF28" opacity="0.07"/>
+  <!-- Pendant lamp -->
+  <rect x="1287" y="0" width="5" height="128" fill="#0B0D12"/>
+  <rect x="1278" y="112" width="24" height="22" rx="4" fill="#0B0D12"/>
+  <path d="M1155 262 C 1170 175, 1240 128, 1290 128 C 1345 128, 1405 168, 1420 230 Z" fill="#0B0D12"/>
+  <path d="M1155 262 C 1210 280, 1360 268, 1420 230 C 1360 214, 1210 224, 1155 262 Z" fill="#FFCF28"/>
+  <ellipse cx="1290" cy="236" rx="34" ry="18" fill="#FFF3C4"/>
+  <!-- Framed print -->
+  <g transform="rotate(-8 985 410)">
+    <rect x="910" y="285" width="150" height="250" fill="#0B0D12" transform="translate(10 10)"/>
+    <rect x="910" y="285" width="150" height="250" fill="#FAF8F4"/>
+    <rect x="924" y="299" width="122" height="222" fill="#2B3AF3"/>
+    <path d="M924 521 C 940 420, 990 370, 1046 360 L1046 521 Z" fill="#FFCF28"/>
+    <path d="M940 330 C 990 320, 1020 350, 1020 390 C 980 380, 950 400, 940 430 Z" fill="#1D28C9"/>
+    <circle cx="1010" cy="465" r="20" fill="#FF6B4A"/>
+  </g>
+  <!-- Sticky notes -->
+  <rect x="1124" y="355" width="48" height="48" fill="#FFCF28"/>
+  <rect x="1176" y="402" width="48" height="50" fill="#FF6B4A"/>
+  <rect x="1250" y="358" width="52" height="58" fill="#0FA968"/>
+  <!-- Desk -->
+  <path d="M720 852 L1672 820 L1672 870 L760 870 Z" fill="#E6B566"/>
+  <path d="M720 852 L 760 870 L1672 870 L1672 941 L760 941 Z" fill="#141C8A"/>
+  <path d="M760 870 L1672 870 L1672 884 L760 884 Z" fill="#0B0D12" opacity="0.35"/>
+  <!-- Keyboard -->
+  <rect x="930" y="845" width="390" height="18" rx="9" fill="#0B0D12"/>
+  <!-- Monitor -->
+  <path d="M1300 745 L1340 745 L1385 832 L1235 836 Z" fill="#0B0D12"/>
+  <rect x="1225" y="826" width="170" height="12" rx="6" fill="#0B0D12"/>
+  <g transform="skewY(-4) translate(0 80)">
+    <rect x="1068" y="515" width="478" height="300" rx="16" fill="#0B0D12"/>
+    <rect x="1084" y="530" width="446" height="268" rx="6" fill="#FFFFFF"/>
+    <!-- Sidebar -->
+    <rect x="1084" y="530" width="100" height="268" fill="#F4F5F7"/>
+    <g transform="matrix(-1 0 0 1 2232 0) translate(1100 546) scale(0.32)">
+      <polygon points="40,4 98,4 68.3,30 10.3,30" fill="#FFCF28"/>
+      <polygon points="11.1,34 57.1,34 94.9,58 48.9,58" fill="#FFCF28"/>
+      <polygon points="66,88 8,88 37.7,62 95.7,62" fill="#FFCF28"/>
+    </g>
+    <rect x="1098" y="590" width="72" height="16" rx="5" fill="#FFCF28"/>
+    <rect x="1098" y="618" width="60" height="8" rx="4" fill="#D5D9E1"/>
+    <rect x="1098" y="640" width="66" height="8" rx="4" fill="#D5D9E1"/>
+    <rect x="1098" y="662" width="54" height="8" rx="4" fill="#D5D9E1"/>
+    <rect x="1098" y="684" width="62" height="8" rx="4" fill="#D5D9E1"/>
+    <!-- Score card (ink) -->
+    <rect x="1198" y="546" width="170" height="122" rx="12" fill="#0B0D12"/>
+    <text transform="matrix(-1 0 0 1 2496 0)" x="1214" y="618" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="52" letter-spacing="-2" fill="#FFFFFF">4.7</text>
+    <defs><clipPath id="part"><rect x="1300" y="630" width="14" height="24"/></clipPath></defs>
+    <polygon points="1224.0,634.0 1226.9,641.0 1234.5,641.6 1228.7,646.5 1230.5,653.9 1224.0,650.0 1217.5,653.9 1219.3,646.5 1213.5,641.6 1221.1,641.0" fill="#FFCF28"/>
+    <polygon points="1246.0,634.0 1248.9,641.0 1256.5,641.6 1250.7,646.5 1252.5,653.9 1246.0,650.0 1239.5,653.9 1241.3,646.5 1235.5,641.6 1243.1,641.0" fill="#FFCF28"/>
+    <polygon points="1268.0,634.0 1270.9,641.0 1278.5,641.6 1272.7,646.5 1274.5,653.9 1268.0,650.0 1261.5,653.9 1263.3,646.5 1257.5,641.6 1265.1,641.0" fill="#FFCF28"/>
+    <polygon points="1290.0,634.0 1292.9,641.0 1300.5,641.6 1294.7,646.5 1296.5,653.9 1290.0,650.0 1283.5,653.9 1285.3,646.5 1279.5,641.6 1287.1,641.0" fill="#FFCF28"/>
+    <polygon points="1312.0,634.0 1314.9,641.0 1322.5,641.6 1316.7,646.5 1318.5,653.9 1312.0,650.0 1305.5,653.9 1307.3,646.5 1301.5,641.6 1309.1,641.0" fill="#3C4658"/>
+    <polygon points="1312.0,634.0 1314.9,641.0 1322.5,641.6 1316.7,646.5 1318.5,653.9 1312.0,650.0 1305.5,653.9 1307.3,646.5 1301.5,641.6 1309.1,641.0" fill="#FFCF28" clip-path="url(#part)"/>
+    <rect x="1214" y="562" width="62" height="8" rx="4" fill="#FFCF28"/>
+    <!-- Donut -->
+    <g transform="translate(1450 607)">
+      <circle r="44" fill="none" stroke="#ECEEF2" stroke-width="20"/>
+      <circle r="44" fill="none" stroke="#0FA968" stroke-width="20" stroke-dasharray="180 400" transform="rotate(-90)"/>
+      <circle r="44" fill="none" stroke="#FFCF28" stroke-width="20" stroke-dasharray="60 400" stroke-dashoffset="-180" transform="rotate(-90)"/>
+      <circle r="44" fill="none" stroke="#FF6B4A" stroke-width="20" stroke-dasharray="36 400" stroke-dashoffset="-240" transform="rotate(-90)"/>
+    </g>
+    <!-- Chart -->
+    <rect x="1198" y="684" width="210" height="96" rx="10" fill="#F4F5F7"/>
+    <path d="M1210 760 L1240 744 L1268 752 L1298 722 L1328 732 L1360 704 L1396 698 L1396 772 L1210 772 Z" fill="#FFCF28"/>
+    <path d="M1210 760 L1240 744 L1268 752 L1298 722 L1328 732 L1360 704 L1396 698" fill="none" stroke="#0B0D12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Text lines -->
+    <rect x="1422" y="676" width="94" height="10" rx="5" fill="#D5D9E1"/>
+    <rect x="1422" y="698" width="74" height="10" rx="5" fill="#D5D9E1"/>
+    <rect x="1422" y="726" width="94" height="22" rx="6" fill="#0B0D12"/>
+    <rect x="1422" y="758" width="60" height="10" rx="5" fill="#D5D9E1"/>
+  </g>
+  <!-- Plant pot shadow + pot -->
+  <rect x="818" y="772" width="128" height="82" fill="#0B0D12" transform="translate(10 8)"/>
+  <rect x="808" y="766" width="128" height="86" fill="#FFFFFF"/>
+  <rect x="874" y="766" width="62" height="86" fill="#ECEEF2"/>
+  <!-- Plant -->
+  <g>
+    <path d="M870 770 C 860 690, 820 610, 760 580 C 820 560, 880 610, 885 700 Z" fill="#0D8B57"/>
+    <path d="M870 770 C 830 700, 720 650, 605 625 C 700 560, 820 600, 875 720 Z" fill="#0FA968"/>
+    <path d="M868 770 C 800 730, 720 730, 668 770 C 690 690, 800 660, 868 740 Z" fill="#0A6F45"/>
+    <path d="M872 770 C 880 660, 860 560, 790 485 C 870 470, 930 560, 905 700 Z" fill="#0FA968"/>
+    <path d="M876 770 C 930 690, 1000 640, 1070 640 C 1040 700, 960 740, 878 770 Z" fill="#0D8B57"/>
+    <path d="M876 770 C 920 680, 960 610, 1010 580 C 1010 650, 960 720, 880 770 Z" fill="#0FA968"/>
+  </g>
+  <!-- Mug -->
+  <rect x="962" y="772" width="72" height="80" rx="6" fill="#FFFFFF"/>
+  <rect x="1000" y="772" width="34" height="80" rx="4" fill="#ECEEF2"/>
+  <path d="M1034 790 C 1066 790, 1066 836, 1034 836" fill="none" stroke="#ECEEF2" stroke-width="12"/>
+  <!-- Pencil cup -->
+  <rect x="1543" y="700" width="8" height="70" fill="#FF6B4A" transform="rotate(-14 1547 735)"/>
+  <rect x="1570" y="690" width="8" height="80" fill="#FFCF28" transform="rotate(8 1574 730)"/>
+  <rect x="1592" y="680" width="8" height="90" fill="#0B0D12" transform="rotate(18 1596 725)"/>
+  <rect x="1530" y="752" width="80" height="62" fill="#0B0D12"/>
+  <!-- Book -->
+  <rect x="1440" y="814" width="232" height="20" fill="#FF6B4A"/>
+  <rect x="1580" y="818" width="92" height="12" fill="#FFFFFF"/>
+  <!-- Chair -->
+  <path d="M160 941 C 160 830, 220 780, 360 778 C 520 776, 620 800, 640 860 L 660 941 Z" fill="#0B0D12"/>
+  <path d="M312 941 C 300 830, 360 772, 470 770 C 600 768, 700 800, 735 860 L 790 941 Z" fill="#FF6B4A"/>
+  <path d="M470 770 C 560 768, 640 790, 690 830 L 700 941 L 600 941 C 590 870, 560 810, 470 770 Z" fill="#A8321F" opacity="0.55"/>
+  </g>
+</svg>
