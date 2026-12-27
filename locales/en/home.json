@@ -16,7 +16,10 @@
     "home": "Satis home",
     "score": "Satis Score",
     "benefits": "Benefits",
-    "cases": "Examples"
+    "cases": "Examples",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "products": "Products"
   },
   "mock": {
     "store": "Nora Café · Riyadh",
