@@ -10,6 +10,7 @@ import { captureServerEvent } from "@/lib/observability/analytics";
 import { requireMembership } from "@/lib/org/context";
 import { can } from "@/lib/permissions";
 import { filtersToQuery, isFiltered, PAGE_SIZE, parseFilters } from "@/modules/feedback/filters";
+import { themesFor } from "@/modules/ai/taxonomy";
 import { InboxFilterBar } from "@/modules/feedback/components/inbox-filters";
 import { ResponseList } from "@/modules/feedback/components/response-list";
 import { getFilterOptions, listResponses } from "@/modules/feedback/queries";
@@ -44,7 +45,7 @@ export default async function InboxPage({ params, searchParams }: PageProps<"/[l
       </div>
       {!can(membership.role, "feedback.triage") && <p className="text-sm text-muted-foreground">{t("readOnly")}</p>}
 
-      <InboxFilterBar key={query} filters={filters} surveys={options.surveys} locations={options.locations} tags={options.tags} />
+      <InboxFilterBar key={query} filters={filters} surveys={options.surveys} locations={options.locations} tags={options.tags} themes={themesFor(membership.organization.product_line)} />
 
       <p className="text-sm font-semibold text-muted-foreground" aria-live="polite">
         {t("total", { count: formatCount(locale, total) })}

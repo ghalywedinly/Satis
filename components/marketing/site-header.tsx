@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import type { Locale } from "@/lib/i18n/routing";
 import { cn } from "@/lib/utils";
+import { MobileMenu } from "./mobile-menu";
 import { ProductMenu } from "./product-menu";
 
 /** Sticky white marketing header. Gains a hairline border once the page scrolls. */
@@ -57,12 +58,13 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LanguageSwitcher />
-          <Button asChild variant="ghost" className="h-[42px]">
+          <Button asChild variant="ghost" className="hidden h-[42px] sm:inline-flex">
             <Link href="/login">{t("logIn")}</Link>
           </Button>
           <Button asChild className="hidden h-[42px] sm:inline-flex">
             <Link href="/book">{t("start")}</Link>
           </Button>
+          <MobileMenu links={links} />
         </div>
       </div>
     </header>

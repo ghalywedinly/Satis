@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { redactForAI } from "@/lib/ai/redact";
-import { analyzePrompt, checkSummary, numbersIn, numbersInObserved, type SummaryOutput } from "@/modules/ai/prompts";
-import { isTheme } from "@/modules/ai/taxonomy";
+import { analyzePrompt, analyzeSystem, checkSummary, numbersIn, numbersInObserved, summarySystem, type SummaryOutput } from "@/modules/ai/prompts";
+import { isTheme, PLACE_THEMES, SOFTWARE_THEMES, THEMES, themesFor } from "@/modules/ai/taxonomy";
 
 describe("privacy before AI", () => {
   it("removes emails, phone numbers and links but keeps the words", () => {
@@ -53,5 +53,29 @@ describe("weekly summary checks", () => {
   it("requires evidence that points at real comments", () => {
     expect(checkSummary(summary("Customers mention waiting.", [9, 10]), observed, 5)).toBeNull();
     expect(checkSummary(summary("Customers mention waiting.", [3, 3, 9]), observed, 5)).toEqual([3]);
+  });
+});
+
+describe("topics by product", () => {
+  it("gives software companies their own topics", () => {
+    expect(themesFor("software")).toEqual(SOFTWARE_THEMES);
+    expect(themesFor("stores")).toEqual(PLACE_THEMES);
+    expect(themesFor("online")).toEqual(PLACE_THEMES);
+    expect(themesFor("software")).not.toContain("parking");
+    expect(themesFor("software")).toContain("reliability");
+  });
+
+  it("knows every topic of every product", () => {
+    for (const theme of [...PLACE_THEMES, ...SOFTWARE_THEMES]) expect(isTheme(theme)).toBe(true);
+    expect(new Set(THEMES).size).toBe(THEMES.length);
+  });
+
+  it("tells the AI only the product's topics", () => {
+    const software = analyzeSystem("software");
+    expect(software).toContain("- reliability:");
+    expect(software).not.toContain("- parking:");
+    expect(analyzeSystem("stores")).toContain("- parking:");
+    expect(analyzeSystem("stores")).not.toContain("- reliability:");
+    expect(summarySystem("software")).toContain("- onboarding:");
   });
 });

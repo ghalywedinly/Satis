@@ -345,7 +345,7 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
   const branchRanking = (
     <div key="branches" className="flex min-w-0 flex-col gap-4">
       <section className="flex flex-col gap-2 rounded-card border border-ink-100 bg-white p-5 sm:p-6">
-        {sectionTitle(t("branches.title"), t("branches.subtitle"))}
+        {sectionTitle(inApp ? t("branches.titleApp") : t("branches.title"), t("branches.subtitle"))}
         {branches.length === 0 ? (
           <p className="text-sm text-ink-500">{analytics.locations.length === 0 ? t("locations.empty") : t("branches.noRatings")}</p>
         ) : (

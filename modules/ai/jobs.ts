@@ -4,7 +4,9 @@ import { AIOutputError, getAIProvider } from "@/lib/ai/provider";
 import { reportError } from "@/lib/observability/errors";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { parseDashboardFilters, rangeFor } from "@/modules/analytics/period";
-import { analysisSchema, analyzePrompt, ANALYZE_SYSTEM, checkSummary, PROMPT_VERSION, summaryPrompt, SUMMARY_SYSTEM, summarySchema } from "./prompts";
+import type { ProductLine } from "@/types/database";
+import { analysisSchema, analyzePrompt, analyzeSystem, checkSummary, PROMPT_VERSION, summaryPrompt, summarySchema, summarySystem } from "./prompts";
+import { themesFor, type Theme } from "./taxonomy";
 
 /**
  * Background AI work. Runs from Vercel Cron (/api/cron/*) for every business, or on demand
@@ -28,40 +30,48 @@ export async function analyzePending({ organizationId, limit = 200 }: { organiza
     const { data: pending, error } = await supabase.rpc("ai_pending_comments", { p_organization_id: organizationId ?? null, p_limit: Math.min(BATCH, limit - analysed - failed) });
     if (error) throw error;
     if (!pending?.length) break;
-    try {
-      const { data, model } = await provider.generate({
-        task: "analyze_comments",
-        system: ANALYZE_SYSTEM,
-        prompt: analyzePrompt(pending.map((p) => redactForAI(p.comment_text))),
-        schema: analysisSchema,
-        effort: "low",
-        maxTokens: 8000,
-      });
-      const rows = data.results
-        .filter((r) => r.index >= 0 && r.index < pending.length)
-        .map((r) => ({
-          organization_id: pending[r.index].organization_id,
-          response_id: pending[r.index].id,
-          sentiment: r.sentiment,
-          praise_themes: [...new Set(r.praise)],
-          complaint_themes: [...new Set(r.complaints)],
-          language: r.language,
-          model,
-          prompt_version: PROMPT_VERSION,
-        }));
-      const { error: insertError } = await supabase.from("response_analyses").upsert(rows, { onConflict: "response_id", ignoreDuplicates: true });
-      if (insertError) throw insertError;
-      analysed += rows.length;
-      // Comments the model skipped stay pending; stop rather than loop on them.
-      if (rows.length < pending.length) {
-        failed += pending.length - rows.length;
-        break;
+    // Each product has its own topics, so a batch is sent once per product line.
+    const lines = await productLines(supabase, pending.map((p) => p.organization_id));
+    let stop = false;
+    for (const [productLine, group] of groupBy(pending, (p) => lines.get(p.organization_id) ?? "stores")) {
+      try {
+        const allowed = new Set<Theme>(themesFor(productLine));
+        const keep = (themes: Theme[]) => [...new Set(themes)].filter((t) => allowed.has(t));
+        const { data, model } = await provider.generate({
+          task: "analyze_comments",
+          system: analyzeSystem(productLine),
+          prompt: analyzePrompt(group.map((p) => redactForAI(p.comment_text))),
+          schema: analysisSchema,
+          effort: "low",
+          maxTokens: 8000,
+        });
+        const rows = data.results
+          .filter((r) => r.index >= 0 && r.index < group.length)
+          .map((r) => ({
+            organization_id: group[r.index].organization_id,
+            response_id: group[r.index].id,
+            sentiment: r.sentiment,
+            praise_themes: keep(r.praise),
+            complaint_themes: keep(r.complaints),
+            language: r.language,
+            model,
+            prompt_version: PROMPT_VERSION,
+          }));
+        const { error: insertError } = await supabase.from("response_analyses").upsert(rows, { onConflict: "response_id", ignoreDuplicates: true });
+        if (insertError) throw insertError;
+        analysed += rows.length;
+        // Comments the model skipped stay pending; stop rather than loop on them.
+        if (rows.length < group.length) {
+          failed += group.length - rows.length;
+          stop = true;
+        }
+      } catch (e) {
+        reportError(e, { area: "ai", action: "analyze" });
+        failed += group.length;
+        if (!(e instanceof AIOutputError)) stop = true;
       }
-    } catch (e) {
-      reportError(e, { area: "ai", action: "analyze" });
-      failed += pending.length;
-      if (!(e instanceof AIOutputError)) break;
     }
+    if (stop) break;
   }
   return { analysed, failed };
 }
@@ -107,6 +117,18 @@ export async function generateWeeklySummaries({ organizationId }: { organization
 type Admin = NonNullable<ReturnType<typeof createSupabaseAdminClient>>;
 type Provider = NonNullable<Awaited<ReturnType<typeof getAIProvider>>>;
 
+async function productLines(supabase: Admin, organizationIds: string[]): Promise<Map<string, ProductLine>> {
+  const { data, error } = await supabase.from("organizations").select("id, product_line").in("id", [...new Set(organizationIds)]);
+  if (error) throw error;
+  return new Map((data ?? []).map((o) => [o.id, o.product_line]));
+}
+
+function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
+  const out = new Map<K, T[]>();
+  for (const item of items) out.set(key(item), [...(out.get(key(item)) ?? []), item]);
+  return out;
+}
+
 async function summarizeOne(provider: Provider, supabase: Admin, organizationId: string, from: string, to: string): Promise<boolean> {
   const { data: observed, error } = await supabase.rpc("ai_weekly_observed", { p_organization_id: organizationId, p_from: from, p_to: to });
   if (error) throw error;
@@ -129,11 +151,12 @@ async function summarizeOne(provider: Provider, supabase: Admin, organizationId:
     .sort((a, b) => b.complaint_themes.length - a.complaint_themes.length)
     .slice(0, 30);
   if (comments.length === 0) return false;
+  const productLine = (await productLines(supabase, [organizationId])).get(organizationId) ?? "stores";
 
   const generate = () =>
     provider.generate({
       task: "weekly_summary",
-      system: SUMMARY_SYSTEM,
+      system: summarySystem(productLine),
       prompt: summaryPrompt(observed, comments.map((c) => redactForAI(c.response!.comment_text!))),
       schema: summarySchema,
       effort: "medium",

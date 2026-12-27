@@ -59,11 +59,31 @@ test.describe("landing page", () => {
     await expect(page.locator("#pricing")).toContainText("SAR 149");
     await page.getByRole("link", { name: "See how it works" }).click();
     await expect(page).toHaveURL(/#how$/);
+    // On phones log in sits in the header menu.
+    const menu = page.getByRole("button", { name: "Menu" });
+    if (await menu.isVisible()) await menu.click();
     await page
       .getByRole("banner")
       .getByRole("link", { name: "Log in" })
       .click();
     await expect(page).toHaveURL(/\/en\/login$/);
+  });
+
+  test("phone header menu opens, closes and links to pages", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "The menu button is for phones and tablets.");
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "القائمة" });
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "القائمة" })).toHaveAttribute("aria-expanded", "false");
+    await page.getByRole("button", { name: "القائمة" }).click();
+    await page.getByRole("banner").getByRole("link", { name: "الأسعار" }).click();
+    await expect(page).toHaveURL(/\/pricing$/);
+    await expect(page.getByRole("button", { name: "القائمة" })).toHaveAttribute("aria-expanded", "false");
   });
 
   test("pricing page: kinds of business, yearly billing and locations", async ({
