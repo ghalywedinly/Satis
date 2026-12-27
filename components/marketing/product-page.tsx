@@ -18,8 +18,10 @@ export function ProductHero({ item, eyebrow, title, body }: { item?: ProductItem
 
 function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
   const t = useTranslations("products");
+  // Heroes with their own phone drawing also get smaller text on phones, so the picture shows sooner.
+  const compact = item?.heroMobile;
   return (
-    <div className="flex flex-col gap-7">
+    <div className={cn("flex flex-col", compact ? "gap-5 md:gap-7" : "gap-7")}>
       <span className={cn("inline-flex items-center gap-2.5 self-start text-sm font-bold", item?.heroDark ? "text-ink-300" : "text-ink-500")}>
         {item && (
           <span aria-hidden className={cn("flex size-9 items-center justify-center rounded-[10px]", item.tone)}>
@@ -28,17 +30,24 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
         )}
         {eyebrow}
       </span>
-      <h1 className={cn("max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-balance", item?.heroDark ? "text-white" : "text-ink")}>{title}</h1>
-      <p className={cn("max-w-[52ch] text-lg leading-[1.85]", item?.heroDark ? "text-ink-200" : "text-ink-500", item?.heroBody)}>{body}</p>
+      <h1
+        className={cn(
+          "max-w-[18ch] leading-[1.25] font-bold text-balance",
+          compact ? "text-[30px] md:text-[clamp(36px,5vw,56px)]" : "text-[clamp(36px,5vw,56px)]", item?.heroDark ? "text-white" : "text-ink",
+        )}
+      >
+        {title}
+      </h1>
+      <p className={cn("max-w-[52ch]", compact ? "text-base leading-[1.75] md:text-lg md:leading-[1.85]" : "text-lg leading-[1.85]", item?.heroDark ? "text-ink-200" : "text-ink-500", item?.heroBody)}>{body}</p>
       <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg" className={cn("h-[52px] rounded-[12px] px-6 text-base", item?.heroDark && "bg-zest text-ink hover:bg-zest-500")}>
+        <Button asChild size="lg" className={cn("rounded-[12px] px-6 text-base", compact ? "h-12 md:h-[52px]" : "h-[52px]", item?.heroDark && "bg-zest text-ink hover:bg-zest-500")}>
           <Link href="/book">{t("cta")}</Link>
         </Button>
         <Button
           asChild
           size="lg"
           variant="outline"
-          className={cn("h-[52px] rounded-[12px] px-6 text-base", item?.heroDark ? "border-white/30 bg-ink text-white hover:bg-ink-700 hover:text-white" : "bg-white")}
+          className={cn("rounded-[12px] px-6 text-base", compact ? "h-12 md:h-[52px]" : "h-[52px]", item?.heroDark ? "border-white/30 bg-ink text-white hover:bg-ink-700 hover:text-white" : "bg-white")}
         >
           <Link href="/pricing">{t("pricing")}</Link>
         </Button>
@@ -59,7 +68,7 @@ function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: s
           item.heroDark ? "bg-ink" : "bg-ink-50",
         )}
       >
-        <div className="w-full px-6 pt-12 pb-8 sm:px-14 sm:pt-16 xl:py-20">
+        <div className={cn("w-full px-6 sm:px-14 sm:pt-16 xl:py-20", item.heroMobile ? "pt-9 pb-6" : "pt-12 pb-8")}>
           <div className="xl:max-w-[38%]">
             <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
           </div>
