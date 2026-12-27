@@ -44,7 +44,9 @@
   "empty": {
     "title": "No responses in this period",
     "body": "Try a longer period, or share your QR codes to start collecting feedback.",
-    "action": "Share your QR codes"
+    "action": "Share your QR codes",
+    "bodyApp": "Try a longer period, or add Satis to your app to start collecting feedback.",
+    "actionApp": "Add Satis to your app"
   },
   "charts": {
     "responsesPerDay": "Responses per day",
@@ -107,7 +109,8 @@
     "hello": "Hello, {name}",
     "helloNoName": "Hello",
     "shareQr": "Share QR codes",
-    "subtitle": "{period}: here's what your customers said."
+    "subtitle": "{period}: here's what your customers said.",
+    "installApp": "Set up in your app"
   },
   "score": {
     "eyebrow": "Satis Score",

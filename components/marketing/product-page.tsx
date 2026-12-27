@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { ReactNode } from "react";
 import { ArrowLeft, BellRing, ChartColumn, QrCode, Star, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,9 +18,11 @@ export function ProductHero({ item, eyebrow, title, body }: { item?: ProductItem
 
 function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow: string; title: string; body: string }) {
   const t = useTranslations("products");
+  // Heroes with their own phone drawing also get smaller text on phones, so the picture shows sooner.
+  const compact = item?.heroMobile;
   return (
-    <div className="flex flex-col gap-7">
-      <span className="inline-flex items-center gap-2.5 self-start text-sm font-bold text-ink-500">
+    <div className={cn("flex flex-col", compact ? "gap-5 md:gap-7" : "gap-7")}>
+      <span className={cn("inline-flex items-center gap-2.5 self-start text-sm font-bold", item?.heroDark ? "text-ink-300" : "text-ink-500")}>
         {item && (
           <span aria-hidden className={cn("flex size-9 items-center justify-center rounded-[10px]", item.tone)}>
             <item.Icon strokeWidth={1.75} className="size-[18px]" />
@@ -28,13 +30,25 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
         )}
         {eyebrow}
       </span>
-      <h1 className="max-w-[18ch] text-[clamp(36px,5vw,56px)] leading-[1.25] font-bold text-balance text-ink">{title}</h1>
-      <p className={cn("max-w-[52ch] text-lg leading-[1.85] text-ink-500", item?.heroBody)}>{body}</p>
+      <h1
+        className={cn(
+          "max-w-[18ch] leading-[1.25] font-bold text-balance",
+          compact ? "text-[30px] md:text-[clamp(36px,5vw,56px)]" : "text-[clamp(36px,5vw,56px)]", item?.heroDark ? "text-white" : "text-ink",
+        )}
+      >
+        {title}
+      </h1>
+      <p className={cn("max-w-[52ch]", compact ? "text-base leading-[1.75] md:text-lg md:leading-[1.85]" : "text-lg leading-[1.85]", item?.heroDark ? "text-ink-200" : "text-ink-500", item?.heroBody)}>{body}</p>
       <div className="flex flex-wrap gap-3">
-        <Button asChild size="lg" className="h-[52px] rounded-[12px] px-6 text-base">
+        <Button asChild size="lg" className={cn("rounded-[12px] px-6 text-base", compact ? "h-12 md:h-[52px]" : "h-[52px]", item?.heroDark && "bg-zest text-ink hover:bg-zest-500")}>
           <Link href="/book">{t("cta")}</Link>
         </Button>
-        <Button asChild size="lg" variant="outline" className="h-[52px] rounded-[12px] bg-white px-6 text-base">
+        <Button
+          asChild
+          size="lg"
+          variant="outline"
+          className={cn("rounded-[12px] px-6 text-base", compact ? "h-12 md:h-[52px]" : "h-[52px]", item?.heroDark ? "border-white/30 bg-ink text-white hover:bg-ink-700 hover:text-white" : "bg-white")}
+        >
           <Link href="/pricing">{t("pricing")}</Link>
         </Button>
       </div>
@@ -44,19 +58,67 @@ function HeroText({ item, eyebrow, title, body }: { item?: ProductItem; eyebrow:
 
 /** Industry hero: the illustration fills the whole section and the text sits on its open side. */
 function ArtHero({ item, eyebrow, title, body }: { item: ProductItem; eyebrow: string; title: string; body: string }) {
+  const locale = useLocale();
+  const arabicArt = item.heroAr && locale === "ar";
   return (
     <section className="px-3 sm:px-6">
-      <div className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-ink-50 sm:rounded-[40px] xl:flex xl:min-h-[min(calc(100dvh-96px),700px)] xl:items-center">
-        <div className="w-full px-6 pt-12 pb-8 sm:px-14 sm:pt-16 xl:py-20">
+      <div
+        className={cn(
+          "relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[32px] sm:rounded-[40px] xl:flex xl:min-h-[min(calc(100dvh-96px),700px)] xl:items-center",
+          item.heroDark ? "bg-ink" : "bg-ink-50",
+        )}
+      >
+        <div className={cn("w-full px-6 sm:px-14 sm:pt-16 xl:py-20", item.heroMobile ? "pt-9 pb-6" : "pt-12 pb-8")}>
           <div className="xl:max-w-[38%]">
             <HeroText item={item} eyebrow={eyebrow} title={title} body={body} />
           </div>
         </div>
-        <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
-          <Image src={`/product/scenes/${item.slug}-hero.webp`} alt="" fill sizes="(min-width: 1280px) 1240px, 100vw" className={cn("object-cover object-[78%_50%] rtl:-scale-x-100", item.heroCrop ?? "xl:object-[58%_50%]")} priority />
-        </div>
+        {item.heroMobile ? (
+          <ArtPicture slug={item.slug} arabic={!!arabicArt} />
+        ) : (
+          <div aria-hidden className="relative aspect-[16/10] w-full xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
+            <Image
+              src={`/product/scenes/${item.slug}-hero${arabicArt ? "-ar" : ""}.webp`}
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 1240px, 100vw"
+              className={cn(
+                "object-cover",
+                // Images drawn for one direction are flipped in the other, unless an Arabic drawing exists.
+                arabicArt ? "object-[22%_50%]" : "object-[78%_50%] rtl:-scale-x-100",
+                item.heroCrop ?? (arabicArt ? "xl:object-[42%_50%]" : "xl:object-[58%_50%]"),
+              )}
+              priority
+            />
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Hero art with its own drawing for phones (<slug>-hero-mobile.webp, a closer crop with bigger details): the browser
+ * downloads only the one that fits the screen. Below md the phone drawing sits under the text; from xl the wide one
+ * fills the section behind it.
+ */
+function ArtPicture({ slug, arabic }: { slug: string; arabic: boolean }) {
+  const suffix = arabic ? "-ar" : "";
+  const common = { alt: "", sizes: "(min-width: 1280px) 1240px, 100vw" };
+  const {
+    props: { srcSet: wide },
+  } = getImageProps({ ...common, src: `/product/scenes/${slug}-hero${suffix}.webp`, width: 3344, height: 1882, priority: true });
+  const {
+    props: { srcSet: phone, ...rest },
+  } = getImageProps({ ...common, src: `/product/scenes/${slug}-hero-mobile${suffix}.webp`, width: 2144, height: 1800, priority: true });
+  return (
+    <div aria-hidden className="relative aspect-[1072/900] w-full md:aspect-[16/10] xl:absolute xl:inset-0 xl:-z-10 xl:aspect-auto">
+      <picture>
+        <source media="(min-width: 768px)" srcSet={wide} />
+        <source srcSet={phone} />
+        <img {...rest} alt="" className="absolute inset-0 size-full object-cover" />
+      </picture>
+    </div>
   );
 }
 

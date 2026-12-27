@@ -13,7 +13,7 @@ import { getActiveMembership } from "@/lib/org/context";
 import { can } from "@/lib/permissions";
 import { dbErrorKey } from "@/lib/supabase/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { publishIssues, SURVEY_TEMPLATES, type PublishIssue, type SurveyDraft, type SurveyTemplate } from "./definition";
+import { publishIssues, SURVEY_TEMPLATES, templatesFor, type PublishIssue, type SurveyDraft, type SurveyTemplate } from "./definition";
 import { draftSchema } from "./schemas";
 import { ensureLinks } from "./links";
 import { buildTemplateDraft } from "./template";
@@ -24,13 +24,24 @@ async function authorize(locale: Locale) {
   const user = await requireUser(locale);
   const membership = await getActiveMembership();
   if (!membership || !can(membership.role, "surveys.manage")) return null;
-  return { user, organizationId: membership.organization.id, defaultLocale: membership.organization.default_locale };
+  return {
+    user,
+    organizationId: membership.organization.id,
+    defaultLocale: membership.organization.default_locale,
+    productLine: membership.organization.product_line,
+  };
 }
 
-/** Creates a survey from a ready-made template. Returns its id. */
-async function createFromTemplate(locale: Locale, template: SurveyTemplate = "visit") {
+/**
+ * Creates a survey from a ready-made template of the business's product (the product's first
+ * template when none is given). Returns its id.
+ */
+async function createFromTemplate(locale: Locale, requested?: SurveyTemplate) {
   const auth = await authorize(locale);
   if (!auth) return { error: "forbidden" as const };
+  const offered = templatesFor(auth.productLine);
+  const template = requested ?? offered[0]!;
+  if (!offered.includes(template)) return { error: "forbidden" as const };
   const draft = await buildTemplateDraft(auth.defaultLocale, template);
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -47,12 +58,12 @@ async function createFromTemplate(locale: Locale, template: SurveyTemplate = "vi
     .select("id")
     .single();
   if (error || !data) return { error: dbErrorKey(error) };
-  captureServerEvent("survey_created", auth.user.id, { organization_id: auth.organizationId, source: "template" });
+  captureServerEvent("survey_created", auth.user.id, { organization_id: auth.organizationId, source: "template", template });
   return { surveyId: data.id, auth, supabase };
 }
 
-export async function createSurvey(locale: Locale, template: SurveyTemplate = "visit"): Promise<ErrorKey | null> {
-  const parsed = z.enum(SURVEY_TEMPLATES).safeParse(template);
+export async function createSurvey(locale: Locale, template?: SurveyTemplate): Promise<ErrorKey | null> {
+  const parsed = z.enum(SURVEY_TEMPLATES).optional().safeParse(template);
   if (!parsed.success) return "generic";
   const result = await createFromTemplate(locale, parsed.data);
   if ("error" in result) return result.error ?? "generic";

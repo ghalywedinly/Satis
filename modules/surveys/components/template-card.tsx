@@ -10,12 +10,18 @@ import { cn } from "@/lib/utils";
 import { createSurvey } from "../actions";
 import type { QuestionType, SurveyTemplate } from "../definition";
 
-/** The four brand colours, one per template (text on Ultramarine is white, on the others Ink). */
+/** The four brand colours, rotated across each product's templates (text on Ultramarine is white, on the others Ink). */
 const TONE: Record<SurveyTemplate, string> = {
   visit: "bg-zest text-ink",
   delivery: "bg-ember text-ink",
   nps: "bg-mint text-ink",
   product: "bg-ultramarine text-white",
+  appNps: "bg-zest text-ink",
+  feature: "bg-ember text-ink",
+  support: "bg-mint text-ink",
+  onboarding: "bg-ultramarine text-white",
+  fit: "bg-zest text-ink",
+  cancel: "bg-ember text-ink",
 };
 
 /** A miniature of the template's first question, drawn as an outlined card with a hard Ink shadow. */

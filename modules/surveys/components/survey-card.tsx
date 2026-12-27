@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, CircleAlert, Clock, Pencil, QrCode } from "lucide-react";
+import { ArrowLeft, Check, CircleAlert, Clock, Pencil, PlugZap, QrCode } from "lucide-react";
 import { StarBlocks } from "@/components/brand/star-blocks";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -88,7 +88,7 @@ function ResultsLink({ id, label, name }: { id: string; label: string; name: str
 }
 
 /** One survey on the surveys page: its state, the last 30 days at a glance, and what to do next. */
-export function SurveyCard({ survey, labels }: { survey: SurveyCardData; labels: Labels }) {
+export function SurveyCard({ survey, labels, inApp = false }: { survey: SurveyCardData; labels: Labels; inApp?: boolean }) {
   const href = `/surveys/${survey.id}` as const;
   const done = survey.steps?.filter((s) => s.done).length ?? 0;
   const total = survey.steps?.length ?? 0;
@@ -189,7 +189,7 @@ export function SurveyCard({ survey, labels }: { survey: SurveyCardData; labels:
               {survey.status === "paused" ? labels.resume : labels.edit}
             </Link>
             <Link href={`/surveys/${survey.id}/share`} className={outline}>
-              <QrCode aria-hidden strokeWidth={1.75} className="size-4" />
+              {inApp ? <PlugZap aria-hidden strokeWidth={1.75} className="size-4" /> : <QrCode aria-hidden strokeWidth={1.75} className="size-4" />}
               {labels.share}
             </Link>
             <ResultsLink id={survey.id} label={labels.results} name={survey.resultsLabel} />
