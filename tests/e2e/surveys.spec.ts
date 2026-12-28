@@ -9,7 +9,7 @@ async function customer(browser: Browser, url: string) {
 test.describe("surveys", () => {
   test("onboarding creates a live survey whose QR link customers can answer", async ({ page, browser }) => {
     const url = await onboardWithSurvey(page, "", "مقهى نورة");
-    await expect(page.getByText("الخطوة 6 من 7")).toBeVisible();
+    await expect(page.getByText("الخطوة 7 من 8")).toBeVisible();
     // The QR image is served (and only to members).
     const qr = await page.request.get(`/api/qr/${url.split("/s/")[1]}?format=png&download=1`);
     expect(qr.status()).toBe(200);

@@ -92,15 +92,28 @@ export async function logOut(page: Page) {
 export const formAlert = (page: Page) => page.locator("main [role=alert]");
 export const formStatus = (page: Page) => page.locator("main [role=status]");
 
+/** Onboarding: chooses the product. */
+export async function chooseProduct(page: Page, product: "stores" | "online" | "software" = "stores") {
+  await page.locator(`label:has(input[name="productLine"][value="${product}"])`).click();
+  await page.getByRole("button", { name: /^(Next|التالي)$/ }).click();
+}
+
 /** Onboarding: creates a business with its first location and lands on the dashboard. */
-export async function createBusiness(page: Page, { name, type, location, city }: { name: string; type: string; location: string; city?: string }) {
+export async function createBusiness(
+  page: Page,
+  { name, type, location, city, product = "stores" }: { name: string; type: string; location: string; city?: string; product?: "stores" | "online" | "software" },
+) {
   await page.goto(page.url().includes("/en/") ? "/en/onboarding?new=1" : "/onboarding?new=1");
   const start = page.locator("form section:not([hidden]) button", { hasText: /Start setup|ابدأ الإعداد/ });
   if (await start.isVisible()) await start.click();
+  await chooseProduct(page, product);
   await page.locator('input[name="name"]').fill(name);
   await page.getByRole("button", { name: /^(Next|التالي)$/ }).click();
-  await page.locator(`label:has(input[name="businessType"][value="${type}"])`).click();
-  await page.getByRole("button", { name: /^(Next|التالي)$/ }).click();
+  // Software businesses aren't asked the kind of venue.
+  if (product !== "software") {
+    await page.locator(`label:has(input[name="businessType"][value="${type}"])`).click();
+    await page.getByRole("button", { name: /^(Next|التالي)$/ }).click();
+  }
   await page.locator('input[name="locationName"]').fill(location);
   if (city) await page.locator('input[name="locationCity"]').fill(city);
   await page.locator('button[type="submit"]').click();
@@ -114,11 +127,12 @@ export async function createBusiness(page: Page, { name, type, location, city }:
 export const currentBusiness = (page: Page, name: string) =>
   page.getByRole("button", { name: new RegExp(`(Current business|النشاط التجاري الحالي): ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) });
 
-/** New owner who goes through all 7 onboarding steps, including the first survey. Returns its public URL. */
+/** New owner who goes through the onboarding steps, including the first survey. Returns its public URL. */
 export async function onboardWithSurvey(page: Page, localePrefix: "" | "/en", business: string, email = uniqueEmail("survey-owner")) {
   await signUpAndVerify(page, { email, name: "Owner", localePrefix });
   const en = localePrefix === "/en";
   await page.getByRole("button", { name: en ? "Start setup" : "ابدأ الإعداد" }).click();
+  await chooseProduct(page);
   await page.locator('input[name="name"]').fill(business);
   await page.getByRole("button", { name: en ? "Next" : "التالي" }).click();
   await page.locator('label:has(input[name="businessType"][value="cafe"])').click();

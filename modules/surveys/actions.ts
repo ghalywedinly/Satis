@@ -70,12 +70,16 @@ export async function createSurvey(locale: Locale, template?: SurveyTemplate): P
   redirect(getPathname({ locale, href: `/surveys/${result.surveyId}` }));
 }
 
-/** Onboarding step 5: create the template survey, publish it, and continue to its QR code. */
+/**
+ * Onboarding step 6: create the product's first template survey, publish it, and continue to its
+ * QR code (software: straight to the last step, which leads to installing in the app).
+ */
 export async function createAndPublishFirstSurvey(locale: Locale): Promise<ErrorKey | null> {
   const result = await createFromTemplate(locale);
   if ("error" in result) return result.error ?? "generic";
   const published = await publishAndLink(result.surveyId, result.auth.organizationId, result.auth.user.id);
   if (published) return published;
+  if (result.auth.productLine === "software") redirect(getPathname({ locale, href: "/onboarding/done" }));
   redirect(getPathname({ locale, href: `/onboarding/qr?survey=${result.surveyId}` }));
 }
 

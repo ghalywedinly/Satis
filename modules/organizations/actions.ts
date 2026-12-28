@@ -14,10 +14,13 @@ import { dbErrorKey } from "@/lib/supabase/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createOrganizationSchema, updateOrganizationSchema } from "./schemas";
 
-export type CreateOrganizationField = "name" | "businessType" | "locationName" | "locationCity";
+export type CreateOrganizationField = "productLine" | "name" | "businessType" | "locationName" | "locationCity";
 export type UpdateOrganizationField = "name" | "businessType" | "defaultLocale";
 
-/** Onboarding: creates the business (caller becomes owner) with its first location. */
+/**
+ * Onboarding: creates the business (caller becomes owner) with its product and first location
+ * (a branch, a sales channel, or for software a touchpoint such as "Inside the app").
+ */
 export async function createOrganization(
   locale: Locale,
   _prev: FormState<CreateOrganizationField>,
@@ -25,8 +28,10 @@ export async function createOrganization(
 ): Promise<FormState<CreateOrganizationField>> {
   const user = await requireUser(locale);
   const raw = {
+    productLine: text(formData, "productLine"),
     name: text(formData, "name"),
-    businessType: text(formData, "businessType"),
+    // Software businesses aren't asked the kind of venue.
+    businessType: text(formData, "productLine") === "software" ? "other" : text(formData, "businessType"),
     locationName: text(formData, "locationName"),
     locationCity: text(formData, "locationCity"),
   };
@@ -41,6 +46,7 @@ export async function createOrganization(
     p_default_locale: locale,
     p_location_name: parsed.data.locationName,
     p_location_city: parsed.data.locationCity || null,
+    p_product_line: parsed.data.productLine,
   });
   if (error || !organizationId) {
     const key = dbErrorKey(error);
@@ -49,7 +55,7 @@ export async function createOrganization(
   }
 
   await setActiveOrganizationCookie(organizationId);
-  captureServerEvent("organization_created", user.id, { business_type: parsed.data.businessType, organization_id: organizationId });
+  captureServerEvent("organization_created", user.id, { business_type: parsed.data.businessType, product_line: parsed.data.productLine, organization_id: organizationId });
   captureServerEvent("location_created", user.id, { organization_id: organizationId, source: "onboarding" });
   // Onboarding continues with the first survey (steps 5–7); completion is tracked at the end.
   redirect(getPathname({ locale, href: "/onboarding/survey" }));

@@ -5,14 +5,38 @@
   "next": "Next",
   "welcome": {
     "title": "Welcome to Satis",
-    "body": "In about a minute we'll set up your business and first location, so you can start hearing from your customers.",
+    "body": "In about a minute we'll set up your business, so you can start hearing from your customers.",
     "start": "Start setup"
+  },
+  "product": {
+    "title": "What do you want to hear feedback on?",
+    "hint": "This sets up the features, questions and words that fit you. Choose the closest one.",
+    "required": "Choose what you want to measure.",
+    "options": {
+      "stores": {
+        "name": "Stores",
+        "body": "Branches, counters and visits"
+      },
+      "online": {
+        "name": "E-commerce",
+        "body": "Checkout, delivery and returns"
+      },
+      "software": {
+        "name": "Software and apps",
+        "body": "In-app surveys, NPS and feedback"
+      }
+    }
   },
   "name": {
     "title": "What's your business called?",
     "hint": "The name your customers know it by.",
     "label": "Business name",
     "placeholder": "For example: Nora Café"
+  },
+  "nameSoftware": {
+    "title": "What's your product called?",
+    "hint": "The name of your app or company that customers know.",
+    "placeholder": "For example: Ledgerly"
   },
   "type": {
     "title": "What kind of business is it?",
@@ -27,6 +51,19 @@
     "cityLabel": "City",
     "cityPlaceholder": "For example: Jeddah",
     "submit": "Create my business"
+  },
+  "locationOnline": {
+    "title": "Where do customers order from?",
+    "hint": "Your website, app or another channel. You can add more later.",
+    "nameLabel": "Channel name",
+    "namePlaceholder": "For example: Website"
+  },
+  "locationSoftware": {
+    "title": "Where will customers answer first?",
+    "hint": "A touchpoint is a place in your product where a survey appears. You can add more later.",
+    "nameLabel": "Touchpoint name",
+    "namePlaceholder": "For example: Inside the app",
+    "default": "Inside the app"
   },
   "survey": {
     "title": "Create your first survey",
@@ -48,5 +85,11 @@
       "exit": "Near the exit or on the receipt"
     },
     "finish": "Go to dashboard"
+  },
+  "doneApp": {
+    "title": "Now add Satis to your app",
+    "body": "Your survey is published. Add a few lines to your app, or let AI do it, and it starts appearing to customers.",
+    "install": "Set up in your app",
+    "later": "Go to dashboard"
   }
 }
