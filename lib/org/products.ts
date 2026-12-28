@@ -13,6 +13,8 @@ const FEATURES = {
   qrCodes: ["stores"],
   /** A survey shown inside the company's own app, with customer details (plan, version...). */
   inAppWidget: ["software"],
+  /** Rating requests sent to customers on WhatsApp after a visit or an order. */
+  whatsapp: ["stores", "online"],
 } as const satisfies Record<string, readonly ProductLine[]>;
 
 export type Feature = keyof typeof FEATURES;

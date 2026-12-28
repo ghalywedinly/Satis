@@ -20,6 +20,8 @@ export const RATE_LIMITS = {
   negativeAlert: { limit: 20, windowSeconds: 3600 },
   // "Book a meeting" on the public site, per visitor address.
   meetingBooking: { limit: 5, windowSeconds: 3600 },
+  // WhatsApp rating requests per business per day: each message costs money and reaches a person.
+  whatsappSend: { limit: 300, windowSeconds: 86400 },
 } satisfies Record<string, RateLimitRule>;
 
 /**

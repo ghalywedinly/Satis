@@ -36,6 +36,22 @@ export const serverEnvSchema = z.object({
   /** Where "Book a meeting" requests are sent. Without it, bookings are only stored. */
   BOOKING_NOTIFY_EMAIL: optional(z.email()),
   EMAIL_OUTBOX_DIR: optional(z.string()),
+  /**
+   * WhatsApp feedback requests, sent from Satis's WhatsApp Business number through Meta's Cloud
+   * API ("meta"). "fake" writes messages to EMAIL_OUTBOX_DIR/whatsapp instead: development only.
+   * Leave empty to keep WhatsApp sending off. See docs/runbooks/whatsapp.md.
+   */
+  WHATSAPP_PROVIDER: optional(z.enum(["meta", "fake"])),
+  WHATSAPP_PHONE_NUMBER_ID: optional(z.string().regex(/^\d{5,30}$/)),
+  WHATSAPP_ACCESS_TOKEN: optional(z.string().min(20)),
+  /** Meta app secret: checks that webhook calls really come from Meta. */
+  WHATSAPP_APP_SECRET: optional(z.string().min(16)),
+  /** Any long random string, also entered in Meta's webhook settings. */
+  WHATSAPP_VERIFY_TOKEN: optional(z.string().min(16)),
+  /** Name of the approved message template (default satis_feedback_request). */
+  WHATSAPP_TEMPLATE: optional(z.string().regex(/^[a-z0-9_]{1,512}$/)),
+  /** Salt for hashing customers' phone numbers. Never change it once set: opt-outs depend on it. */
+  WHATSAPP_PHONE_SALT: optional(z.string().min(16)),
   /** Development only: turns off rate limiting for automated tests. Rejected in staging/production. */
   RATE_LIMIT_DISABLED: z.preprocess((v) => v === "true", z.boolean()).default(false),
 });

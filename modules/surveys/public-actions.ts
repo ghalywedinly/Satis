@@ -28,6 +28,8 @@ const inputSchema = z.object({
     .record(z.string().regex(/^[a-z][a-z0-9_]{0,31}$/), z.string().max(120))
     .refine((c) => Object.keys(c).length <= 10)
     .optional(),
+  // Opened from a WhatsApp rating request: its token, to mark the request answered.
+  whatsappToken: z.string().regex(/^[A-Za-z0-9]{22}$/).optional(),
   // Honeypot: a hidden field people never fill in, but naive bots do.
   website: z.string().max(200),
 });
@@ -80,6 +82,13 @@ export async function submitSurveyResponse(input: z.input<typeof inputSchema>): 
   captureServerEvent("survey_completed", data.submissionId, { locale: data.locale, device_type: device });
   // Unhappy customer? Tell the team, after the customer's thank-you screen is on its way.
   if (typeof responseId === "string") after(() => sendNegativeAlert(responseId));
+  const token = data.whatsappToken;
+  if (token && typeof responseId === "string") {
+    after(async () => {
+      const { error: linkError } = await supabase.rpc("link_whatsapp_answer", { p_token: token, p_response_id: responseId });
+      if (linkError) reportError(linkError, { area: "whatsapp_answer" });
+    });
+  }
 
   // Offer to publish the comment on Satis Score when the business has its public page on.
   const { data: canPublish } = await supabase.rpc("can_publish_review", { p_submission_id: data.submissionId });

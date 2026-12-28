@@ -28,4 +28,5 @@ export type AnalyticsEvent =
   | "score_page_saved"
   | "review_published"
   | "review_replied"
-  | "widget_rule_saved";
+  | "widget_rule_saved"
+  | "whatsapp_request_sent";

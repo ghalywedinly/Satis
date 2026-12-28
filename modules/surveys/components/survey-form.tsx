@@ -32,7 +32,9 @@ export type SurveyLabels = Messages["publicSurvey"];
  * `context`: details about the customer that came with the link or the in-app widget (plan, version...).
  * `embedded`: shown inside a software company's app by the Satis widget, so it fits its frame.
  */
-type Mode = { kind: "live"; code: string; versionId: string; context?: Record<string, string>; embedded?: boolean } | { kind: "preview" };
+type Mode =
+  | { kind: "live"; code: string; versionId: string; context?: Record<string, string>; embedded?: boolean; whatsappToken?: string }
+  | { kind: "preview" };
 
 /**
  * The customer-facing survey (spec §14): mobile-first, one screen, no account.
@@ -122,6 +124,7 @@ export function SurveyForm({
         website: honeypot.current?.value ?? "",
         participantCode: code ?? undefined,
         context: mode.context,
+        whatsappToken: mode.whatsappToken,
       });
       if ("ok" in result) {
         setCoupon(result.coupon ?? null);

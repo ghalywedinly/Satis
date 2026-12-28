@@ -498,6 +498,55 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      whatsapp_requests: {
+        Row: {
+          id: string;
+          organization_id: string;
+          link_id: string;
+          token: string;
+          phone_hash: string;
+          phone_last4: string;
+          locale: Database["public"]["Enums"]["app_locale"];
+          order_ref: string | null;
+          status: Database["public"]["Enums"]["whatsapp_status"];
+          provider_message_id: string | null;
+          failure: string | null;
+          response_id: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+          answered_at: string | null;
+        };
+        Insert: {
+          organization_id: string;
+          link_id: string;
+          token: string;
+          phone_hash: string;
+          phone_last4: string;
+          locale: Database["public"]["Enums"]["app_locale"];
+          order_ref?: string | null;
+          status?: "sent" | "failed";
+          provider_message_id?: string | null;
+          failure?: string | null;
+        };
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_requests_link_id_organization_id_fkey";
+            columns: ["link_id", "organization_id"];
+            isOneToOne: false;
+            referencedRelation: "survey_links";
+            referencedColumns: ["id", "organization_id"];
+          },
+          {
+            foreignKeyName: "whatsapp_requests_response_id_organization_id_fkey";
+            columns: ["response_id", "organization_id"];
+            isOneToOne: true;
+            referencedRelation: "survey_responses";
+            referencedColumns: ["id", "organization_id"];
+          },
+        ];
+      };
       meeting_requests: {
         Row: {
           id: string;
@@ -712,6 +761,13 @@ export type Database = {
       };
       add_response_tag: { Args: { p_response_id: string; p_name: string }; Returns: string };
       issue_coupon: { Args: { p_response_id: string }; Returns: Json };
+      whatsapp_opted_out: { Args: { p_phone_hash: string }; Returns: boolean };
+      whatsapp_opt_out: { Args: { p_phone_hash: string }; Returns: undefined };
+      update_whatsapp_status: {
+        Args: { p_message_id: string; p_status: Database["public"]["Enums"]["whatsapp_status"]; p_failure?: string };
+        Returns: undefined;
+      };
+      link_whatsapp_answer: { Args: { p_token: string; p_response_id: string }; Returns: boolean };
       is_platform_admin: { Args: Record<string, never>; Returns: boolean };
       booked_meeting_slots: { Args: { p_from: string; p_to: string }; Returns: string[] };
       notification_recipients: {
@@ -784,6 +840,7 @@ export type Database = {
       coupon_offer_status: "active" | "paused" | "archived";
       product_line: "stores" | "online" | "software";
       widget_trigger: "button" | "time" | "event";
+      whatsapp_status: "sent" | "delivered" | "read" | "answered" | "failed";
       business_type: "restaurant" | "cafe" | "retail" | "clinic" | "beauty" | "hotel" | "gym" | "entertainment" | "other";
     };
     CompositeTypes: { [_ in never]: never };
@@ -794,6 +851,7 @@ export type OrgRole = Database["public"]["Enums"]["org_role"];
 export type BusinessType = Database["public"]["Enums"]["business_type"];
 export type ProductLine = Database["public"]["Enums"]["product_line"];
 export type WidgetTrigger = Database["public"]["Enums"]["widget_trigger"];
+export type WhatsAppStatus = Database["public"]["Enums"]["whatsapp_status"];
 export type SurveyStatus = Database["public"]["Enums"]["survey_status"];
 export type ResponseStatus = Database["public"]["Enums"]["response_status"];
 export type RatingSentiment = "positive" | "neutral" | "negative";
