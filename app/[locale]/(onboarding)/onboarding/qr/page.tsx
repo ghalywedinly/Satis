@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/onboardi
   return { title: t("qr.title") };
 }
 
-/** Onboarding step 6: the first location's QR code, ready to download or print. */
+/** Onboarding step 7: the first location's QR code, ready to download or print. */
 export default async function OnboardingQrPage({ params, searchParams }: PageProps<"/[locale]/onboarding/qr">) {
   const locale = await resolveLocale(params);
   const { membership } = await requireMembership(locale);
@@ -40,7 +40,7 @@ export default async function OnboardingQrPage({ params, searchParams }: PagePro
 
   return (
     <div className="flex flex-col gap-8">
-      <OnboardingProgress current={6} label={t("progress", { current: formatCount(locale, 6), total: formatCount(locale, ONBOARDING_STEPS) })} />
+      <OnboardingProgress current={7} label={t("progress", { current: formatCount(locale, 7), total: formatCount(locale, ONBOARDING_STEPS) })} />
       <div className="flex flex-col gap-2">
         <h1 className="text-[32px] leading-tight font-extrabold sm:text-4xl">{t("qr.title")}</h1>
         <p className="text-muted-foreground">{t("qr.body", { location: link.location?.name ?? "" })}</p>

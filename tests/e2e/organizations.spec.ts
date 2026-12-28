@@ -1,5 +1,6 @@
 import { expect, test, type Browser } from "@playwright/test";
 import {
+  chooseProduct,
   createBusiness,
   currentBusiness,
   formAlert,
@@ -25,10 +26,14 @@ async function newOwner(browser: Browser, label: string, localePrefix: "" | "/en
 test.describe("businesses and teams", () => {
   test("onboarding in Arabic validates each step and creates the business", async ({ page }) => {
     await signUpAndVerify(page, { email: uniqueEmail("onboard-ar"), name: "سارة", localePrefix: "" });
-    await expect(page.getByText("الخطوة 1 من 7")).toBeVisible();
+    await expect(page.getByText("الخطوة 1 من 8")).toBeVisible();
     await page.getByRole("button", { name: "ابدأ الإعداد" }).click();
 
     // Each step must be completed before moving on.
+    await page.getByRole("button", { name: "التالي" }).click();
+    await expect(page.getByText("اختر ما تريد قياسه.")).toBeVisible();
+    await page.getByText("المتاجر", { exact: true }).click();
+    await page.getByRole("button", { name: "التالي" }).click();
     await page.getByRole("button", { name: "التالي" }).click();
     await expect(page.getByText("هذا الحقل مطلوب.")).toBeVisible();
     await page.locator('input[name="name"]').fill("مقهى سارة");
@@ -37,18 +42,40 @@ test.describe("businesses and teams", () => {
     await expect(page.getByText("اختر نوع نشاطك.")).toBeVisible();
     await page.getByText("مقهى", { exact: true }).click();
     await page.getByRole("button", { name: "التالي" }).click();
-    await expect(page.getByText("الخطوة 4 من 7")).toBeVisible();
+    await expect(page.getByText("الخطوة 5 من 8")).toBeVisible();
 
     await page.locator('input[name="locationName"]').fill("الرياض - العليا");
     await page.locator('input[name="locationCity"]').fill("الرياض");
     await page.getByRole("button", { name: "أنشئ نشاطي التجاري" }).click();
 
     await expect(page).toHaveURL(/localhost:\d+\/onboarding\/survey$/);
-    await expect(page.getByText("الخطوة 5 من 7")).toBeVisible();
+    await expect(page.getByText("الخطوة 6 من 8")).toBeVisible();
     await page.getByRole("link", { name: "تخطَّ الآن" }).click();
     await expect(currentBusiness(page, "مقهى سارة")).toBeVisible();
     await page.getByRole("navigation").getByRole("link", { name: "الفروع", exact: true }).click();
     await expect(page.getByText("الرياض - العليا")).toBeVisible();
+  });
+
+  test("software companies choose their product at sign-up and end at install", async ({ page }) => {
+    await signUpAndVerify(page, { email: uniqueEmail("onboard-sw"), name: "Rana", localePrefix: "/en" });
+    await page.getByRole("button", { name: "Start setup" }).click();
+    await chooseProduct(page, "software");
+    await expect(page.getByRole("heading", { name: "What's your product called?" })).toBeVisible();
+    await page.locator('input[name="name"]').fill("Ledger App");
+    await page.getByRole("button", { name: "Next" }).click();
+    // No kind of venue: straight to the first touchpoint, suggested for them, with no city.
+    await expect(page.getByRole("heading", { name: "Where will customers answer first?" })).toBeVisible();
+    await expect(page.locator('input[name="locationName"]')).toHaveValue("Inside the app");
+    await expect(page.locator('input[name="locationCity"]')).toBeHidden();
+    await page.getByRole("button", { name: "Create my business" }).click();
+
+    await expect(page).toHaveURL(/\/en\/onboarding\/survey$/);
+    await expect(page.getByText("How likely are you to recommend", { exact: false })).toBeVisible();
+    await page.getByRole("button", { name: "Create and publish survey" }).click();
+    await expect(page).toHaveURL(/\/en\/onboarding\/done$/);
+    await expect(page.getByRole("heading", { name: "Now add Satis to your app" })).toBeVisible();
+    await page.getByRole("link", { name: "Set up in your app" }).click();
+    await expect(page).toHaveURL(/\/en\/install$/);
   });
 
   test("manage locations: add, edit, archive and restore", async ({ browser }) => {
@@ -176,7 +203,8 @@ test.describe("businesses and teams", () => {
     await page.getByRole("button", { name: /Current business/ }).click();
     await page.getByRole("menuitem", { name: "Create a new business" }).click();
     await expect(page).toHaveURL(/\/en\/onboarding\?new=1$/);
-    await expect(page.getByText("Step 2 of 7")).toBeVisible();
+    await expect(page.getByText("Step 2 of 8")).toBeVisible();
+    await chooseProduct(page);
     await page.locator('input[name="name"]').fill("Second Gym");
     await page.getByRole("button", { name: "Next" }).click();
     await page.getByText("Gym", { exact: true }).click();

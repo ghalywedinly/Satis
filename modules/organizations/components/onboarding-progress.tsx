@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
-export const ONBOARDING_STEPS = 7;
+export const ONBOARDING_STEPS = 8;
 
-/** "Step x of 7" with slice bars. `label` is the translated progress text. */
+/** "Step x of 8" with slice bars. `label` is the translated progress text. */
 export function OnboardingProgress({ current, label }: { current: number; label: string }) {
   return (
     <div className="flex flex-col gap-3">
