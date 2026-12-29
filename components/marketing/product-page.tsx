@@ -150,7 +150,7 @@ export function ProductMoments({ item, moments, visuals }: { item: ProductItem; 
         {moments.map((m, i) => (
           <li key={m.title} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div aria-hidden className={cn(i % 2 === 1 && "lg:order-last")}>
-              {visuals?.[i] ?? (item.art ? (
+              {visuals?.[i] ?? (item.art && item.momentArt !== false ? (
                 <div className="overflow-hidden rounded-[24px] border border-ink-100 bg-white">
                   <Image src={`/product/scenes/${item.slug}-${i + 1}.webp`} alt="" width={1200} height={900} sizes="(min-width: 1024px) 580px, 100vw" className="h-auto w-full" />
                 </div>
