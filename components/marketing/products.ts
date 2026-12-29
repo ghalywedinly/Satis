@@ -51,17 +51,17 @@ export type ProductItem = {
 /** Kinds of store, shown under Stores in the menu and on the Stores page. */
 export const STORE_TYPES: ProductItem[] = [
   { key: "restaurants", slug: "restaurants-cafes", Icon: UtensilsCrossed, tone: "bg-zest text-ink", art: true },
-  { key: "retail", slug: "retail", Icon: ShoppingBag, tone: "bg-ember text-ink" },
-  { key: "hotels", slug: "hotels-resorts", Icon: BedDouble, tone: "bg-mint text-ink" },
-  { key: "clinics", slug: "clinics", Icon: Stethoscope, tone: "bg-ultramarine text-white" },
-  { key: "carServices", slug: "car-services", Icon: Car, tone: "bg-zest text-ink" },
-  { key: "salons", slug: "salons-spas", Icon: Scissors, tone: "bg-ember text-ink" },
-  { key: "entertainment", slug: "entertainment-centres", Icon: FerrisWheel, tone: "bg-mint text-ink" },
+  { key: "retail", slug: "retail", Icon: ShoppingBag, tone: "bg-ember text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false },
+  { key: "hotels", slug: "hotels-resorts", Icon: BedDouble, tone: "bg-mint text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false },
+  { key: "clinics", slug: "clinics", Icon: Stethoscope, tone: "bg-ultramarine text-white", art: true, heroAr: true, heroMobile: true, momentArt: false },
+  { key: "carServices", slug: "car-services", Icon: Car, tone: "bg-zest text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false },
+  { key: "salons", slug: "salons-spas", Icon: Scissors, tone: "bg-ember text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false },
+  { key: "entertainment", slug: "entertainment-centres", Icon: FerrisWheel, tone: "bg-mint text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false, heroDark: true },
 ];
 
 /** The three product categories, in menu order. */
 export const CATEGORIES: (ProductItem & { children?: ProductItem[] })[] = [
-  { key: "stores", slug: "stores", Icon: Store, tone: "bg-zest text-ink", children: STORE_TYPES },
+  { key: "stores", slug: "stores", Icon: Store, tone: "bg-zest text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false, children: STORE_TYPES },
   { key: "ecommerce", slug: "ecommerce", Icon: ShoppingCart, tone: "bg-ember text-ink", art: true, heroAr: true, heroMobile: true, momentArt: false },
   { key: "software", slug: "software-apps", Icon: AppWindow, tone: "bg-ultramarine text-white", art: true, heroBody: "xl:max-w-[30ch]", heroDark: true, heroAr: true, heroMobile: true },
 ];
