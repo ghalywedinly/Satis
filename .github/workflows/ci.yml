@@ -80,6 +80,10 @@ jobs:
             echo "AI_PROVIDER=fake"
             # Emails sent by the app (team invitations) go to a local outbox the tests read.
             echo "EMAIL_OUTBOX_DIR=$RUNNER_TEMP/outbox"
+            # WhatsApp messages go to the same outbox (outbox/whatsapp) instead of Meta.
+            echo "WHATSAPP_PROVIDER=fake"
+            # A pretend Salla store for tests/e2e/salla.spec.ts.
+            echo "SALLA_PROVIDER=fake"
             # The local stack sends auth emails itself (Mailpit); this only lets the hook endpoint's own tests run.
             echo "AUTH_EMAIL_HOOK_SECRET=v1,whsec_$(openssl rand -base64 32)"
           } > .env.local

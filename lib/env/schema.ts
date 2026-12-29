@@ -36,6 +36,34 @@ export const serverEnvSchema = z.object({
   /** Where "Book a meeting" requests are sent. Without it, bookings are only stored. */
   BOOKING_NOTIFY_EMAIL: optional(z.email()),
   EMAIL_OUTBOX_DIR: optional(z.string()),
+  /**
+   * WhatsApp feedback requests, sent from Satis's WhatsApp Business number through Meta's Cloud
+   * API ("meta"). "fake" writes messages to EMAIL_OUTBOX_DIR/whatsapp instead: development only.
+   * Leave empty to keep WhatsApp sending off. See docs/runbooks/whatsapp.md.
+   */
+  WHATSAPP_PROVIDER: optional(z.enum(["meta", "fake"])),
+  WHATSAPP_PHONE_NUMBER_ID: optional(z.string().regex(/^\d{5,30}$/)),
+  WHATSAPP_ACCESS_TOKEN: optional(z.string().min(20)),
+  /** Meta app secret: checks that webhook calls really come from Meta. */
+  WHATSAPP_APP_SECRET: optional(z.string().min(16)),
+  /** Any long random string, also entered in Meta's webhook settings. */
+  WHATSAPP_VERIFY_TOKEN: optional(z.string().min(16)),
+  /** Name of the approved message template (default satis_feedback_request). */
+  WHATSAPP_TEMPLATE: optional(z.string().regex(/^[a-z0-9_]{1,512}$/)),
+  /** Salt for hashing customers' phone numbers. Never change it once set: opt-outs depend on it. */
+  WHATSAPP_PHONE_SALT: optional(z.string().min(16)),
+  /**
+   * Salla app (Online businesses connect their store). "salla" uses the real Salla APIs; "fake" is a
+   * pretend store for development and CI. Leave empty to hide the Salla connection.
+   * See docs/runbooks/salla.md.
+   */
+  SALLA_PROVIDER: optional(z.enum(["salla", "fake"])),
+  SALLA_CLIENT_ID: optional(z.string().min(8)),
+  SALLA_CLIENT_SECRET: optional(z.string().min(8)),
+  /** Webhook secret from the Salla Partners portal: checks X-Salla-Signature. */
+  SALLA_WEBHOOK_SECRET: optional(z.string().min(8)),
+  /** 32 random bytes, base64: encrypts the stores' Salla keys before they're stored. */
+  SALLA_TOKEN_KEY: optional(z.string().min(40)),
   /** Development only: turns off rate limiting for automated tests. Rejected in staging/production. */
   RATE_LIMIT_DISABLED: z.preprocess((v) => v === "true", z.boolean()).default(false),
 });

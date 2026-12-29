@@ -1,0 +1,66 @@
+# Salla stores
+
+Online businesses on Salla connect their store once. After that, every order Salla marks
+**delivered** or **completed** gets a WhatsApp rating request on its own, a chosen number of days
+later (sent through the WhatsApp setup in `docs/runbooks/whatsapp.md`).
+
+## How it works
+
+1. **Connect.** On the WhatsApp page, a manager clicks *Connect Salla store*
+   (`/api/salla/connect`), approves Satis on Salla, and comes back to
+   `/api/salla/callback`. A random state in a short-lived cookie ties the return to the
+   business that started it. Installing Satis from the Salla App Store also lands on the callback;
+   the manager then confirms *Link store* on the WhatsApp page (a signed, one-hour claim).
+2. **Keys.** Salla's access and refresh keys are encrypted with `SALLA_TOKEN_KEY` (AES-256-GCM)
+   and stored in `private.salla_tokens`, reachable only by the server
+   (`salla_save_tokens`, `salla_tokens_for`, `salla_delete_tokens`).
+3. **Settings.** The manager picks the survey, the delay (same day to 7 days) and the language,
+   and turns on automatic messages, confirming the store's customers agreed to order messages
+   (who and when is recorded on `salla_connections`).
+4. **Orders.** Salla calls `/api/hooks/salla` (signed: `X-Salla-Signature`, HMAC-SHA256 of the
+   body with the webhook secret). Delivered and completed orders join `salla_orders` with a send
+   time, moved into 10:00–21:00 Riyadh time. **The customer's number is not stored.**
+5. **Sending.** The daily job (`/api/cron/salla-send`, 13:00 UTC) and each incoming Salla event
+   send what's due: Satis reads the order from Salla again (skipping it if it was cancelled or
+   returned since), sends, and records the request like a manual one (`source = 'salla'`).
+   The usual rules apply: opt-outs, one request per customer per day, 300 per business per day.
+6. **Uninstall.** When the store removes the app on Salla (`app.uninstalled`), or a manager clicks
+   *Disconnect*, the connection and the keys are deleted. Orders still waiting aren't sent.
+
+## Setting up the Satis app on Salla (once)
+
+1. In the Salla Partners portal, create a **public app** named Satis, with **Custom mode**
+   authorization.
+2. **Permissions (scopes):** orders, read only. Add `offline_access` to get refresh keys.
+3. **Callback URL:** `https://satis-app.com/api/salla/callback`.
+4. **Webhooks:** URL `https://satis-app.com/api/hooks/salla`, security strategy **Signature**.
+   Subscribe to `order.status.updated`, `order.updated` and `app.uninstalled`.
+5. Save in Vercel (Production), never in the repository or in chat:
+
+   | Variable | Value |
+   | --- | --- |
+   | `SALLA_PROVIDER` | `salla` |
+   | `SALLA_CLIENT_ID` | App's client ID |
+   | `SALLA_CLIENT_SECRET` | App's client secret |
+   | `SALLA_WEBHOOK_SECRET` | App's webhook secret |
+   | `SALLA_TOKEN_KEY` | `openssl rand -base64 32`. **Never change it**: stored keys depend on it |
+
+   With `SALLA_PROVIDER=salla` the app refuses to start if any of them is missing. Until they are
+   set, the Salla card says connecting isn't turned on yet.
+6. Test with a Salla demo store: connect it, turn messages on with *The day it's delivered*,
+   mark a test order delivered in Salla, and check the request appears on the WhatsApp page.
+7. Submit the app for the Salla App Store review.
+
+## Checks before going live
+
+The Salla payloads here follow Salla's starter kits and SDKs (order `status.slug`,
+`customer.mobile` + `mobile_code`, `reference_id`). On the first real test, look at a delivered
+order event in the Salla Partners webhook log and confirm those fields are where
+`lib/salla/webhook.ts` reads them.
+
+## Development and tests
+
+`SALLA_PROVIDER=fake` (development only) pretends to be Salla: *Connect* returns straight away
+with a new pretend store, the webhook secret is `development-only-salla-secret`, order N belongs
+to a customer whose number ends in N, and sending hours are ignored.
+`tests/e2e/salla.spec.ts` uses it in CI.

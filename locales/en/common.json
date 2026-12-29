@@ -28,7 +28,8 @@
       "setup": "Setup"
     },
     "score": "Satis Score",
-    "install": "Install"
+    "install": "Install",
+    "whatsapp": "WhatsApp"
   },
   "actions": {
     "logIn": "Log in",

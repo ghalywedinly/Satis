@@ -1,0 +1,48 @@
+{
+  "title": "Salla store",
+  "body": "Connect your Salla store and every delivered order gets a WhatsApp rating request on its own, a set number of days later.",
+  "notConfigured": "Connecting Salla stores isn't turned on yet. The Satis team turns it on for your account.",
+  "steps": "You'll sign in to Salla and approve Satis. Satis only reads orders, to know when one is delivered and where to send the message.",
+  "connect": "Connect Salla store",
+  "readOnly": "Managers and above can connect the store and change these settings.",
+  "store": "Store",
+  "status": "Automatic messages",
+  "on": "On",
+  "off": "Off",
+  "waiting": "Orders waiting",
+  "lastEvent": "Last update from Salla: {date}",
+  "noEvents": "No orders from Salla yet. They appear here once an order is delivered.",
+  "result": {
+    "connected": "Your Salla store is connected. Pick a survey and turn on automatic messages.",
+    "taken": "This Salla store is already connected to another Satis business. Disconnect it there first.",
+    "cancelled": "Connecting was cancelled on Salla.",
+    "error": "Salla couldn't be connected. Try again.",
+    "forbidden": "Only managers of an online business can connect a Salla store."
+  },
+  "claim": {
+    "body": "You installed Satis on the Salla store “{store}”. Link it to this business?",
+    "button": "Link store"
+  },
+  "settings": {
+    "survey": "Survey in the message",
+    "pickSurvey": "Pick a survey",
+    "delay": "When to send",
+    "sameDay": "The day it's delivered",
+    "daysAfter": "{days} days after delivery",
+    "delayHint": "Messages go out between 10:00 and 21:00, Riyadh time.",
+    "language": "Message language",
+    "autoSend": "Send rating requests automatically for delivered orders",
+    "consent": "My store's customers agreed to get order messages on WhatsApp",
+    "save": "Save settings",
+    "saved": "Saved.",
+    "oneDay": "1 day after delivery",
+    "twoDays": "2 days after delivery"
+  },
+  "disconnect": {
+    "button": "Disconnect",
+    "title": "Disconnect {store}?",
+    "body": "Satis stops getting orders and deletes its access to the store. Orders still waiting won't get a message. To remove Satis completely, also remove the app from your Salla dashboard.",
+    "confirm": "Disconnect",
+    "cancel": "Keep it"
+  }
+}

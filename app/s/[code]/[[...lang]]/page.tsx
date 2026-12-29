@@ -7,7 +7,8 @@ import { normalizeParticipantCode } from "@/modules/surveys/definition";
 import { getPublicSurvey, resolveSurveyLocale } from "@/modules/surveys/public-data";
 
 /** Query keys that mean something to Satis itself, never stored as customer details. */
-const RESERVED = new Set(["p", "embed"]);
+const RESERVED = new Set(["p", "embed", "w"]);
+const WHATSAPP_TOKEN = /^[A-Za-z0-9]{22}$/;
 const DETAIL_KEY = /^[a-z][a-z0-9_]{0,31}$/;
 // Details are IDs and attributes, never personal data (the database drops these too).
 const PERSONAL_KEY = /(^|_)(email|e_mail|mail|name|phone|mobile|tel)(_|$)/;
@@ -43,6 +44,8 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
   // Opened by the in-app widget: fit its frame and tell it when the customer is done.
   const embedded = query.embed === "1";
   const context = customerDetails(query);
+  // Opened from a WhatsApp rating request (?w=...): ties the answer to that message.
+  const whatsappToken = typeof query.w === "string" && WHATSAPP_TOKEN.test(query.w) ? query.w : undefined;
   const survey = await getPublicSurvey(code);
   const locale = resolveSurveyLocale(survey, lang);
   const labels = (await loadMessages(locale ?? "ar")).publicSurvey;
@@ -72,10 +75,15 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
   const other = definition.locales.find((l) => l !== locale);
   const participant = typeof p === "string" ? (normalizeParticipantCode(p) ?? "") : "";
   // Switching language keeps the participant code, the embedded mode and the customer details.
-  const keep = new URLSearchParams({ ...(participant ? { p: participant } : {}), ...(embedded ? { embed: "1" } : {}), ...context });
+  const keep = new URLSearchParams({
+    ...(participant ? { p: participant } : {}),
+    ...(embedded ? { embed: "1" } : {}),
+    ...(whatsappToken ? { w: whatsappToken } : {}),
+    ...context,
+  });
   const suffix = keep.size > 0 ? `?${keep}` : "";
   const otherLanguageHref = other ? (other === definition.defaultLocale ? `/s/${code}` : `/s/${code}/${other}`) + suffix : undefined;
-  captureServerEvent("survey_started", `link:${survey.linkId}`, { locale, embedded });
+  captureServerEvent("survey_started", `link:${survey.linkId}`, { locale, embedded, whatsapp: Boolean(whatsappToken) });
 
   return (
     <main>
@@ -85,7 +93,7 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
         organizationName={survey.organizationName}
         locationName={survey.locationName}
         labels={labels}
-        mode={{ kind: "live", code, versionId: survey.versionId, context, embedded }}
+        mode={{ kind: "live", code, versionId: survey.versionId, context, embedded, whatsappToken }}
         otherLanguageHref={otherLanguageHref}
         study={survey.study}
         initialParticipantCode={participant}

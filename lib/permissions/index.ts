@@ -17,6 +17,8 @@ const MINIMUM_ROLE = {
   "feedback.triage": "staff",
   "coupons.manage": "manager",
   "coupons.redeem": "staff",
+  // Cashiers send the WhatsApp rating request after the bill.
+  "whatsapp.send": "staff",
 } as const satisfies Record<string, OrgRole>;
 
 export type Permission = keyof typeof MINIMUM_ROLE;

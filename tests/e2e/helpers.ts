@@ -166,3 +166,14 @@ export async function makePlatformAdmin(email: string) {
   const { error: insertError } = await admin.from("platform_admins").insert({ user_id: user.id });
   if (insertError) throw insertError;
 }
+
+/** The pretend Salla store a business connected (SALLA_PROVIDER=fake), read as the server would. */
+export async function connectedSallaStore(organizationName: string): Promise<number> {
+  const { createClient } = await import("@supabase/supabase-js");
+  const admin = createClient(await localEnv("NEXT_PUBLIC_SUPABASE_URL"), await localEnv("SUPABASE_SECRET_KEY"), { auth: { persistSession: false } });
+  const { data: org, error } = await admin.from("organizations").select("id").eq("name", organizationName).order("created_at", { ascending: false }).limit(1).single();
+  if (error) throw error;
+  const { data, error: connectionError } = await admin.from("salla_connections").select("merchant_id").eq("organization_id", org.id).single();
+  if (connectionError) throw connectionError;
+  return Number(data.merchant_id);
+}

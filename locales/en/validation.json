@@ -17,5 +17,7 @@
   "website": "Enter a web address like example.com",
   "detailKey": "Use lowercase letters, digits and _ (like plan).",
   "personalDetail": "Rules can't use names, emails or phone numbers.",
-  "eventName": "Use lowercase letters, digits and _ (like exported_report)."
+  "eventName": "Use lowercase letters, digits and _ (like exported_report).",
+  "consentRequired": "Confirm the customer agreed to get this message.",
+  "consentOrders": "Confirm your customers agreed to get order messages."
 }

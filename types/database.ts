@@ -498,6 +498,109 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      whatsapp_requests: {
+        Row: {
+          id: string;
+          organization_id: string;
+          link_id: string;
+          token: string;
+          phone_hash: string;
+          phone_last4: string;
+          locale: Database["public"]["Enums"]["app_locale"];
+          order_ref: string | null;
+          status: Database["public"]["Enums"]["whatsapp_status"];
+          source: "manual" | "salla";
+          provider_message_id: string | null;
+          failure: string | null;
+          response_id: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+          answered_at: string | null;
+        };
+        Insert: {
+          organization_id: string;
+          link_id: string;
+          token: string;
+          phone_hash: string;
+          phone_last4: string;
+          locale: Database["public"]["Enums"]["app_locale"];
+          order_ref?: string | null;
+          status?: "sent" | "failed";
+          source?: "manual" | "salla";
+          provider_message_id?: string | null;
+          failure?: string | null;
+        };
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_requests_link_id_organization_id_fkey";
+            columns: ["link_id", "organization_id"];
+            isOneToOne: false;
+            referencedRelation: "survey_links";
+            referencedColumns: ["id", "organization_id"];
+          },
+          {
+            foreignKeyName: "whatsapp_requests_response_id_organization_id_fkey";
+            columns: ["response_id", "organization_id"];
+            isOneToOne: true;
+            referencedRelation: "survey_responses";
+            referencedColumns: ["id", "organization_id"];
+          },
+        ];
+      };
+      salla_connections: {
+        Row: {
+          id: string;
+          organization_id: string;
+          merchant_id: number;
+          store_name: string;
+          link_id: string | null;
+          delay_days: number;
+          locale: Database["public"]["Enums"]["app_locale"];
+          auto_send: boolean;
+          consent_confirmed_by: string | null;
+          consent_confirmed_at: string | null;
+          last_event_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: { organization_id: string; merchant_id: number; store_name: string; locale?: Database["public"]["Enums"]["app_locale"] };
+        Update: {
+          link_id?: string | null;
+          delay_days?: number;
+          locale?: Database["public"]["Enums"]["app_locale"];
+          auto_send?: boolean;
+          store_name?: string;
+          organization_id?: string;
+          last_event_at?: string | null;
+        };
+        Relationships: [];
+      };
+      salla_orders: {
+        Row: {
+          id: string;
+          organization_id: string;
+          salla_order_id: number;
+          reference: string | null;
+          status: Database["public"]["Enums"]["salla_order_status"];
+          send_after: string;
+          skip_reason: string | null;
+          request_id: string | null;
+          attempts: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: { organization_id: string; salla_order_id: number; reference?: string | null; send_after: string };
+        Update: {
+          status?: Database["public"]["Enums"]["salla_order_status"];
+          skip_reason?: string | null;
+          request_id?: string | null;
+          attempts?: number;
+          send_after?: string;
+        };
+        Relationships: [];
+      };
       meeting_requests: {
         Row: {
           id: string;
@@ -712,6 +815,19 @@ export type Database = {
       };
       add_response_tag: { Args: { p_response_id: string; p_name: string }; Returns: string };
       issue_coupon: { Args: { p_response_id: string }; Returns: Json };
+      whatsapp_opted_out: { Args: { p_phone_hash: string }; Returns: boolean };
+      whatsapp_opt_out: { Args: { p_phone_hash: string }; Returns: undefined };
+      update_whatsapp_status: {
+        Args: { p_message_id: string; p_status: Database["public"]["Enums"]["whatsapp_status"]; p_failure?: string };
+        Returns: undefined;
+      };
+      link_whatsapp_answer: { Args: { p_token: string; p_response_id: string }; Returns: boolean };
+      salla_save_tokens: {
+        Args: { p_merchant_id: number; p_access_token: string; p_refresh_token: string | null; p_expires_at: string | null };
+        Returns: undefined;
+      };
+      salla_tokens_for: { Args: { p_merchant_id: number }; Returns: { access_token: string; refresh_token: string | null; expires_at: string | null }[] };
+      salla_delete_tokens: { Args: { p_merchant_id: number }; Returns: undefined };
       is_platform_admin: { Args: Record<string, never>; Returns: boolean };
       booked_meeting_slots: { Args: { p_from: string; p_to: string }; Returns: string[] };
       notification_recipients: {
@@ -784,6 +900,8 @@ export type Database = {
       coupon_offer_status: "active" | "paused" | "archived";
       product_line: "stores" | "online" | "software";
       widget_trigger: "button" | "time" | "event";
+      whatsapp_status: "sent" | "delivered" | "read" | "answered" | "failed";
+      salla_order_status: "waiting" | "sent" | "skipped" | "failed";
       business_type: "restaurant" | "cafe" | "retail" | "clinic" | "beauty" | "hotel" | "gym" | "entertainment" | "other";
     };
     CompositeTypes: { [_ in never]: never };
@@ -794,6 +912,8 @@ export type OrgRole = Database["public"]["Enums"]["org_role"];
 export type BusinessType = Database["public"]["Enums"]["business_type"];
 export type ProductLine = Database["public"]["Enums"]["product_line"];
 export type WidgetTrigger = Database["public"]["Enums"]["widget_trigger"];
+export type WhatsAppStatus = Database["public"]["Enums"]["whatsapp_status"];
+export type SallaOrderStatus = Database["public"]["Enums"]["salla_order_status"];
 export type SurveyStatus = Database["public"]["Enums"]["survey_status"];
 export type ResponseStatus = Database["public"]["Enums"]["response_status"];
 export type RatingSentiment = "positive" | "neutral" | "negative";

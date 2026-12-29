@@ -1,0 +1,58 @@
+{
+  "metaTitle": "WhatsApp requests",
+  "title": "WhatsApp requests",
+  "subtitle": "Send customers a WhatsApp message after their visit or order, with a button to rate it. Answers arrive in your inbox like any other.",
+  "subtitleOnline": "Send customers a WhatsApp message after their order, with a button to rate it. Answers arrive in your inbox like any other.",
+  "notConfigured": {
+    "title": "WhatsApp sending isn't on yet",
+    "body": "The Satis team turns it on for your account. You can look around in the meantime."
+  },
+  "readOnly": "You can see requests. Staff and above can send them.",
+  "stats": {
+    "title": "Last 30 days",
+    "sent": "Sent",
+    "answered": "Answered",
+    "rate": "Answer rate",
+    "none": "No requests yet"
+  },
+  "send": {
+    "title": "Send a rating request",
+    "body": "The customer gets one message from Satis's WhatsApp number, in your business's name.",
+    "place": "Survey",
+    "placeOption": "{location}, {survey}",
+    "noPlaces": "Publish a survey first, then come back to send it on WhatsApp.",
+    "phone": "Customer's mobile number",
+    "phoneHint": "Like 05X XXX XXXX. The number is used to send, then deleted: Satis keeps only its last 4 digits.",
+    "language": "Message language",
+    "orderRef": "Bill or order number (optional)",
+    "orderRefHint": "Helps you find the visit later.",
+    "consent": "The customer agreed to get this message",
+    "submit": "Send on WhatsApp",
+    "sent": "Sent. You'll see when it's delivered and answered."
+  },
+  "preview": {
+    "title": "What the customer sees",
+    "greeting": "Thanks for visiting {business}. How was it? Your rating takes 30 seconds.",
+    "greetingOnline": "Thanks for your order from {business}. How was it? Your rating takes 30 seconds.",
+    "button": "Rate now",
+    "stop": "Reply STOP to stop these messages."
+  },
+  "recent": {
+    "title": "Recent requests",
+    "empty": "Requests you send show up here, with their status.",
+    "number": "Number",
+    "survey": "Survey",
+    "order": "Order",
+    "status": "Status",
+    "sentAt": "Sent",
+    "ending": "Ending in",
+    "fromSalla": "Salla"
+  },
+  "status": {
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "answered": "Answered",
+    "failed": "Not delivered"
+  }
+}
