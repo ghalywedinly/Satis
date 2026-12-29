@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { MessageCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { FormAlert } from "@/components/forms/form-alert";
@@ -21,9 +21,16 @@ export function SendForm({ options, disabled }: { options: SendOption[]; disable
   const tv = useTranslations("validation");
   const te = useTranslations("errors");
   const locale = useLocale() as Locale;
-  const [state, action] = useActionState(sendWhatsAppRequest.bind(null, locale), idle);
+  const [state, action, pending] = useActionState(sendWhatsAppRequest.bind(null, locale), idle);
   const [language, setLanguage] = useState<Locale>((state.values?.locale as Locale) ?? locale);
   const form = useRef<HTMLFormElement>(null);
+  const [, startTransition] = useTransition();
+  // Submitted by hand so a failed send keeps what was typed (form actions reset the form).
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => action(data));
+  };
   // After a successful send the number, order and consent are cleared for the next customer.
   useEffect(() => {
     if (state.status === "success") form.current?.reset();
@@ -32,7 +39,7 @@ export function SendForm({ options, disabled }: { options: SendOption[]; disable
   if (options.length === 0) return <p className="text-muted-foreground">{t("noPlaces")}</p>;
 
   return (
-    <form ref={form} action={action} noValidate className="flex flex-col gap-5">
+    <form ref={form} onSubmit={submit} noValidate className="flex flex-col gap-5">
       {state.formError && <FormAlert tone="error">{te(state.formError)}</FormAlert>}
       {state.status === "success" && <FormAlert tone="success">{t("sent")}</FormAlert>}
 
@@ -93,7 +100,7 @@ export function SendForm({ options, disabled }: { options: SendOption[]; disable
         {state.fieldErrors?.consent && <p className="text-xs font-medium text-ember-700">{tv(state.fieldErrors.consent)}</p>}
       </div>
 
-      <SubmitButton {...(disabled ? { disabled: true } : {})} className="self-start">
+      <SubmitButton pending={pending} {...(disabled ? { disabled: true } : {})} className="self-start">
         <MessageCircle aria-hidden strokeWidth={1.75} />
         {t("submit")}
       </SubmitButton>

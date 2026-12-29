@@ -29,4 +29,6 @@ export type AnalyticsEvent =
   | "review_published"
   | "review_replied"
   | "widget_rule_saved"
-  | "whatsapp_request_sent";
+  | "whatsapp_request_sent"
+  | "salla_connected"
+  | "salla_settings_saved";

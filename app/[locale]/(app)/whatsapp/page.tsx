@@ -11,6 +11,7 @@ import { can } from "@/lib/permissions";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { isWhatsAppConfigured } from "@/lib/whatsapp/provider";
+import { SallaCard } from "@/modules/salla/components/salla-card";
 import { SendForm } from "@/modules/whatsapp/components/send-form";
 import { whatsappStats } from "@/modules/whatsapp/queries";
 import type { WhatsAppStatus } from "@/types/database";
@@ -21,8 +22,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/whatsapp
   return { title: t("metaTitle") };
 }
 
-export default async function WhatsAppPage({ params }: PageProps<"/[locale]/whatsapp">) {
+export default async function WhatsAppPage({ params, searchParams }: PageProps<"/[locale]/whatsapp">) {
   const locale = await resolveLocale(params);
+  const query = await searchParams;
   const { membership } = await requireMembership(locale);
   const organization = membership.organization;
   if (!hasFeature(organization.product_line, "whatsapp")) notFound();
@@ -37,7 +39,7 @@ export default async function WhatsAppPage({ params }: PageProps<"/[locale]/what
     supabase.from("surveys").select("id, name, status").eq("organization_id", organization.id),
     supabase
       .from("whatsapp_requests")
-      .select("id, link_id, phone_last4, order_ref, status, created_at")
+      .select("id, link_id, phone_last4, order_ref, status, source, created_at")
       .eq("organization_id", organization.id)
       .order("created_at", { ascending: false })
       .limit(30),
@@ -91,6 +93,17 @@ export default async function WhatsAppPage({ params }: PageProps<"/[locale]/what
         </dl>
       </section>
 
+      {hasFeature(organization.product_line, "salla") && (
+        <SallaCard
+          locale={locale}
+          organizationId={organization.id}
+          canManage={can(membership.role, "surveys.manage")}
+          options={options}
+          result={typeof query.salla === "string" ? query.salla : undefined}
+          claim={typeof query.claim === "string" ? query.claim : undefined}
+        />
+      )}
+
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="gap-5 px-6">
           <div className="flex flex-col gap-1">
@@ -135,6 +148,12 @@ export default async function WhatsAppPage({ params }: PageProps<"/[locale]/what
                 </span>
                 <span className="order-last min-w-0 basis-full truncate text-sm text-muted-foreground sm:order-none sm:flex-1 sm:basis-auto">
                   <bdi>{linkLabel.get(r.link_id)}</bdi>
+                  {r.source === "salla" && (
+                    <>
+                      {" · "}
+                      {t("recent.fromSalla")}
+                    </>
+                  )}
                   {r.order_ref && (
                     <>
                       {" · "}

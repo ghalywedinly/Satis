@@ -45,7 +45,8 @@
     "order": "Order",
     "status": "Status",
     "sentAt": "Sent",
-    "ending": "Ending in"
+    "ending": "Ending in",
+    "fromSalla": "Salla"
   },
   "status": {
     "sent": "Sent",

@@ -39,5 +39,6 @@
   "whatsappNotConfigured": "WhatsApp sending isn't set up yet.",
   "whatsappOptedOut": "This customer asked not to get WhatsApp messages from Satis.",
   "whatsappRecent": "This customer already got a request in the last 24 hours.",
-  "whatsappSendFailed": "WhatsApp couldn't deliver the message. Check the number and try again."
+  "whatsappSendFailed": "WhatsApp couldn't deliver the message. Check the number and try again.",
+  "sallaTaken": "This Salla store is already connected to another Satis business. Disconnect it there first."
 }

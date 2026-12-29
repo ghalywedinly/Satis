@@ -45,7 +45,8 @@
     "order": "الطلب",
     "status": "الحالة",
     "sentAt": "وقت الإرسال",
-    "ending": "ينتهي بـ"
+    "ending": "ينتهي بـ",
+    "fromSalla": "سلة"
   },
   "status": {
     "sent": "أُرسلت",

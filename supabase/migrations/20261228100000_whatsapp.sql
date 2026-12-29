@@ -27,6 +27,8 @@ create table public.whatsapp_requests (
   -- The bill or order number, if the team adds one, to find the visit later.
   order_ref text check (char_length(order_ref) between 1 and 60),
   status public.whatsapp_status not null default 'sent',
+  -- Typed in by a team member, or sent automatically for an online store's order (Salla).
+  source text not null default 'manual' check (source in ('manual', 'salla')),
   provider_message_id text unique check (char_length(provider_message_id) <= 200),
   failure text check (char_length(failure) <= 200),
   response_id uuid unique,
@@ -56,14 +58,17 @@ with check (
   (select private.has_role(organization_id, 'staff'))
   and created_by = (select auth.uid())
   and status in ('sent', 'failed')
+  and source = 'manual'
   and response_id is null
   and answered_at is null
   -- Software businesses collect inside their app, not on WhatsApp.
   and exists (select 1 from public.organizations o where o.id = organization_id and o.product_line <> 'software')
 );
 grant select on public.whatsapp_requests to authenticated;
-grant insert (organization_id, link_id, token, phone_hash, phone_last4, locale, order_ref, status, provider_message_id, failure)
+grant insert (organization_id, link_id, token, phone_hash, phone_last4, locale, order_ref, status, source, provider_message_id, failure)
   on public.whatsapp_requests to authenticated;
+-- Automatic sends (online store orders) are recorded by the server.
+grant select, insert on public.whatsapp_requests to service_role;
 
 -- Customers who replied STOP. Global: they're opted out of the Satis number, for every business.
 create table private.whatsapp_opt_outs (

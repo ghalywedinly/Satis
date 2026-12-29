@@ -1,5 +1,5 @@
 begin;
-select plan(21);
+select plan(22);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', 'owner@example.com'),
@@ -57,8 +57,8 @@ grant select on ids to authenticated, service_role;
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-00000000000a');
 select lives_ok(
-  $$insert into public.whatsapp_requests (organization_id, link_id, token, phone_hash, phone_last4, locale, order_ref, provider_message_id)
-    select org, link, 'Token00000000000000001', phone, '4567', 'ar', 'B-1042', 'wamid.1' from ids$$,
+  $$insert into public.whatsapp_requests (organization_id, link_id, token, phone_hash, phone_last4, locale, order_ref, source, provider_message_id)
+    select org, link, 'Token00000000000000001', phone, '4567', 'ar', 'B-1042', 'manual', 'wamid.1' from ids$$,
   'a team member records a WhatsApp request they sent'
 );
 select is((select created_by from public.whatsapp_requests where token = 'Token00000000000000001'), 'aaaaaaaa-0000-0000-0000-00000000000a'::uuid, 'the sender is recorded');
@@ -71,6 +71,11 @@ select throws_ok(
   $$insert into public.whatsapp_requests (organization_id, link_id, token, phone_hash, phone_last4, locale)
     select org, link, 'Token00000000000000003', '+966501234567', '4567', 'ar' from ids$$,
   '23514', null, 'phone numbers themselves are never stored, only their hash'
+);
+select throws_ok(
+  $$insert into public.whatsapp_requests (organization_id, link_id, token, phone_hash, phone_last4, locale, source)
+    select org, link, 'Token00000000000000009', phone, '4567', 'ar', 'salla' from ids$$,
+  '42501', null, 'automatic (Salla) requests are recorded only by the server'
 );
 select throws_ok(
   $$update public.whatsapp_requests set status = 'answered' where token = 'Token00000000000000001'$$,

@@ -4,6 +4,7 @@ import { serverEnv } from "@/lib/env/server";
 import { reportError } from "@/lib/observability/errors";
 import { analyzePending, generateWeeklySummaries } from "@/modules/ai/jobs";
 import { sendWeeklyReports } from "@/modules/notifications/weekly";
+import { sendDueSallaOrders } from "@/modules/salla/jobs";
 
 // AI calls can take a while; Vercel stops the function at this limit.
 export const maxDuration = 60;
@@ -19,6 +20,8 @@ const JOBS = {
     const reports = await sendWeeklyReports();
     return { analyze, summaries, reports };
   },
+  // Daily, mid-afternoon in Riyadh: WhatsApp rating requests for delivered Salla orders that are due.
+  "salla-send": () => sendDueSallaOrders({ limit: 300 }),
 } as const;
 
 /** Vercel Cron sends `Authorization: Bearer $CRON_SECRET`. Anything else is turned away. */

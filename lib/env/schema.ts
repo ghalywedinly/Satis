@@ -52,6 +52,18 @@ export const serverEnvSchema = z.object({
   WHATSAPP_TEMPLATE: optional(z.string().regex(/^[a-z0-9_]{1,512}$/)),
   /** Salt for hashing customers' phone numbers. Never change it once set: opt-outs depend on it. */
   WHATSAPP_PHONE_SALT: optional(z.string().min(16)),
+  /**
+   * Salla app (Online businesses connect their store). "salla" uses the real Salla APIs; "fake" is a
+   * pretend store for development and CI. Leave empty to hide the Salla connection.
+   * See docs/runbooks/salla.md.
+   */
+  SALLA_PROVIDER: optional(z.enum(["salla", "fake"])),
+  SALLA_CLIENT_ID: optional(z.string().min(8)),
+  SALLA_CLIENT_SECRET: optional(z.string().min(8)),
+  /** Webhook secret from the Salla Partners portal: checks X-Salla-Signature. */
+  SALLA_WEBHOOK_SECRET: optional(z.string().min(8)),
+  /** 32 random bytes, base64: encrypts the stores' Salla keys before they're stored. */
+  SALLA_TOKEN_KEY: optional(z.string().min(40)),
   /** Development only: turns off rate limiting for automated tests. Rejected in staging/production. */
   RATE_LIMIT_DISABLED: z.preprocess((v) => v === "true", z.boolean()).default(false),
 });
