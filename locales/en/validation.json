@@ -19,5 +19,6 @@
   "personalDetail": "Rules can't use names, emails or phone numbers.",
   "eventName": "Use lowercase letters, digits and _ (like exported_report).",
   "consentRequired": "Confirm the customer agreed to get this message.",
-  "consentOrders": "Confirm your customers agreed to get order messages."
+  "consentOrders": "Confirm your customers agreed to get order messages.",
+  "goalRange": "Enter a goal from 1 to 5, like 4.2."
 }

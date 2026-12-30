@@ -37,7 +37,7 @@ test.describe("surveys", () => {
 
     // The response reaches the business.
     await page.reload();
-    await expect(page.getByRole("tab", { name: /^الإجابات/ }).locator(".font-display")).toHaveText("1");
+    await expect(page.getByRole("region", { name: "تقييم ساتيس" })).toContainText("5.0");
     await c.context.close();
   });
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { QrReadyArt } from "@/components/brand/moments";
 import { resolveLocale } from "@/lib/i18n/server";
 import { getActiveMembership, requireMembership } from "@/lib/org/context";
 import { hasFeature } from "@/lib/org/products";
@@ -31,6 +32,7 @@ export default async function SurveySharePage({ params }: PageProps<"/[locale]/s
   const inApp = hasFeature(membership.organization.product_line, "inAppWidget");
   const t = await getTranslations({ locale, namespace: inApp ? "surveys.shareApp" : "surveys.share" });
   const canManage = can(membership.role, "surveys.manage");
+  const tReady = await getTranslations({ locale, namespace: "surveys.share.ready" });
 
   const supabase = await createSupabaseServerClient();
   const [{ data: links }, { data: locations }, { data: org }] = await Promise.all([
@@ -56,7 +58,18 @@ export default async function SurveySharePage({ params }: PageProps<"/[locale]/s
         <p className="text-muted-foreground">{t("notPublished")}</p>
       ) : (
         <>
-          <p className="max-w-2xl text-muted-foreground">{t("subtitle")}</p>
+          {!inApp && visible.length > 0 ? (
+            <section className="flex flex-col gap-4 rounded-card border border-border bg-white p-4 sm:flex-row sm:items-center sm:p-5">
+              <QrReadyArt className="w-full max-w-56 shrink-0 rounded-[14px] sm:w-48" />
+              <div className="flex max-w-xl flex-col gap-1.5">
+                <h2 className="font-sans text-lg font-semibold">{tReady("title")}</h2>
+                <p className="text-muted-foreground">{tReady("body")}</p>
+                <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+              </div>
+            </section>
+          ) : (
+            <p className="max-w-2xl text-muted-foreground">{t("subtitle")}</p>
+          )}
           {inApp && <InstallNotice connected={!!org?.widget_seen_at} />}
           <ul className="flex flex-col gap-4">
             {visible

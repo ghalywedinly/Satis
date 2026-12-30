@@ -33,15 +33,11 @@ export async function AiInsightsSection({
   /** Shown beside the card on wide screens (when customers get upset). */
   aside?: React.ReactNode;
 }) {
-  const [t, tThemes, insight, themes, pending] = await Promise.all([
+  const [t, tThemes, themes] = await Promise.all([
     getTranslations({ locale, namespace: "ai" }),
     getTranslations({ locale, namespace: "ai.themes" }),
-    getLatestInsight(organizationId),
     getThemeCounts(organizationId, filters, range),
-    countPendingComments(organizationId),
   ]);
-  const configured = isAIConfigured();
-  const text = insight?.interpretation[locale];
   const share = (count: number) => formatCount(locale, count);
   // Praise and complaints share one scale, so their bars compare honestly.
   const scale = Math.max(...themes.praise.map(([, n]) => n), ...themes.complaints.map(([, n]) => n), 1);
@@ -70,66 +66,80 @@ export async function AiInsightsSection({
           </div>
         )}
 
-        <div className="flex flex-col gap-3 rounded-tile bg-ink-50 p-4">
-          <h3 className="font-sans text-sm font-semibold">{t("insights.title")}</h3>
-          {insight && text ? (
-            <>
-              <p className="text-xs text-muted-foreground">
-                {t("insights.period", { from: formatDate(locale, insight.period_start, { day: "numeric", month: "short" }), to: formatDate(locale, new Date(new Date(insight.period_end).getTime() - 1), { day: "numeric", month: "short" }) })}
-                {" · "}
-                {t("insights.basedOn", { count: share(insight.observed.comments) })}
-              </p>
-              <p className="font-display text-lg leading-snug font-extrabold">{text.headline}</p>
-              <p className="text-sm leading-relaxed text-ink-700">{text.summary}</p>
-              {text.actions.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <h4 className="font-sans text-sm font-semibold">{t("insights.actions")}</h4>
-                  <ul className="flex flex-col gap-1.5">
-                    {text.actions.map((action) => (
-                      <li key={action} className="flex gap-2 text-sm">
-                        <span aria-hidden className="slice-sm mt-1.5 h-2 w-3 shrink-0 bg-zest" />
-                        {action}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {insight.evidence.length > 0 && (
-                <div className="flex flex-col gap-2 border-t border-ink-100 pt-3">
-                  <h4 className="font-sans text-sm font-semibold">{t("insights.evidence")}</h4>
-                  <ul className="flex flex-col gap-2">
-                    {insight.evidence.map((e) => (
-                      <li key={e.id}>
-                        <Link
-                          href={`/inbox/${e.id}`}
-                          className="flex gap-2 rounded-[12px] bg-white px-3 py-2 text-sm outline-none hover:bg-ink-100 focus-visible:shadow-focus"
-                          aria-label={`${t("insights.openComment")}: ${e.comment_text ?? ""}`}
-                        >
-                          <MessageSquareQuote aria-hidden strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                          <span dir="auto" className="line-clamp-2 text-start">
-                            {e.comment_text}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <p className="text-xs text-muted-foreground">{t("disclaimer")}</p>
-            </>
-          ) : (
-            <p className="text-sm text-muted-foreground">{configured ? t("insights.empty", { min: formatCount(locale, MIN_COMMENTS) }) : t("insights.notConfigured")}</p>
-          )}
-          {configured && canAnalyze && pending > 0 && (
-            <div className="flex flex-col gap-2 border-t border-ink-100 pt-3">
-              <p className="text-sm text-muted-foreground">{t("insights.pending", { count: share(pending) })}</p>
-              <AnalyzeNowButton />
-            </div>
-          )}
-        </div>
+        <WeeklySummary locale={locale} organizationId={organizationId} canAnalyze={canAnalyze} />
       </Card>
       {aside}
     </section>
+  );
+}
+
+/**
+ * This week's summary, clearly labelled as AI, with the comments it rests on, and a button to
+ * analyse waiting comments now. Used on both dashboards.
+ */
+export async function WeeklySummary({ locale, organizationId, canAnalyze }: { locale: Locale; organizationId: string; canAnalyze: boolean }) {
+  const [t, insight, pending] = await Promise.all([getTranslations({ locale, namespace: "ai" }), getLatestInsight(organizationId), countPendingComments(organizationId)]);
+  const configured = isAIConfigured();
+  const text = insight?.interpretation[locale];
+  const share = (count: number) => formatCount(locale, count);
+  return (
+    <div className="flex flex-col gap-3 rounded-tile bg-ink-50 p-4">
+      <h3 className="font-sans text-sm font-semibold">{t("insights.title")}</h3>
+      {insight && text ? (
+        <>
+          <p className="text-xs text-muted-foreground">
+            {t("insights.period", { from: formatDate(locale, insight.period_start, { day: "numeric", month: "short" }), to: formatDate(locale, new Date(new Date(insight.period_end).getTime() - 1), { day: "numeric", month: "short" }) })}
+            {" · "}
+            {t("insights.basedOn", { count: share(insight.observed.comments) })}
+          </p>
+          <p className="font-display text-lg leading-snug font-extrabold">{text.headline}</p>
+          <p className="text-sm leading-relaxed text-ink-700">{text.summary}</p>
+          {text.actions.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <h4 className="font-sans text-sm font-semibold">{t("insights.actions")}</h4>
+              <ul className="flex flex-col gap-1.5">
+                {text.actions.map((action) => (
+                  <li key={action} className="flex gap-2 text-sm">
+                    <span aria-hidden className="slice-sm mt-1.5 h-2 w-3 shrink-0 bg-zest" />
+                    {action}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {insight.evidence.length > 0 && (
+            <div className="flex flex-col gap-2 border-t border-ink-100 pt-3">
+              <h4 className="font-sans text-sm font-semibold">{t("insights.evidence")}</h4>
+              <ul className="flex flex-col gap-2">
+                {insight.evidence.map((e) => (
+                  <li key={e.id}>
+                    <Link
+                      href={`/inbox/${e.id}`}
+                      className="flex gap-2 rounded-[12px] bg-white px-3 py-2 text-sm outline-none hover:bg-ink-100 focus-visible:shadow-focus"
+                      aria-label={`${t("insights.openComment")}: ${e.comment_text ?? ""}`}
+                    >
+                      <MessageSquareQuote aria-hidden strokeWidth={1.75} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                      <span dir="auto" className="line-clamp-2 text-start">
+                        {e.comment_text}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <p className="text-xs text-muted-foreground">{t("disclaimer")}</p>
+        </>
+      ) : (
+        <p className="text-sm text-muted-foreground">{configured ? t("insights.empty", { min: formatCount(locale, MIN_COMMENTS) }) : t("insights.notConfigured")}</p>
+      )}
+      {configured && canAnalyze && pending > 0 && (
+        <div className="flex flex-col gap-2 border-t border-ink-100 pt-3">
+          <p className="text-sm text-muted-foreground">{t("insights.pending", { count: share(pending) })}</p>
+          <AnalyzeNowButton />
+        </div>
+      )}
+    </div>
   );
 }
 

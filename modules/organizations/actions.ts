@@ -15,7 +15,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createOrganizationSchema, updateOrganizationSchema } from "./schemas";
 
 export type CreateOrganizationField = "productLine" | "name" | "businessType" | "locationName" | "locationCity";
-export type UpdateOrganizationField = "name" | "businessType" | "defaultLocale";
+export type UpdateOrganizationField = "name" | "businessType" | "defaultLocale" | "scoreGoal";
 
 /**
  * Onboarding: creates the business (caller becomes owner) with its product and first location
@@ -82,6 +82,7 @@ export async function updateOrganization(
     name: text(formData, "name"),
     businessType: text(formData, "businessType"),
     defaultLocale: text(formData, "defaultLocale"),
+    scoreGoal: text(formData, "scoreGoal"),
   };
   const parsed = updateOrganizationSchema.safeParse(raw);
   if (!parsed.success) return { status: "error", fieldErrors: fieldErrorsFrom(parsed.error), values: raw };
@@ -89,7 +90,7 @@ export async function updateOrganization(
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("organizations")
-    .update({ name: parsed.data.name, business_type: parsed.data.businessType, default_locale: parsed.data.defaultLocale })
+    .update({ name: parsed.data.name, business_type: parsed.data.businessType, default_locale: parsed.data.defaultLocale, score_goal: parsed.data.scoreGoal })
     .eq("id", membership.organization.id)
     .select("id");
   // RLS silently filters rows the user may not update, so "no rows" means not allowed.

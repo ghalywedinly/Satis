@@ -55,7 +55,8 @@ export async function saveLocation(
   }
 
   refresh();
-  return { status: "success" };
+  // A new branch keeps its name, so the dialog can say it is ready.
+  return { status: "success", values: locationId ? undefined : raw };
 }
 
 export async function setLocationArchived(locale: Locale, locationId: string, archived: boolean): Promise<ErrorKey | null> {

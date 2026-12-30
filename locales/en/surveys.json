@@ -157,7 +157,11 @@
     "inactive": "Paused at this location",
     "toggle": "Collect feedback at {location}",
     "missingTitle": "Locations without a QR code",
-    "createMissing": "Create QR codes for new locations"
+    "createMissing": "Create QR codes for new locations",
+    "ready": {
+      "title": "Your QR codes are ready",
+      "body": "Print them for the counter, the tables and receipts. Each branch gets its own."
+    }
   },
   "print": {
     "metaTitle": "Print QR code",

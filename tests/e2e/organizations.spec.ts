@@ -86,6 +86,8 @@ test.describe("businesses and teams", () => {
     await page.getByRole("dialog").locator('input[name="name"]').fill("Riyadh - Olaya");
     await page.getByRole("dialog").locator('input[name="city"]').fill("Riyadh");
     await page.getByRole("dialog").getByRole("button", { name: "Add location" }).click();
+    await expect(page.getByRole("dialog")).toContainText("Riyadh - Olaya is ready");
+    await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
     await expect(page.getByRole("dialog")).toBeHidden();
     await expect(page.getByText("Riyadh - Olaya")).toBeVisible();
     const card = page.getByRole("article").filter({ hasText: "Riyadh - Olaya" });

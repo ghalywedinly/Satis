@@ -14,62 +14,63 @@ async function answer(browser: Browser, url: string, rating: number, nps: number
 }
 
 test.describe("analytics dashboard", () => {
-  test("scores, charts, locations and per-question results", async ({ page, browser }) => {
+  test("stores see their score, who is waiting, branches and per-question results", async ({ page, browser }) => {
     const url = await onboardWithSurvey(page, "", "مقهى الأرقام");
     await page.goto("/dashboard");
-    await expect(page.getByText("لا توجد إجابات في هذه الفترة", { exact: true })).toBeVisible();
+    await expect(page.getByText("أول تقييماتك على بُعد مسحة واحدة")).toBeVisible();
 
     await answer(browser, url, 5, 10);
     await answer(browser, url, 4, 8);
     await answer(browser, url, 2, 3);
     await page.reload();
 
-    // 3 responses; ratings 5, 4, 2: average 3.7, 2 of 3 rated 4–5; NPS 1 promoter − 1 detractor = 0.
-    await expect(page.getByRole("region", { name: "تقييم ساتيس" })).toContainText("3.7");
-    const metric = (label: RegExp) => page.getByRole("tab", { name: label }).locator(".font-display");
-    await expect(metric(/^الإجابات/)).toHaveText("3");
-    await expect(metric(/^الرضا/)).toHaveText("67%");
-    await expect(metric(/^صافي نقاط الترشيح/)).toHaveText("0");
+    // 3 responses; ratings 5, 4, 2: average 3.7, below the default 4.2 goal.
+    const score = page.getByRole("region", { name: "تقييم ساتيس" });
+    await expect(score).toContainText("3.7");
+    await expect(score).toContainText("الهدف 4.2");
+    await expect(page.getByText("تقييمات اليوم")).toBeVisible();
 
-    // The metric cards switch the chart.
-    await expect(page.getByRole("heading", { name: "الرضا يوميًا" })).toBeVisible();
-    await page.getByRole("tab", { name: /^الإجابات/ }).click();
-    await expect(page.getByRole("heading", { name: "الإجابات يوميًا" })).toBeVisible();
+    // The unhappy customer is waiting for follow-up.
+    const winBack = page.locator("main section").filter({ hasText: "استعد هؤلاء العملاء" });
+    await expect(winBack.getByRole("link", { name: "تابِع" })).toHaveCount(1);
 
-    await expect(page.getByRole("heading", { name: "متى يتضايق العملاء؟" })).toBeVisible();
+    // The branch row links to that branch only.
+    const branch = page.getByRole("link", { name: /جدة - التحلية/ }).first();
+    await expect(page.locator("main section").filter({ hasText: "الفروع" }).first()).toContainText("3.7");
+    await branch.click();
+    await expect(page).toHaveURL(/location=/);
+    await page.goto("/dashboard");
+
+    // Details stay one click away: NPS (1 promoter − 1 detractor = 0) and each question.
+    await page.getByText("صافي نقاط الترشيح", { exact: true }).click();
     await expect(page.getByRole("img", { name: "توزيع NPS" })).toBeVisible();
-    await expect(page.getByText("المروّجون (9–10)")).toBeVisible();
-    const location = page.getByRole("link", { name: /جدة - التحلية/ });
-    await expect(location).toContainText("3.7");
-    await expect(location).toContainText("67%");
-
-    // Pick the survey to see each question.
-    await expect(page.getByText("اختر استبيانًا من الأعلى لترى نتائج كل سؤال.")).toBeVisible();
     await page.getByLabel("الاستبيان").selectOption({ index: 1 });
     await expect(page).toHaveURL(/survey=/);
+    await page.getByText("النتائج حسب السؤال", { exact: true }).click();
     const questions = page.locator("main ol > li");
     await expect(questions.first()).toContainText("كيف كانت زيارتك اليوم؟");
     await expect(questions.first()).toContainText("المتوسط 3.7 من 5");
-    // Nobody wrote a comment.
-    await expect(questions.last()).toContainText("لا توجد إجابات في هذه الفترة.");
 
-    // Periods: today still counts everything; a custom range in the past is empty.
-    await page.getByRole("radio", { name: "اليوم" }).check({ force: true });
-    await expect(page).toHaveURL(/period=today/);
-    await expect(metric(/^الإجابات/)).toHaveText("3");
+    // Follow up opens the comment; only changing its status takes it off the list.
+    await winBack.getByRole("link", { name: "تابِع" }).click();
+    await expect(page).toHaveURL(/\/inbox\//);
+    await page.goto("/dashboard");
+    await expect(winBack.getByRole("link", { name: "تابِع" })).toHaveCount(1);
+
+    // A custom range in the past is empty.
     await page.getByRole("radio", { name: "فترة مخصصة" }).check({ force: true });
     await page.getByLabel("من", { exact: true }).fill("2026-01-01");
     await page.getByLabel("إلى", { exact: true }).fill("2026-01-31");
     await page.getByRole("button", { name: "طبّق" }).click();
     await expect(page).toHaveURL(/period=custom&from=2026-01-01&to=2026-01-31/);
-    await expect(page.getByText("لا توجد إجابات في هذه الفترة", { exact: true })).toBeVisible();
+    await expect(page.getByText("أول تقييماتك على بُعد مسحة واحدة")).toBeVisible();
   });
 
   test("the dashboard works in English", async ({ page }) => {
     await onboardWithSurvey(page, "/en", "Numbers Café");
     await page.goto("/en/dashboard?period=7&survey=not-a-uuid");
     await expect(page.getByRole("heading", { level: 1, name: /^Hello/ })).toBeVisible();
-    await expect(page.getByText("No responses in this period")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Share QR codes/ })).toBeVisible();
+    await expect(page.getByText("Your first ratings are one scan away")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Share QR codes/ }).first()).toBeVisible();
   });
 });
