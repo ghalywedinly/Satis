@@ -12,7 +12,7 @@ export const ACTIVE_ORG_COOKIE = "satis_org";
 
 export type Membership = {
   role: OrgRole;
-  organization: { id: string; name: string; business_type: BusinessType; product_line: ProductLine; default_locale: "ar" | "en" };
+  organization: { id: string; name: string; business_type: BusinessType; product_line: ProductLine; default_locale: "ar" | "en"; score_goal: number };
 };
 
 export const getMemberships = cache(async (): Promise<Membership[]> => {
@@ -21,7 +21,7 @@ export const getMemberships = cache(async (): Promise<Membership[]> => {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("organization_members")
-    .select("role, organization:organizations(id, name, business_type, product_line, default_locale)")
+    .select("role, organization:organizations(id, name, business_type, product_line, default_locale, score_goal)")
     .eq("user_id", user.id);
   return (data ?? [])
     .filter((m): m is Membership => m.organization !== null)

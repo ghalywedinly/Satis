@@ -72,5 +72,11 @@
     },
     "archivedHint": "They don't collect new feedback, and their past results are kept.",
     "archivedMeta": "Archived {date} · {count} past responses"
+  },
+  "added": {
+    "title": "{name} is ready",
+    "body": "The branch has its own QR code and its own results. Share it with the branch team.",
+    "action": "Get its QR codes",
+    "done": "Done"
   }
 }

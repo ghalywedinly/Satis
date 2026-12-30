@@ -330,3 +330,62 @@
   .reveal[data-armed]:not([data-shown]) { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
 }
+
+/* ───── Dashboard moments (components/brand/moments.tsx) ───── */
+.moment .mo-sh{filter:drop-shadow(5px 5px 0 #0B0D12)}
+ .moment .mo-sh2{filter:drop-shadow(5px 5px 0 #3C4658)}
+.moment *{transform-box:fill-box}
+@keyframes mo-m1f{0%,12%{opacity:0;transform:scale(.4)}22%,80%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1)}}
+.mo-m1f{transform-origin:center;animation:mo-m1f 5s var(--ease-standard) infinite}
+@keyframes mo-m1b{0%,100%{opacity:.15}50%{opacity:.55}}
+.mo-m1b{animation:mo-m1b 2.4s ease-in-out infinite}
+@keyframes mo-m1r{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.mo-m1r{animation:mo-m1r 2.4s ease-out infinite}
+@keyframes mo-m2b{0%{opacity:0;transform:translateX(-18px)}12%,88%{opacity:1;transform:none}100%{opacity:0}}
+.mo-m2b{animation:mo-m2b 6s var(--ease-standard) infinite both}
+@keyframes mo-m2c{0%,8%{transform:scale(0)}16%{transform:scale(1.2)}20%,100%{transform:scale(1)}}
+.mo-m2c{transform-origin:center;animation:mo-m2c 6s var(--ease-pop) infinite both}
+@keyframes mo-m2k{0%,10%{stroke-dashoffset:20}18%,100%{stroke-dashoffset:0}}
+.mo-m2k{stroke-dasharray:20;animation:mo-m2k 6s ease-out infinite both}
+@keyframes mo-m2s{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+.mo-m2s{animation:mo-m2s 2.4s ease-out infinite}
+@keyframes mo-m3g{0%{transform:scaleY(0)}12%,100%{transform:scaleY(1)}}
+.mo-m3g{transform-origin:50% 100%;animation:mo-m3g 6s var(--ease-pop) infinite both}
+@keyframes mo-m3p{0%,18%{opacity:0;transform:translateY(16px)}26%,100%{opacity:1;transform:none}}
+.mo-m3p{animation:mo-m3p 6s var(--ease-pop) infinite both}
+@keyframes mo-m3f{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.82) skewY(4deg)}}
+.mo-m3f{transform-origin:0 50%;animation:mo-m3f 1.1s ease-in-out infinite}
+@keyframes mo-m3c{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(240px) rotate(540deg)}}
+.mo-m3c{transform-origin:center;animation:mo-m3c 3s linear infinite}
+@keyframes mo-m4l{0%,10%{transform:translateX(0)}45%,60%{transform:translateX(130px)}95%,100%{transform:translateX(0)}}
+.mo-m4l{animation:mo-m4l 5s var(--ease-standard) infinite}
+@keyframes mo-m4h{0%,25%{transform:scaleX(0)}45%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.mo-m4h{transform-origin:0 50%;animation:mo-m4h 5s var(--ease-standard) infinite}
+@keyframes mo-m4s{0%,100%{transform:scale(.4);opacity:.4}50%{transform:scale(1.1);opacity:1}}
+.mo-m4s{transform-origin:center;animation:mo-m4s 2s ease-in-out infinite}
+@keyframes mo-m5p{0%,8%{transform:translateY(-58px)}40%,88%{transform:translateY(0)}100%{transform:translateY(-58px)}}
+.mo-m5p{animation:mo-m5p 5s var(--ease-standard) infinite}
+@keyframes mo-m5t{0%,42%{transform:scale(0)}50%{transform:scale(1.25)}56%,84%{transform:scale(1)}92%,100%{transform:scale(0)}}
+.mo-m5t{transform-origin:center;animation:mo-m5t 5s var(--ease-pop) infinite}
+@keyframes mo-m6p{0%{transform:translateY(-70px);opacity:0}18%{transform:translateY(8px);opacity:1}26%{transform:translateY(-6px)}32%,90%{transform:translateY(0)}100%{transform:translateY(0);opacity:0}}
+.mo-m6p{animation:mo-m6p 5s var(--ease-standard) infinite both}
+@keyframes mo-m6w{0%,34%{fill:#DCE0E8}42%,92%{fill:#FFCF28}100%{fill:#DCE0E8}}
+.mo-m6w{animation:mo-m6w 5s steps(1,end) infinite}
+@keyframes mo-m7b{0%,40%,100%{transform:rotate(0)}5%{transform:rotate(14deg)}12%{transform:rotate(-12deg)}19%{transform:rotate(8deg)}26%{transform:rotate(-5deg)}33%{transform:rotate(2deg)}}
+.mo-m7b{transform-origin:50% 0;animation:mo-m7b 3s ease-in-out infinite}
+@keyframes mo-m7r{0%{transform:scale(.6);opacity:.8}70%,100%{transform:scale(1.6);opacity:0}}
+.mo-m7r{transform-origin:center;animation:mo-m7r 3s ease-out infinite}
+@keyframes mo-m7d{0%,100%{transform:scale(1)}8%{transform:scale(1.3)}}
+.mo-m7d{transform-origin:center;animation:mo-m7d 3s var(--ease-pop) infinite}
+@keyframes mo-m7a{0%,30%,100%{opacity:0}6%,22%{opacity:1}}
+.mo-m7a{animation:mo-m7a 3s ease-out infinite}
+@keyframes mo-m7u{0%,6%{opacity:0;transform:translateY(10px) scale(.9)}14%,90%{opacity:1;transform:none}100%{opacity:0}}
+.mo-m7u{transform-origin:center;animation:mo-m7u 3s var(--ease-pop) infinite}
+@keyframes mo-m8p{0%,100%{transform:translateX(0)}35%,45%{transform:translateX(28px)}52%{transform:translateX(22px)}}
+.mo-m8p{animation:mo-m8p 3.2s var(--ease-standard) infinite}
+@keyframes mo-m8s{0%,36%,58%,100%{opacity:0}40%,48%{opacity:1}44%{opacity:.2}}
+.mo-m8s{animation:mo-m8s 3.2s linear infinite}
+@media (prefers-reduced-motion: reduce) {
+  /* Rest on each drawing's finished state instead of a mid-animation frame. */
+  .moment * { animation: none !important; }
+}

@@ -8,7 +8,9 @@ import { FormField } from "@/components/forms/form-field";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { BranchAddedArt } from "@/components/brand/moments";
 import { idle } from "@/lib/forms";
+import { Link } from "@/lib/i18n/navigation";
 import { saveLocation } from "../actions";
 
 export type LocationValues = { id: string; name: string; city: string | null; address: string | null };
@@ -48,9 +50,30 @@ function LocationForm({ location, onDone }: { location?: LocationValues; onDone:
   const locale = useLocale();
   const [state, action] = useActionState(saveLocation.bind(null, locale), idle);
 
+  const added = !location && state.status === "success";
   useEffect(() => {
-    if (state.status === "success") onDone();
-  }, [state, onDone]);
+    if (state.status === "success" && location) onDone();
+  }, [state, onDone, location]);
+
+  if (added) {
+    return (
+      <div className="flex flex-col gap-4">
+        <BranchAddedArt className="rounded-[16px]" />
+        <DialogHeader>
+          <DialogTitle>{t("added.title", { name: state.values?.name ?? "" })}</DialogTitle>
+        </DialogHeader>
+        <p className="text-sm text-ink-600">{t("added.body")}</p>
+        <DialogFooter className="gap-2">
+          <Button type="button" variant="outline" onClick={onDone}>
+            {t("added.done")}
+          </Button>
+          <Button asChild>
+            <Link href="/surveys">{t("added.action")}</Link>
+          </Button>
+        </DialogFooter>
+      </div>
+    );
+  }
 
   return (
     <form action={action} noValidate className="flex flex-col gap-5">

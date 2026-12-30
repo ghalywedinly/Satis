@@ -15,7 +15,7 @@ import { BUSINESS_TYPES } from "../schemas";
 export function OrganizationSettingsForm({
   organization,
 }: {
-  organization: { name: string; businessType: BusinessType; defaultLocale: "ar" | "en" };
+  organization: { name: string; businessType: BusinessType; defaultLocale: "ar" | "en"; scoreGoal: number };
 }) {
   const t = useTranslations("settings");
   const tt = useTranslations("organization.businessTypes");
@@ -68,6 +68,20 @@ export function OrganizationSettingsForm({
           {t("fields.defaultLocaleHint")}
         </p>
       </div>
+      <FormField
+        label={t("fields.scoreGoal")}
+        name="scoreGoal"
+        type="number"
+        inputMode="decimal"
+        min={1}
+        max={5}
+        step={0.1}
+        dir="ltr"
+        className="max-w-32"
+        hint={t("fields.scoreGoalHint")}
+        defaultValue={state.values?.scoreGoal ?? String(organization.scoreGoal)}
+        error={state.fieldErrors?.scoreGoal}
+      />
       <SubmitButton size="default" className="self-start">
         {t("save")}
       </SubmitButton>

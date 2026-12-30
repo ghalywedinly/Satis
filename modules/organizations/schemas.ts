@@ -21,4 +21,6 @@ export const updateOrganizationSchema = z.object({
   name,
   businessType: z.enum(BUSINESS_TYPES, "required"),
   defaultLocale: z.enum(["ar", "en"], "required"),
+  // The Satis Score goal, 1 to 5 with one decimal.
+  scoreGoal: z.coerce.number("goalRange").min(1, "goalRange").max(5, "goalRange").transform((v) => Math.round(v * 10) / 10),
 });

@@ -26,7 +26,7 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/sett
       <Card>
         <CardContent>
           <OrganizationSettingsForm
-            organization={{ name: org.name, businessType: org.business_type, defaultLocale: org.default_locale }}
+            organization={{ name: org.name, businessType: org.business_type, defaultLocale: org.default_locale, scoreGoal: Number(org.score_goal) }}
           />
         </CardContent>
       </Card>

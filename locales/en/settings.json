@@ -5,7 +5,9 @@
     "name": "Business name",
     "businessType": "Business type",
     "defaultLocale": "Default survey language",
-    "defaultLocaleHint": "The language customers see surveys in first. They can switch."
+    "defaultLocaleHint": "The language customers see surveys in first. They can switch.",
+    "scoreGoal": "Satis Score goal",
+    "scoreGoalHint": "Branches are compared with this on the dashboard, from 1 to 5."
   },
   "save": "Save changes",
   "saved": "Changes saved.",

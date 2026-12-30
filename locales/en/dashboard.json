@@ -199,5 +199,137 @@
   "latest": {
     "title": "Latest comments",
     "all": "All feedback"
+  },
+  "store": {
+    "head": {
+      "subtitle": "Here's what needs you today."
+    },
+    "score": {
+      "eyebrow": "Satis Score · {period}",
+      "delta": "{change} vs the previous period",
+      "goal": "Goal {goal}",
+      "goalMet": "Goal reached",
+      "goalGap": "{gap} to reach your goal",
+      "weeks": "Last 8 weeks",
+      "weeksLabel": "Satis Score for each of the last 8 weeks, from {first} to {last}",
+      "setGoal": "Change goal"
+    },
+    "today": {
+      "title": "Today so far",
+      "ratings": "Ratings today",
+      "usual": "Usually {count} by this time",
+      "noneYet": "No ratings yet today",
+      "score": "Satis Score today",
+      "above": "{change} above your usual",
+      "below": "{change} below your usual",
+      "same": "Same as your usual",
+      "waiting": "Waiting for follow-up",
+      "oldest": "Oldest has waited {time}",
+      "nobody": "Nobody is waiting",
+      "followUp": "Time to follow up",
+      "followUpGood": "Your aim is under 1 hour",
+      "followUpSlow": "Aim for under 1 hour",
+      "followUpNone": "Starts when the team follows up a comment"
+    },
+    "duration": {
+      "minutes": "{count} min",
+      "hours": "{count} h",
+      "hoursMinutes": "{hours} h {minutes} min",
+      "days": "{count} d"
+    },
+    "winback": {
+      "title": "Win these customers back",
+      "subtitle": "Unhappy customers waiting for follow-up, oldest first",
+      "waited": "Waiting {time}",
+      "action": "Follow up",
+      "noComment": "Only a rating, no comment",
+      "all": "See all {count} waiting",
+      "doneTitle": "Everyone has been followed up",
+      "doneBody": "No unhappy customers are waiting. Nice work, the team is on it.",
+      "doneLink": "See followed-up feedback"
+    },
+    "why": {
+      "title": "Why customers feel this way",
+      "subtitle": "From {count} comments, analysed every night",
+      "complaints": "Top complaints",
+      "praise": "Top praise",
+      "mentions": "{count} mentions",
+      "noComplaints": "No complaints in this period.",
+      "noPraise": "No praise in this period yet.",
+      "read": "Read these comments",
+      "emptyTitle": "Comments are read every night",
+      "emptyBody": "Satis groups what customers write into topics, like waiting time or staff. Topics show up here after the first few comments."
+    },
+    "branches": {
+      "title": "Branches",
+      "subtitle": "Satis Score for the period · tap a branch to see only its results",
+      "cols": {
+        "branch": "Branch",
+        "score": "Satis Score",
+        "weeks": "8 weeks",
+        "ratings": "Ratings",
+        "waiting": "Waiting",
+        "followUp": "Follow-up",
+        "complaint": "Top complaint"
+      },
+      "status": {
+        "above": "Above goal",
+        "below": "Below goal",
+        "attention": "Needs attention",
+        "none": "No ratings yet"
+      },
+      "noComplaint": "None",
+      "noTime": "None yet",
+      "trendLabel": "Satis Score for the last 8 weeks at {name}",
+      "ratings": "{count} ratings",
+      "waitingCount": "{count} waiting",
+      "showAll": "Show all branches",
+      "selected": "Showing only this branch"
+    },
+    "trend": {
+      "title": "Satis Score by week",
+      "subtitle": "Each bar is a week of ratings · the line is your score, the dashed line your goal",
+      "score": "Satis Score",
+      "ratings": "Ratings",
+      "goal": "Goal",
+      "summary": "Satis Score by week for the last 12 weeks, from {first} to {last}. Goal {goal}.",
+      "noData": "No ratings in the last 12 weeks."
+    },
+    "shifts": {
+      "title": "Shifts to watch",
+      "subtitle": "When low ratings come in, by branch",
+      "when": "{day}, {from} to {to}",
+      "meta": "{count} low ratings · {branch}",
+      "metaTopic": "{count} low ratings · {branch} · mostly {topic}",
+      "empty": "No shift stands out. Low ratings are spread across the week.",
+      "read": "Read these ratings"
+    },
+    "more": {
+      "title": "More details",
+      "nps": "NPS",
+      "npsPreview": "{promoters} promoters · {detractors} detractors",
+      "rated": "How customers rated",
+      "ratedPreview": "{share} gave 5 stars",
+      "questions": "Results by question",
+      "questionsPreview": "Pick a survey above to see each question",
+      "questionsOpen": "Open to see each question"
+    },
+    "alert": {
+      "title": "A customer just rated {score} out of 5",
+      "meta": "{branch} · {time} ago",
+      "body": "Follow up while they still remember the visit.",
+      "action": "Follow up now"
+    },
+    "goal": {
+      "title": "{branch} reached its goal",
+      "body": "Satis Score {score} in this period, above your {goal} goal. Let the team know.",
+      "action": "See {branch}",
+      "dismiss": "Dismiss"
+    },
+    "empty": {
+      "title": "Your first ratings are one scan away",
+      "body": "Put a QR code where customers pay or wait. Ratings show up here as they come in.",
+      "action": "Share QR codes"
+    }
   }
 }

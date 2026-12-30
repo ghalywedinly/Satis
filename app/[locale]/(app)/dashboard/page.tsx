@@ -21,6 +21,7 @@ import { BusyHours, type BusyRow } from "@/modules/analytics/components/busy-hou
 import { DashboardFilterBar } from "@/modules/analytics/components/dashboard-filters";
 import { QuestionResults } from "@/modules/analytics/components/question-results";
 import { ScoreHero } from "@/modules/analytics/components/score-hero";
+import { StoreDashboard } from "@/modules/analytics/components/store-dashboard";
 import { TrendPanel, type TrendSeries } from "@/modules/analytics/components/trend-panel";
 import { averageRating, csatRatio, delta, npsScore, relativeChange } from "@/modules/analytics/metrics";
 import { dashboardQuery, parseDashboardFilters, rangeFor, riyadhDate } from "@/modules/analytics/period";
@@ -149,6 +150,10 @@ export default async function DashboardPage({ params, searchParams }: PageProps<
   }
 
   const filterBar = <DashboardFilterBar key={dashboardQuery(filters)} filters={filters} today={riyadhDate(new Date())} locations={options.locations} surveys={options.surveys} />;
+
+  // Physical stores get a dashboard built around branches, the goal and follow-up.
+  if (membership.organization.product_line === "stores")
+    return <StoreDashboard locale={locale} canAnalyze={can(membership.role, "surveys.manage")} organizationId={organizationId} goal={Number(membership.organization.score_goal)} filters={filters} range={range} head={head} filterBar={filterBar} />;
   const { totals, previous } = analytics;
 
   if (totals.responses === 0) {

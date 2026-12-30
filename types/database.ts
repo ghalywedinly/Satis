@@ -42,6 +42,7 @@ export type Database = {
           public_website: string | null;
           widget_key: string;
           widget_cap_days: number;
+          score_goal: number;
           widget_seen_at: string | null;
           widget_seen_host: string | null;
           widget_seen_events: string[];
@@ -64,6 +65,7 @@ export type Database = {
           timezone?: string;
           created_by?: string | null;
           widget_cap_days?: number;
+          score_goal?: number;
           public_enabled?: boolean;
           public_reviews_enabled?: boolean;
           public_slug?: string | null;
@@ -376,6 +378,7 @@ export type Database = {
           reviewer_name: string | null;
           public_reply: string | null;
           public_reply_at: string | null;
+          handled_at: string | null;
           public_hidden_at: string | null;
         };
         Insert: never;
@@ -855,6 +858,10 @@ export type Database = {
       };
       get_dashboard_trends: {
         Args: { p_organization_id: string; p_from: string; p_to: string; p_location_id?: string | null; p_survey_id?: string | null };
+        Returns: Json;
+      };
+      get_store_dashboard: {
+        Args: { p_organization_id: string; p_from: string; p_to: string; p_location_id?: string | null; p_survey_id?: string | null; p_now?: string };
         Returns: Json;
       };
       get_score_directory: {
