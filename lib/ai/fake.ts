@@ -40,6 +40,12 @@ export class FakeProvider implements AIProvider {
     let output: unknown;
     if (request.task === "analyze_comments") {
       output = { results: comments.map((c) => ({ index: c.index, ...analyze(c.text) })) };
+    } else if (request.task === "product_summary") {
+      // A fixed summary, so tests can find it.
+      output = {
+        ar: { summary: "العملاء يمدحون جودة المنتج وتغليفه، وبعضهم يذكر تأخر التوصيل.", pros: ["الجودة", "التغليف"], cons: ["وقت التوصيل"] },
+        en: { summary: "Customers praise the quality and packaging; a few mention slow delivery.", pros: ["Quality", "Packaging"], cons: ["Delivery time"] },
+      };
     } else {
       const observed = JSON.parse(request.prompt.split("\n")[1]) as { comments: number; complaints: { theme: string; mentions: number }[] };
       const top = observed.complaints[0];

@@ -8,7 +8,7 @@ import { serverEnv } from "@/lib/env/server";
  */
 export type GenerateRequest<T> = {
   /** Which job this is: for logs, and so the development stand-in knows what to return. */
-  task: "analyze_comments" | "weekly_summary";
+  task: "analyze_comments" | "weekly_summary" | "product_summary";
   /** Stable instructions. Keep variable data out of it so prompt caching can work. */
   system: string;
   /** The task and its data. */

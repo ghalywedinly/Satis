@@ -22,7 +22,18 @@ export type PublicProductReviews = {
   /** Ratings with 1, 2, 3, 4 and 5 stars. */
   distribution: number[];
   items: { rating: number; name: string | null; comment: string; at: string }[];
+  /** The AI summary of published comments, when there are enough. */
+  summary: { ar: SummaryText; en: SummaryText } | null;
 };
+
+export type SummaryText = { summary: string; pros: string[]; cons: string[] };
+
+function readSummaryText(value: unknown): SummaryText | null {
+  const v = value as Partial<SummaryText> | null;
+  if (!v || typeof v.summary !== "string" || !v.summary) return null;
+  const list = (x: unknown) => (Array.isArray(x) ? x.filter((i): i is string => typeof i === "string").slice(0, 3) : []);
+  return { summary: v.summary, pros: list(v.pros), cons: list(v.cons) };
+}
 
 /** What a Salla store's product page shows. Null when the store hasn't turned product reviews on. */
 export async function getProductReviews(merchantId: number, product: string, limit: number): Promise<PublicProductReviews | null> {
@@ -34,11 +45,14 @@ export async function getProductReviews(merchantId: number, product: string, lim
     return null;
   }
   if (!data) return null;
-  const d = data as { ratings?: number; score?: number | string | null; distribution?: number[]; items?: PublicProductReviews["items"] };
+  const d = data as { ratings?: number; score?: number | string | null; distribution?: number[]; items?: PublicProductReviews["items"]; summary?: { ar?: unknown; en?: unknown } | null };
+  const ar = readSummaryText(d.summary?.ar);
+  const en = readSummaryText(d.summary?.en);
   return {
     ratings: Number(d.ratings ?? 0),
     score: d.score == null ? null : Number(d.score),
     distribution: Array.isArray(d.distribution) ? d.distribution.map(Number) : [0, 0, 0, 0, 0],
     items: Array.isArray(d.items) ? d.items : [],
+    summary: ar && en ? { ar, en } : null,
   };
 }

@@ -42,11 +42,19 @@ later (sent through the WhatsApp setup in `docs/runbooks/whatsapp.md`).
     `public/salla.js`, added to every page of stores with the app, reads Salla's storefront
     config (`Salla.url.is_page("product.single")`, `salla.config.get("store.id")` and
     `salla.config.get("page.id")`) and asks `/api/salla/reviews?store=…&product=…` for the
-    product's rating and published comments. It adds the stars under the product title and a
-    *Customer reviews* section before Salla's own comments. Themes can place them with
+    product's rating and published comments. It adds the stars, score and a *Verified by Satis*
+    seal under the product title, and a dark Satis *Customer reviews* card before Salla's own
+    comments: the score, the AI summary, and the reviews as cards that scroll sideways. Themes can place them with
     `<div data-satis-summary>` and `<div data-satis-reviews>`. Nothing shows while a product has
     no ratings, or while the setting is off.
-11. **Team page.** *Product reviews* (Online businesses) lists products by number of ratings over
+11. **AI summary.** The daily AI job (`/api/cron/ai-analyze`) writes a short summary, what
+    customers like and what some mention, for each product with 3 or more published comments
+    (`product_summaries_due`, `modules/product-reviews/summary.ts`). It reads only comments the
+    customer agreed to publish, removes contact details first, rejects numbers the reviews don't
+    contain, and is rewritten when the number of published comments changes. When the Satis team
+    hides a review, the summary is rewritten (or removed) at the next run; to remove it at once,
+    delete the product's row in `product_review_summaries`.
+12. **Team page.** *Product reviews* (Online businesses) lists products by number of ratings over
     90 days, flags the ones customers love and the ones that need attention, and shows the latest
     reviews with their order number.
 

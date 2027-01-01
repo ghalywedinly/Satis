@@ -82,6 +82,58 @@ grant select on public.product_reviews to authenticated;
 -- Written only through submit_product_reviews. Hiding is a Satis team action (no grant).
 grant select on public.product_reviews to service_role;
 
+-- ───────── AI summary of a product's reviews ─────────
+
+-- Written by the daily AI job from published comments only (the customer agreed to show them),
+-- shown on the store's product page. Regenerated when the number of published comments changes.
+create table public.product_review_summaries (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references public.organizations (id) on delete cascade,
+  product_ref text not null check (product_ref ~ '^[0-9]{1,20}$'),
+  -- {"summary": "...", "pros": ["..."], "cons": ["..."]} in each language.
+  text_ar jsonb not null check (jsonb_typeof(text_ar) = 'object' and char_length(text_ar::text) <= 2000),
+  text_en jsonb not null check (jsonb_typeof(text_en) = 'object' and char_length(text_en::text) <= 2000),
+  -- How many published comments it was written from.
+  based_on integer not null check (based_on >= 3),
+  model text not null check (char_length(model) between 1 and 100),
+  prompt_version text not null check (char_length(prompt_version) between 1 and 40),
+  generated_at timestamptz not null default now(),
+  unique (organization_id, product_ref)
+);
+
+alter table public.product_review_summaries enable row level security;
+revoke all on public.product_review_summaries from anon, authenticated;
+create policy "Members can read product review summaries" on public.product_review_summaries
+for select to authenticated using ((select private.is_member(organization_id)));
+grant select on public.product_review_summaries to authenticated;
+grant select, insert, update, delete on public.product_review_summaries to service_role;
+
+-- Products whose summary is missing or out of date: 3 or more published comments, and a different
+-- number than the summary was written from. Also summaries left with fewer than 3 published
+-- comments (a review was hidden), which the job deletes. Oldest change first.
+create function public.product_summaries_due(p_limit integer default 20)
+returns table (organization_id uuid, product_ref text, product_name text, comments integer)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with published as (
+    select r.organization_id, r.product_ref, count(*)::integer as comments, max(r.submitted_at) as latest,
+      (array_agg(r.product_name order by r.submitted_at desc))[1] as product_name
+    from public.product_reviews r
+    where r.publish_consent and r.comment is not null and r.public_hidden_at is null
+    group by r.organization_id, r.product_ref
+  )
+  select coalesce(p.organization_id, s.organization_id), coalesce(p.product_ref, s.product_ref), p.product_name, coalesce(p.comments, 0)
+  from published p
+  full join public.product_review_summaries s on s.organization_id = p.organization_id and s.product_ref = p.product_ref
+  where (coalesce(p.comments, 0) >= 3 and (s.id is null or s.based_on <> p.comments))
+     or (s.id is not null and coalesce(p.comments, 0) < 3)
+  order by p.latest nulls first
+  limit least(greatest(coalesce(p_limit, 20), 1), 100);
+$$;
+
 -- ───────── Customer: rate the products of the order ─────────
 
 -- The products still waiting for a rating, for the WhatsApp request behind this token.
@@ -188,6 +240,11 @@ as $$
       (select count(*) from rated where rating = 3), (select count(*) from rated where rating = 4),
       (select count(*) from rated where rating = 5)
     ),
+    'summary', (
+      select jsonb_build_object('ar', s.text_ar, 'en', s.text_en, 'based_on', s.based_on)
+      from public.product_review_summaries s join store on store.organization_id = s.organization_id
+      where s.product_ref = p_product
+    ),
     'items', (
       select coalesce(jsonb_agg(jsonb_build_object('rating', rating, 'name', reviewer_name, 'comment', comment, 'at', submitted_at) order by submitted_at desc, id), '[]')
       from (
@@ -205,4 +262,6 @@ revoke all on function
   public.get_product_reviews(bigint, text, integer)
 from public, anon, authenticated;
 grant execute on function public.get_review_products(text), public.submit_product_reviews(text, jsonb, text, boolean) to service_role;
+revoke all on function public.product_summaries_due(integer) from public, anon, authenticated;
+grant execute on function public.product_summaries_due(integer) to service_role;
 grant execute on function public.get_product_reviews(bigint, text, integer) to anon, authenticated, service_role;

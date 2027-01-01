@@ -53,8 +53,17 @@ export async function GET(request: Request) {
         outOf5: t("outOf5"),
         noComments: t("noComments"),
         more: t("more"),
-        stars: [5, 4, 3, 2, 1].map((n) => t("stars", { count: formatCount(locale, n) })),
+        stars: [5, 4, 3, 2, 1].map((n) => (n === 1 ? t("oneStar") : t("stars", { count: formatCount(locale, n) }))),
+        aiLabel: t("aiLabel"),
+        aiNote: t("aiNote"),
+        likes: t("likes"),
+        mentions: t("mentions"),
+        prev: t("prev"),
+        next: t("next"),
+        seal: t("seal"),
       },
+      // The AI summary in the page's language, when the product has enough published comments.
+      summary: reviews.summary ? reviews.summary[locale] : null,
       reviews: reviews.items.map((r) => ({
         rating: r.rating,
         comment: r.comment,

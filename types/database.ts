@@ -568,6 +568,39 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      product_review_summaries: {
+        Row: {
+          id: string;
+          organization_id: string;
+          product_ref: string;
+          text_ar: Json;
+          text_en: Json;
+          based_on: number;
+          model: string;
+          prompt_version: string;
+          generated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          product_ref: string;
+          text_ar: Json;
+          text_en: Json;
+          based_on: number;
+          model: string;
+          prompt_version: string;
+          generated_at?: string;
+        };
+        Update: {
+          text_ar?: Json;
+          text_en?: Json;
+          based_on?: number;
+          model?: string;
+          prompt_version?: string;
+          generated_at?: string;
+        };
+        Relationships: [];
+      };
       product_reviews: {
         Row: {
           id: string;
@@ -875,6 +908,10 @@ export type Database = {
       get_review_products: { Args: { p_token: string }; Returns: Json };
       submit_product_reviews: { Args: { p_token: string; p_reviews: Json; p_name: string | null; p_publish: boolean }; Returns: number };
       get_product_reviews: { Args: { p_merchant_id: number; p_product: string; p_limit?: number }; Returns: Json | null };
+      product_summaries_due: {
+        Args: { p_limit?: number };
+        Returns: { organization_id: string; product_ref: string; product_name: string | null; comments: number }[];
+      };
       salla_save_tokens: {
         Args: { p_merchant_id: number; p_access_token: string; p_refresh_token: string | null; p_expires_at: string | null };
         Returns: undefined;

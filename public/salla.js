@@ -3,8 +3,9 @@
  * (a Salla "App Snippet"):
  *   <script src="https://satis-app.com/salla.js" async></script>
  *
- * On a product page it adds the product's rating under its title, and a "Customer reviews"
- * section with the published reviews. Nothing shows until the store turns product reviews on in
+ * On a product page it adds the product's rating and the Satis seal under its title, and a
+ * "Customer reviews" section: the score, an AI summary of what customers say, and the published
+ * reviews as cards that scroll sideways. Nothing shows until the store turns product reviews on in
  * Satis, or while a product has no ratings yet.
  *
  * Themes can choose where each part goes with empty elements:
@@ -52,7 +53,7 @@
     return s;
   }
 
-  function stars(value, size) {
+  function stars(value, size, empty) {
     var wrap = el("span", "stars");
     wrap.setAttribute("dir", "ltr");
     for (var i = 1; i <= 5; i++) {
@@ -61,7 +62,7 @@
       var s = svg("svg", { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": "true" });
       var grad = svg("linearGradient", { id: id });
       grad.appendChild(svg("stop", { offset: fill, "stop-color": "#FFCF28" }));
-      grad.appendChild(svg("stop", { offset: fill, "stop-color": "#E5DFD5" }));
+      grad.appendChild(svg("stop", { offset: fill, "stop-color": empty || "#E5DFD5" }));
       var defs = svg("defs", {});
       defs.appendChild(grad);
       s.appendChild(defs);
@@ -71,24 +72,56 @@
     return wrap;
   }
 
+  // Small line icons (lucide shapes), drawn in the current text colour.
+  function icon(paths, size) {
+    var s = svg("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+    paths.forEach(function (d) { s.appendChild(svg("path", { d: d })); });
+    return s;
+  }
+  var SPARK = ["M9.9 15.5A2 2 0 0 0 8.5 14.1L2.4 12.5a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"];
+  var CHECK = ["M20 6 9 17l-5-5"];
+  var MINUS = ["M5 12h14"];
+  var ARROW = ["m9 18 6-6-6-6"];
+
   var CSS =
     ":host{all:initial;display:block;font-family:inherit;color:#0B0D12;line-height:1.45;font-size:14px}" +
     "*{box-sizing:border-box}.stars{display:inline-flex;gap:2px}.num{font-weight:800;font-variant-numeric:tabular-nums}" +
     "a,button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid #FFCF28;outline-offset:2px;box-shadow:0 0 0 4px #0B0D12;border-radius:10px}" +
-    ".sum{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin:6px 0;cursor:pointer;background:none;border:0;padding:0}" +
+    // Under the product title: stars, score, count and the seal.
+    ".sum{display:inline-flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;background:none;border:0;padding:0}" +
     ".sum .n{text-decoration:underline;text-decoration-color:#FFCF28;text-decoration-thickness:2px;text-underline-offset:3px;color:#5B6475;font-weight:600}" +
-    ".box{border:1px solid #ECEEF2;border-radius:20px;padding:24px;margin:24px 0;background:#fff}" +
-    "h2{margin:0 0 16px;font-size:20px;font-weight:800}" +
-    ".top{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;padding-bottom:18px;border-bottom:1px solid #ECEEF2}" +
-    ".score{display:flex;flex-direction:column;gap:6px}.big{font-size:48px;line-height:1}.of{color:#5B6475;font-weight:600;font-size:14px;margin-inline-start:6px}" +
-    ".muted{color:#5B6475}.bars{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px}" +
-    ".bar{display:flex;align-items:center;gap:10px;font-size:12px;color:#5B6475}.bar span{min-width:52px}.bar i{flex:1;height:8px;border-radius:9px;background:#F4F5F7;overflow:hidden}.bar b{display:block;height:100%;background:#FFCF28;border-radius:9px}" +
-    ".ok{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:12px;color:#5B6475}.ok strong{display:block;color:#0B0D12;font-size:13px}" +
-    "ul{list-style:none;margin:0;padding:0}li{padding:16px 0;border-bottom:1px solid #ECEEF2;display:flex;flex-direction:column;gap:6px}li:last-child{border-bottom:0}" +
-    "li p{margin:0;line-height:1.6;overflow-wrap:anywhere;font-size:15px}.who{font-size:12px;color:#5B6475;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.who b{color:#0B0D12}" +
-    ".v{display:inline-flex;align-items:center;gap:4px;color:#0A6F45;font-weight:600}" +
-    ".more{margin-top:12px;height:44px;padding:0 18px;border-radius:10px;border:1px solid #DCE0E8;background:#fff;font-weight:700;cursor:pointer}.more:hover{background:#F4F5F7}" +
-    "@media (prefers-reduced-motion:no-preference){.box,.sum{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}";
+    ".sum .seal{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;background:#0B0D12;color:#fff;font-size:12px;font-weight:700}" +
+    "[dir=rtl] .sum .seal{padding:3px 4px 3px 9px}" +
+    // The section: an Ink card, so Satis reviews look the same on every theme.
+    ".box{background:#0B0D12;color:#fff;border-radius:24px;padding:24px;margin:28px 0;overflow:hidden}" +
+    ".head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.head h2{margin:0;font-size:20px;font-weight:800;flex:1}" +
+    ".badge{display:inline-flex;align-items:center;gap:6px;color:#FFCF28;font-size:12px;font-weight:700;text-decoration:none}" +
+    ".grid{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:20px}@media (max-width:640px){.grid{grid-template-columns:1fr}}" +
+    ".score{display:flex;flex-direction:column;gap:10px}.score .stars{align-self:flex-start}" +
+    ".plate{display:inline-flex;align-items:baseline;gap:6px;align-self:flex-start;background:#FFCF28;color:#0B0D12;padding:6px 22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}" +
+    ".big{font-size:46px;line-height:1;letter-spacing:-0.02em}.of{font-weight:700;font-size:14px}" +
+    ".dim{color:#A9B0BE}.bars{display:flex;flex-direction:column;gap:5px;margin-top:4px}" +
+    ".bar{display:flex;align-items:center;gap:8px;font-size:11px;color:#A9B0BE}.bar span{min-width:44px}.bar span:last-child{min-width:32px;text-align:end}.bar i{flex:1;height:6px;border-radius:9px;background:#232A36;overflow:hidden}.bar b{display:block;height:100%;background:#FFCF28;border-radius:9px}" +
+    ".ai{align-self:start;background:#161A22;border:1px solid #232A36;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}" +
+    ".ai .label{display:flex;align-items:center;gap:6px;color:#FFCF28;font-size:12px;font-weight:700}" +
+    ".ai p{margin:0;font-size:17px;line-height:1.6;font-weight:600}" +
+    ".chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chips em{font-style:normal;font-size:12px;color:#A9B0BE;margin-inline-end:2px}" +
+    ".chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}" +
+    ".good{background:#0FA968;color:#0B0D12}.bad{background:#FF6B4A;color:#0B0D12}.note{font-size:11px;color:#7D8596}" +
+    // Reviews: cards in a row that scroll sideways.
+    ".rail{position:relative;margin-top:20px}" +
+    ".track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px;margin:-2px;overscroll-behavior-x:contain}.track::-webkit-scrollbar{display:none}" +
+    ".card{flex:0 0 min(280px,82%);scroll-snap-align:start;background:#fff;color:#0B0D12;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:190px}" +
+    ".card p{margin:0;flex:1;font-size:15px;line-height:1.6;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".who{display:flex;align-items:center;gap:8px;font-size:12px;color:#5B6475;border-top:1px solid #ECEEF2;padding-top:10px}.who b{color:#0B0D12;font-size:13px}.who .at{margin-inline-start:auto}" +
+    ".card.more{align-items:center;justify-content:center;background:#161A22;color:#fff;border:1px dashed #3C4658;cursor:pointer;font-weight:700;text-align:center}.card.more:hover{border-color:#FFCF28}" +
+    ".nav{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;align-items:center}.nav .note{margin-inline-end:auto}" +
+    ".arrow{width:40px;height:40px;border-radius:999px;border:1px solid #3C4658;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.arrow:hover{background:#FFCF28;border-color:#FFCF28;color:#0B0D12}.arrow:disabled{opacity:.35;cursor:default;background:transparent;color:#fff;border-color:#3C4658}" +
+    "[dir=rtl] .arrow svg{transform:scaleX(-1)}.arrow.back svg{transform:scaleX(-1)}[dir=rtl] .arrow.back svg{transform:none}" +
+    ".empty{color:#A9B0BE;margin:16px 0 0}" +
+    // Phones: score and stars on one line, no bars, so the reviews come sooner.
+    "@media (max-width:640px){.box{padding:18px;border-radius:20px}.score{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px}.bars{display:none}.big{font-size:38px}.ai p{font-size:16px}}" +
+    "@media (prefers-reduced-motion:no-preference){.box,.sum{animation:in .2s ease-out}.track{scroll-behavior:smooth}@keyframes in{from{opacity:0;transform:translateY(4px)}}}";
 
   function mount(host, lang) {
     var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
@@ -102,73 +135,122 @@
     return box;
   }
 
+  // Under the product title. The seal says the ratings come from Satis.
   function summary(d, target) {
     var b = el("button", "sum");
     b.type = "button";
     b.setAttribute("aria-label", d.text.label);
-    add(b, stars(d.stars || 0, 16), el("span", "num", d.score), el("span", "n", d.text.ratings));
+    var badge = el("span", "seal");
+    add(badge, seal(18), el("span", null, d.text.seal));
+    add(b, stars(d.stars || 0, 16), el("span", "num", d.score), el("span", "n", d.text.ratings), badge);
     b.addEventListener("click", function () {
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return b;
   }
 
-  function reviewItem(r) {
-    var li = el("li");
-    add(li, stars(r.rating, 14), el("p", null, r.comment));
-    var who = add(el("span", "who"), el("b", null, r.name), el("span", null, r.at));
-    var v = el("span", "v");
-    add(v, seal(14));
-    li.appendChild(add(who, v));
-    return li;
+  function card(r) {
+    var c = el("article", "card");
+    var who = add(el("div", "who"), seal(18), el("b", null, r.name), el("span", "at", r.at));
+    add(c, stars(r.rating, 16), el("p", null, r.comment), who);
+    return c;
+  }
+
+  function chips(label, items, cls, mark) {
+    if (!items || !items.length) return null;
+    var row = add(el("div", "chips"), el("em", null, label));
+    items.forEach(function (t) {
+      row.appendChild(add(el("span", "chip " + cls), icon(mark, 12), el("span", null, t)));
+    });
+    return row;
   }
 
   function section(d, load) {
     var box = el("section", "box");
     box.setAttribute("aria-label", d.text.title);
-    add(box, el("h2", null, d.text.title));
-    var top = el("div", "top");
+
+    var verified = el("a", "badge", null);
+    verified.href = d.url;
+    verified.target = "_blank";
+    verified.rel = "noopener";
+    verified.title = d.text.about;
+    add(verified, el("span", null, d.text.verified));
+    add(box, add(el("div", "head"), seal(40), el("h2", null, d.text.title), verified));
+
+    // Score and stars, then the AI summary beside them.
     var score = el("div", "score");
-    var line = el("div");
-    add(line, el("span", "num big", d.score), el("span", "of", d.text.outOf5));
-    add(score, line, stars(d.stars || 0, 20), el("span", "muted", d.text.ratings));
+    var plate = add(el("div", "plate"), el("span", "num big", d.score), el("span", "of", d.text.outOf5));
     var bars = el("div", "bars");
     d.bars.forEach(function (pct, i) {
-      var row = el("div", "bar");
-      var track = el("i");
-      var fill = el("b");
-      fill.style.width = pct + "%";
-      track.appendChild(fill);
-      add(row, el("span", null, d.text.stars[i]), track, el("span", null, pct + "%"));
-      bars.appendChild(row);
+      var track = add(el("i"), el("b"));
+      track.firstChild.style.width = pct + "%";
+      bars.appendChild(add(el("div", "bar"), el("span", null, d.text.stars[i]), track, el("span", null, pct + "%")));
     });
-    add(top, score, bars);
-    var ok = el("a", "ok");
-    ok.href = d.url;
-    ok.target = "_blank";
-    ok.rel = "noopener";
-    var okText = el("span");
-    add(okText, el("strong", null, d.text.verified), el("span", null, d.text.about));
-    add(ok, seal(32), okText);
-    add(box, top, ok);
+    add(score, plate, stars(d.stars || 0, 20, "#3C4658"), el("span", "dim", d.text.ratings), bars);
+    var grid = add(el("div", "grid"), score);
+    if (d.summary) {
+      var ai = el("div", "ai");
+      add(ai, add(el("span", "label"), icon(SPARK, 14), el("span", null, d.text.aiLabel)), el("p", null, d.summary.summary),
+        chips(d.text.likes, d.summary.pros, "good", CHECK), chips(d.text.mentions, d.summary.cons, "bad", MINUS));
+      grid.appendChild(ai);
+    }
+    box.appendChild(grid);
 
-    var list = el("ul");
-    if (d.reviews.length) d.reviews.forEach(function (r) { list.appendChild(reviewItem(r)); });
-    else list.appendChild(el("li", "muted", d.text.noComments));
-    box.appendChild(list);
+    if (!d.reviews.length) {
+      box.appendChild(el("p", "empty", d.text.noComments));
+      return box;
+    }
+    var track = el("div", "track");
+    track.setAttribute("role", "list");
+    track.tabIndex = 0;
+    var fill = function (list) {
+      track.textContent = "";
+      list.forEach(function (r) {
+        var c = card(r);
+        c.setAttribute("role", "listitem");
+        track.appendChild(c);
+      });
+    };
+    fill(d.reviews);
     if (d.reviews.length >= 6 && load) {
-      var more = el("button", "more", d.text.more);
+      var more = el("button", "card more", d.text.more);
       more.type = "button";
       more.addEventListener("click", function () {
         more.disabled = true;
         load(30).then(function (all) {
-          list.textContent = "";
-          all.reviews.forEach(function (r) { list.appendChild(reviewItem(r)); });
-          more.remove();
+          var x = track.scrollLeft;
+          fill(all.reviews);
+          track.scrollLeft = x;
+          update();
         });
       });
-      box.appendChild(more);
+      track.appendChild(more);
     }
+    var back = el("button", "arrow back");
+    var next = el("button", "arrow");
+    back.type = next.type = "button";
+    back.setAttribute("aria-label", d.text.prev);
+    next.setAttribute("aria-label", d.text.next);
+    back.appendChild(icon(ARROW, 18));
+    next.appendChild(icon(ARROW, 18));
+    var step = function (dir) {
+      var first = track.firstElementChild;
+      var w = first ? first.getBoundingClientRect().width + 12 : 280;
+      track.scrollBy({ left: dir * w * (isRtl() ? -1 : 1) });
+    };
+    function isRtl() { return getComputedStyle(track).direction === "rtl"; }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      var pos = Math.abs(track.scrollLeft);
+      back.disabled = pos <= 2;
+      next.disabled = pos >= max - 2;
+    }
+    back.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+    track.addEventListener("scroll", update, { passive: true });
+    var nav = add(el("div", "nav"), el("span", "note", d.summary ? d.text.aiNote : d.text.about), back, next);
+    add(box, add(el("div", "rail"), track), nav);
+    setTimeout(update, 0);
     return box;
   }
 

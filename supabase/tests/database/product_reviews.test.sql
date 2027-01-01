@@ -1,5 +1,5 @@
 begin;
-select plan(20);
+select plan(27);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', 'owner@example.com'),
@@ -137,6 +137,61 @@ select is(
    from public.get_product_reviews(2002, '501') r),
   '{"ratings": 1, "score": 5.0, "items": 1, "name": "Reem"}'::jsonb,
   'a managed-on store shows the product''s score and its published comment'
+);
+reset role;
+
+-- ───── AI summary of published comments ─────
+insert into public.whatsapp_requests (organization_id, link_id, token, phone_hash, phone_last4, locale, source)
+select organization_id, id, 'ReviewToken0000000000' || n, repeat(n::text, 64), '000' || n, 'ar', 'salla'
+from public.survey_links, generate_series(3, 5) n where public_code = 'ReviewLnk1';
+
+set local role service_role;
+select is((select count(*)::int from public.product_summaries_due()), 0, 'one published comment is too few to summarise');
+reset role;
+
+insert into public.product_reviews (organization_id, request_id, product_ref, product_name, rating, comment, publish_consent)
+select w.organization_id, w.id, '501', 'فستان سهرة', 4, 'مقاسه مضبوط', n <> 5
+from public.whatsapp_requests w, generate_series(3, 5) n where w.token = 'ReviewToken0000000000' || n;
+
+set local role service_role;
+select is(
+  (select jsonb_agg(jsonb_build_object('product', product_ref, 'comments', comments)) from public.product_summaries_due()),
+  '[{"product": "501", "comments": 3}]'::jsonb,
+  'three published comments make the product due (private ones don''t count)'
+);
+reset role;
+
+set local role anon;
+select throws_ok($$select * from public.product_summaries_due()$$, '42501', null, 'the public can''t list products to summarise');
+reset role;
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-0000-0000-00000000000a');
+select throws_ok(
+  $$insert into public.product_review_summaries (organization_id, product_ref, text_ar, text_en, based_on, model, prompt_version)
+    select org, '501', '{}', '{}', 3, 'x', 'x' from ids$$,
+  '42501', null, 'teams can''t write the summary'
+);
+reset role;
+
+set local role service_role;
+insert into public.product_review_summaries (organization_id, product_ref, text_ar, text_en, based_on, model, prompt_version)
+select org, '501', '{"summary": "المقاس مضبوط", "pros": ["المقاس"], "cons": []}', '{"summary": "True to size", "pros": ["Fit"], "cons": []}', 3, 'fake', 'v1' from ids;
+select is((select count(*)::int from public.product_summaries_due()), 0, 'an up-to-date summary isn''t due');
+reset role;
+
+set local role anon;
+select is(
+  (select r -> 'summary' -> 'ar' ->> 'summary' from public.get_product_reviews(2002, '501') r),
+  'المقاس مضبوط', 'the store shows the summary'
+);
+reset role;
+
+update public.product_reviews set public_hidden_at = now() where product_ref = '501' and comment = 'مقاسه مضبوط';
+set local role service_role;
+select is(
+  (select jsonb_agg(jsonb_build_object('product', product_ref, 'comments', comments)) from public.product_summaries_due()),
+  '[{"product": "501", "comments": 1}]'::jsonb,
+  'a summary left with too few published comments is due, to be removed'
 );
 reset role;
 
