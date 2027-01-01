@@ -36,7 +36,9 @@
     "save": "Save settings",
     "saved": "Saved.",
     "oneDay": "1 day after delivery",
-    "twoDays": "2 days after delivery"
+    "twoDays": "2 days after delivery",
+    "showReviews": "Show product reviews on my Salla store",
+    "showReviewsHelp": "After rating their order, customers rate each product they bought. Your product pages then show each product's rating and the comments customers agreed to publish, verified by Satis. Every rating counts, so the numbers stay honest."
   },
   "disconnect": {
     "button": "Disconnect",

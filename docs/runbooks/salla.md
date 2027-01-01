@@ -27,15 +27,41 @@ later (sent through the WhatsApp setup in `docs/runbooks/whatsapp.md`).
 6. **Uninstall.** When the store removes the app on Salla (`app.uninstalled`), or a manager clicks
    *Disconnect*, the connection and the keys are deleted. Orders still waiting aren't sent.
 
+## Product reviews
+
+7. **Products.** When a request goes out, the order's products (Salla product id, name and
+   picture, nothing about the customer) are kept in `order_products`.
+8. **Rating.** After answering the survey, the thank-you screen asks the customer to rate each
+   product (stars, optional comment) and whether to show their comments on the store under a
+   first name they type (`submit_product_reviews`, tied to the request by the link's token, one
+   review per product per order, for 30 days).
+9. **Honest by design.** Every rating counts in the product's average; teams can read reviews
+   but can't hide, edit or delete them. A comment is public only with the customer's consent.
+   Only the Satis team can hide one (`public_hidden_at`, no grant) for abuse or personal details.
+10. **On the store.** A manager turns on *Show product reviews on my Salla store* (the Salla card).
+    `public/salla.js`, added to every page of stores with the app, reads Salla's storefront
+    config (`Salla.url.is_page("product.single")`, `salla.config.get("store.id")` and
+    `salla.config.get("page.id")`) and asks `/api/salla/reviews?store=…&product=…` for the
+    product's rating and published comments. It adds the stars under the product title and a
+    *Customer reviews* section before Salla's own comments. Themes can place them with
+    `<div data-satis-summary>` and `<div data-satis-reviews>`. Nothing shows while a product has
+    no ratings, or while the setting is off.
+11. **Team page.** *Product reviews* (Online businesses) lists products by number of ratings over
+    90 days, flags the ones customers love and the ones that need attention, and shows the latest
+    reviews with their order number.
+
 ## Setting up the Satis app on Salla (once)
 
 1. In the Salla Partners portal, create a **public app** named Satis, with **Custom mode**
    authorization.
 2. **Permissions (scopes):** orders, read only. Add `offline_access` to get refresh keys.
+   Product reviews need nothing more: the order already lists its products.
 3. **Callback URL:** `https://satis-app.com/api/salla/callback`.
 4. **Webhooks:** URL `https://satis-app.com/api/hooks/salla`, security strategy **Signature**.
    Subscribe to `order.status.updated`, `order.updated` and `app.uninstalled`.
-5. Save in Vercel (Production), never in the repository or in chat:
+5. **App snippet (product reviews):** in the app's *App Snippets*, add to all storefront pages:
+   `<script src="https://satis-app.com/salla.js" async></script>`.
+6. Save in Vercel (Production), never in the repository or in chat:
 
    | Variable | Value |
    | --- | --- |
@@ -47,20 +73,24 @@ later (sent through the WhatsApp setup in `docs/runbooks/whatsapp.md`).
 
    With `SALLA_PROVIDER=salla` the app refuses to start if any of them is missing. Until they are
    set, the Salla card says connecting isn't turned on yet.
-6. Test with a Salla demo store: connect it, turn messages on with *The day it's delivered*,
+7. Test with a Salla demo store: connect it, turn messages on with *The day it's delivered*,
    mark a test order delivered in Salla, and check the request appears on the WhatsApp page.
-7. Submit the app for the Salla App Store review.
+   Answer it, rate the products, turn on *Show product reviews*, and check the product page.
+8. Submit the app for the Salla App Store review.
 
 ## Checks before going live
 
 The Salla payloads here follow Salla's starter kits and SDKs (order `status.slug`,
 `customer.mobile` + `mobile_code`, `reference_id`). On the first real test, look at a delivered
 order event in the Salla Partners webhook log and confirm those fields are where
-`lib/salla/webhook.ts` reads them.
+`lib/salla/webhook.ts` reads them. For product reviews, check that the order's `items` carry the
+product id (`product.id` or `product_id`), name and picture where `sallaOrderProducts` looks,
+and that a product page on a Twilight theme shows the section (check another theme too).
 
 ## Development and tests
 
 `SALLA_PROVIDER=fake` (development only) pretends to be Salla: *Connect* returns straight away
 with a new pretend store, the webhook secret is `development-only-salla-secret`, order N belongs
-to a customer whose number ends in N, and sending hours are ignored.
+to a customer whose number ends in N and has two products (7001 and 7002), and sending hours are
+ignored.
 `tests/e2e/salla.spec.ts` uses it in CI.

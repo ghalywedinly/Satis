@@ -35,6 +35,7 @@ const load = {
     install: (await import("./ar/install.json")).default,
     whatsapp: (await import("./ar/whatsapp.json")).default,
     salla: (await import("./ar/salla.json")).default,
+    productReviews: (await import("./ar/productReviews.json")).default,
   }),
   en: async () => ({
     common: (await import("./en/common.json")).default,
@@ -69,6 +70,7 @@ const load = {
     install: (await import("./en/install.json")).default,
     whatsapp: (await import("./en/whatsapp.json")).default,
     salla: (await import("./en/salla.json")).default,
+    productReviews: (await import("./en/productReviews.json")).default,
   }),
 } satisfies Record<Locale, () => Promise<unknown>>;
 

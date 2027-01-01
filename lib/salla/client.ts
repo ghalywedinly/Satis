@@ -2,11 +2,11 @@ import "server-only";
 import { serverEnv } from "@/lib/env/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { decryptSecret, encryptSecret, parseKey } from "./crypto";
-import { sallaPhone } from "./webhook";
+import { type SallaProduct, sallaOrderProducts, sallaPhone } from "./webhook";
 
 export type SallaTokens = { accessToken: string; refreshToken: string | null; expiresAt: Date | null };
 export type SallaStore = { merchantId: number; name: string };
-export type SallaOrder = { reference: string | null; status: string | null; phone: string | null };
+export type SallaOrder = { reference: string | null; status: string | null; phone: string | null; products: SallaProduct[] };
 
 export interface SallaApi {
   /** Where to send the team to approve Satis on their Salla store. */
@@ -77,10 +77,15 @@ class RealSalla implements SallaApi {
     if (response.status === 404) return null;
     if (!response.ok) throw new SallaError(`Salla order ${response.status}`);
     const body = (await response.json()) as {
-      data?: { reference_id?: number | string; status?: { slug?: string }; customer?: { mobile?: string | number; mobile_code?: string } };
+      data?: { reference_id?: number | string; status?: { slug?: string }; customer?: { mobile?: string | number; mobile_code?: string }; items?: unknown };
     };
     if (!body.data) return null;
-    return { reference: body.data.reference_id != null ? String(body.data.reference_id) : null, status: body.data.status?.slug ?? null, phone: sallaPhone(body.data.customer) };
+    return {
+      reference: body.data.reference_id != null ? String(body.data.reference_id) : null,
+      status: body.data.status?.slug ?? null,
+      phone: sallaPhone(body.data.customer),
+      products: sallaOrderProducts(body.data.items),
+    };
   }
 }
 
@@ -106,7 +111,15 @@ class FakeSalla implements SallaApi {
     return { merchantId: Number(accessToken.slice(5)), name: "متجر تجريبي على سلة" };
   }
   async order(_token: string, orderId: number) {
-    return { reference: String(100000 + (orderId % 100000)), status: "delivered", phone: `9665${String(orderId).padStart(8, "0").slice(-8)}` };
+    return {
+      reference: String(100000 + (orderId % 100000)),
+      status: "delivered",
+      phone: `9665${String(orderId).padStart(8, "0").slice(-8)}`,
+      products: [
+        { product: "7001", name: "فستان سهرة كحلي", image: null },
+        { product: "7002", name: "عطر ورد الطائف", image: null },
+      ],
+    };
   }
 }
 

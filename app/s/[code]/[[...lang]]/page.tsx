@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SatisMark } from "@/components/brand/satis-mark";
 import { captureServerEvent } from "@/lib/observability/analytics";
 import { loadMessages } from "@/locales";
+import { getReviewProducts } from "@/modules/product-reviews/public-data";
 import { SurveyForm } from "@/modules/surveys/components/survey-form";
 import { normalizeParticipantCode } from "@/modules/surveys/definition";
 import { getPublicSurvey, resolveSurveyLocale } from "@/modules/surveys/public-data";
@@ -46,7 +47,7 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
   const context = customerDetails(query);
   // Opened from a WhatsApp rating request (?w=...): ties the answer to that message.
   const whatsappToken = typeof query.w === "string" && WHATSAPP_TOKEN.test(query.w) ? query.w : undefined;
-  const survey = await getPublicSurvey(code);
+  const [survey, products] = await Promise.all([getPublicSurvey(code), whatsappToken ? getReviewProducts(whatsappToken) : Promise.resolve([])]);
   const locale = resolveSurveyLocale(survey, lang);
   const labels = (await loadMessages(locale ?? "ar")).publicSurvey;
 
@@ -97,6 +98,7 @@ export default async function PublicSurveyPage({ params, searchParams }: PagePro
         otherLanguageHref={otherLanguageHref}
         study={survey.study}
         initialParticipantCode={participant}
+        products={products}
       />
     </main>
   );

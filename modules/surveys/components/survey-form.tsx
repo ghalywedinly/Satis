@@ -20,6 +20,8 @@ import {
 import { CouponTicket } from "@/modules/coupons/components/coupon-ticket";
 import { discountAmount, type Coupon } from "@/modules/coupons/definition";
 import { submitSurveyResponse, type SubmitResult } from "../public-actions";
+import { RateProducts } from "@/modules/product-reviews/components/rate-products";
+import type { ReviewProduct } from "@/modules/product-reviews/definition";
 import { PublishConsent } from "./publish-consent";
 import { RatingScale } from "./rating-scale";
 import { themeVars } from "../color";
@@ -51,6 +53,7 @@ export function SurveyForm({
   otherLanguageHref,
   study,
   initialParticipantCode = "",
+  products = [],
 }: {
   definition: SurveyDefinition;
   locale: Locale;
@@ -63,6 +66,8 @@ export function SurveyForm({
   study?: SurveyStudy | null;
   /** A participant code that came in the link (?p=…), so participants don't have to type it. */
   initialParticipantCode?: string;
+  /** The Salla order's products, after a WhatsApp request: rated on the thank-you screen. */
+  products?: ReviewProduct[];
 }) {
   const [answers, setAnswers] = useState<Answers>({});
   const askCode = !!study?.matchParticipants;
@@ -186,6 +191,24 @@ export function SurveyForm({
                 keep: labels.couponKeep,
                 copy: labels.couponCopy,
                 copied: labels.couponCopied,
+              }}
+            />
+          )}
+          {mode.kind === "live" && mode.whatsappToken && products.length > 0 && (
+            <RateProducts
+              token={mode.whatsappToken}
+              products={products}
+              labels={{
+                title: labels.productsTitle,
+                body: labels.productsBody,
+                rateLabel: labels.productsRate,
+                comment: labels.productsComment,
+                name: labels.productsName,
+                publish: labels.productsPublish.replace("{business}", organizationName),
+                note: labels.productsNote,
+                button: labels.productsButton,
+                done: labels.productsDone,
+                error: labels.productsError,
               }}
             />
           )}

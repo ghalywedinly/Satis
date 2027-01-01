@@ -552,6 +552,51 @@ export type Database = {
           },
         ];
       };
+      order_products: {
+        Row: {
+          id: string;
+          organization_id: string;
+          request_id: string;
+          product_ref: string;
+          name: string;
+          image_url: string | null;
+          position: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: { organization_id: string; request_id: string; product_ref: string; name: string; image_url?: string | null; position?: number };
+        Update: never;
+        Relationships: [];
+      };
+      product_reviews: {
+        Row: {
+          id: string;
+          organization_id: string;
+          request_id: string;
+          product_ref: string;
+          product_name: string;
+          product_image: string | null;
+          rating: number;
+          comment: string | null;
+          reviewer_name: string | null;
+          publish_consent: boolean;
+          public_hidden_at: string | null;
+          submitted_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_request_id_organization_id_fkey";
+            columns: ["request_id", "organization_id"];
+            isOneToOne: false;
+            referencedRelation: "whatsapp_requests";
+            referencedColumns: ["id", "organization_id"];
+          },
+        ];
+      };
       salla_connections: {
         Row: {
           id: string;
@@ -562,6 +607,7 @@ export type Database = {
           delay_days: number;
           locale: Database["public"]["Enums"]["app_locale"];
           auto_send: boolean;
+          show_product_reviews: boolean;
           consent_confirmed_by: string | null;
           consent_confirmed_at: string | null;
           last_event_at: string | null;
@@ -574,6 +620,7 @@ export type Database = {
           delay_days?: number;
           locale?: Database["public"]["Enums"]["app_locale"];
           auto_send?: boolean;
+          show_product_reviews?: boolean;
           store_name?: string;
           organization_id?: string;
           last_event_at?: string | null;
@@ -825,6 +872,9 @@ export type Database = {
         Returns: undefined;
       };
       link_whatsapp_answer: { Args: { p_token: string; p_response_id: string }; Returns: boolean };
+      get_review_products: { Args: { p_token: string }; Returns: Json };
+      submit_product_reviews: { Args: { p_token: string; p_reviews: Json; p_name: string | null; p_publish: boolean }; Returns: number };
+      get_product_reviews: { Args: { p_merchant_id: number; p_product: string; p_limit?: number }; Returns: Json | null };
       salla_save_tokens: {
         Args: { p_merchant_id: number; p_access_token: string; p_refresh_token: string | null; p_expires_at: string | null };
         Returns: undefined;

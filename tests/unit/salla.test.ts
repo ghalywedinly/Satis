@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { readClaim, signClaim } from "@/lib/salla/claim";
 import { decryptSecret, encryptSecret } from "@/lib/salla/crypto";
 import { sendTimeFor, withinSendingHours } from "@/lib/salla/schedule";
-import { readSallaEvent, sallaPhone, validSallaSignature } from "@/lib/salla/webhook";
+import { readSallaEvent, sallaOrderProducts, sallaPhone, validSallaSignature } from "@/lib/salla/webhook";
+import { productReviewsSchema } from "@/modules/product-reviews/schemas";
 
 describe("Salla webhook", () => {
   const secret = "salla-webhook-secret";
@@ -98,5 +99,50 @@ describe("when Salla messages go out", () => {
     expect(sendTimeFor(riyadh(29, 22), 0)).toEqual(riyadh(30, 10));
     // Delivered after midnight: that morning at 10.
     expect(sendTimeFor(riyadh(29, 2), 2)).toEqual(riyadh(31, 10));
+  });
+});
+
+describe("Salla order products", () => {
+  it("keeps each product once, with its id, name and an https picture", () => {
+    expect(
+      sallaOrderProducts([
+        { name: "  فستان   سهرة ", product: { id: 501, thumbnail: "https://cdn.salla.sa/a.jpg" } },
+        { name: "فستان سهرة", product_id: "501" },
+        { name: "عطر", product_id: 502, images: [{ image: "http://cdn.salla.sa/b.jpg" }] },
+        { name: "تغليف هدية" },
+        null,
+      ]),
+    ).toEqual([
+      { product: "501", name: "فستان سهرة", image: "https://cdn.salla.sa/a.jpg" },
+      { product: "502", name: "عطر", image: null },
+    ]);
+  });
+
+  it("reads nothing from a missing or odd items list", () => {
+    expect(sallaOrderProducts(undefined)).toEqual([]);
+    expect(sallaOrderProducts({ id: 1 })).toEqual([]);
+    expect(sallaOrderProducts([{ name: "x", product_id: "abc" }])).toEqual([]);
+  });
+
+  it("stops at 20 products", () => {
+    const items = Array.from({ length: 30 }, (_, i) => ({ name: `P${i}`, product_id: i + 1 }));
+    expect(sallaOrderProducts(items)).toHaveLength(20);
+  });
+});
+
+describe("Product reviews input", () => {
+  const valid = { token: "A".repeat(22), reviews: [{ product: "501", rating: 5, comment: "ممتاز" }], name: "Reem", publish: true };
+
+  it("accepts 1 to 5 whole stars per product", () => {
+    expect(productReviewsSchema.safeParse(valid).success).toBe(true);
+    expect(productReviewsSchema.safeParse({ ...valid, reviews: [{ product: "501", rating: 0 }] }).success).toBe(false);
+    expect(productReviewsSchema.safeParse({ ...valid, reviews: [{ product: "501", rating: 4.5 }] }).success).toBe(false);
+  });
+
+  it("rejects a bad link token, product id, long comment or empty list", () => {
+    expect(productReviewsSchema.safeParse({ ...valid, token: "short" }).success).toBe(false);
+    expect(productReviewsSchema.safeParse({ ...valid, reviews: [{ product: "x1", rating: 5 }] }).success).toBe(false);
+    expect(productReviewsSchema.safeParse({ ...valid, reviews: [{ product: "501", rating: 5, comment: "a".repeat(1001) }] }).success).toBe(false);
+    expect(productReviewsSchema.safeParse({ ...valid, reviews: [] }).success).toBe(false);
   });
 });

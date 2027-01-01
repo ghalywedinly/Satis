@@ -4,7 +4,7 @@ import { reportError } from "@/lib/observability/errors";
 import { consumeRateLimit } from "@/lib/rate-limit";
 import { getSallaApi, isFakeSalla, sallaAccessToken } from "@/lib/salla/client";
 import { sendTimeFor, withinSendingHours } from "@/lib/salla/schedule";
-import type { SallaEvent } from "@/lib/salla/webhook";
+import type { SallaEvent, SallaProduct } from "@/lib/salla/webhook";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { sendRatingRequest } from "@/modules/whatsapp/send";
 
@@ -28,12 +28,30 @@ export async function queueDeliveredOrder(event: Extract<SallaEvent, { kind: "or
       organization_id: connection.organization_id,
       salla_order_id: event.orderId,
       reference: event.reference,
-      send_after: sendTimeFor(now, connection.delay_days).toISOString(),
+      // The pretend store (tests) ignores sending hours here too, so tests pass at any time of day.
+      send_after: (isFakeSalla() ? new Date(now.getTime() + connection.delay_days * 86_400_000) : sendTimeFor(now, connection.delay_days)).toISOString(),
     },
     { onConflict: "organization_id,salla_order_id", ignoreDuplicates: true },
   );
   if (error) throw error;
   return "queued";
+}
+
+/**
+ * Keeps the order's products with the rating request, so the thank-you screen can ask about each
+ * one. A failure here never undoes the message that already went out.
+ */
+async function saveOrderProducts(
+  supabase: NonNullable<ReturnType<typeof createSupabaseAdminClient>>,
+  organizationId: string,
+  requestId: string,
+  products: SallaProduct[],
+) {
+  if (products.length === 0) return;
+  const { error } = await supabase.from("order_products").insert(
+    products.map((p, position) => ({ organization_id: organizationId, request_id: requestId, product_ref: p.product, name: p.name, image_url: p.image, position })),
+  );
+  if (error) reportError(error, { area: "salla_products" });
 }
 
 type Outcome = { sent: number; skipped: number; failed: number; waiting: number };
@@ -123,7 +141,10 @@ export async function sendDueSallaOrders({ limit = 50, now = new Date(), budgetM
         orderRef: order.reference ?? item.reference,
         source: "salla",
       });
-      if (!("error" in result)) await finish("sent", { request_id: result.requestId || undefined });
+      if (!("error" in result)) {
+        await finish("sent", { request_id: result.requestId || undefined });
+        if (result.requestId) await saveOrderProducts(supabase, item.organization_id, result.requestId, order.products);
+      }
       else if (result.error === "send_failed") await finish("failed", { skip_reason: "send_failed", request_id: result.requestId });
       else if (result.error === "not_configured") await retry("not_configured");
       else await finish("skipped", { skip_reason: result.error });

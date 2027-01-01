@@ -1,0 +1,41 @@
+{
+  "metaTitle": "Product reviews",
+  "title": "Product reviews",
+  "subtitle": "After rating their order on WhatsApp, customers rate each product they bought. Every rating counts, and comments show on your store only when the customer agrees.",
+  "connect": {
+    "title": "Connect your Salla store first",
+    "body": "Product reviews come from Salla orders. Connect your store and turn on automatic WhatsApp requests.",
+    "button": "Connect Salla"
+  },
+  "shown": {
+    "on": "Shown on your store's product pages",
+    "off": "Not shown on your store yet",
+    "manage": "Change in Salla settings"
+  },
+  "stats": {
+    "title": "Last 90 days",
+    "ratings": "Product ratings",
+    "average": "Average rating",
+    "published": "Published comments"
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "Sorted by number of ratings · last 90 days",
+    "product": "Product",
+    "rating": "Rating",
+    "ratings": "Ratings",
+    "comments": "Comments",
+    "top": "Customers love it",
+    "attention": "Needs attention",
+    "empty": "No product ratings yet. They appear here after customers rate their orders."
+  },
+  "recent": {
+    "title": "Latest reviews",
+    "order": "Order",
+    "buyer": "Verified buyer",
+    "published": "On your store",
+    "private": "Private",
+    "empty": "No reviews yet."
+  },
+  "ratingLabel": "{score} out of 5"
+}

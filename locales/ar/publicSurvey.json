@@ -36,5 +36,15 @@
   "publishName": "اسمك الأول (اختياري)",
   "publishButton": "انشر تعليقي",
   "publishDone": "نُشر تعليقك. شكرًا لك.",
-  "publishError": "تعذّر نشر تعليقك. حاول مرة أخرى."
+  "publishError": "تعذّر نشر تعليقك. حاول مرة أخرى.",
+  "productsTitle": "قيّم اللي طلبته",
+  "productsBody": "ضغطة لكل منتج تساعد العملاء الآخرين يختارون.",
+  "productsRate": "تقييمك لـ {product}",
+  "productsComment": "وش رأيك؟ (اختياري)",
+  "productsName": "اسمك الأول (اختياري)",
+  "productsPublish": "اعرض تعليقاتي في متجر {business} باسمي الأول",
+  "productsNote": "نجومك تُحسب دائمًا في تقييم المنتج، بدون اسمك.",
+  "productsButton": "أرسل تقييماتي",
+  "productsDone": "شكرًا، حفظنا تقييماتك.",
+  "productsError": "ما قدرنا نحفظ تقييماتك. حاول مرة ثانية."
 }

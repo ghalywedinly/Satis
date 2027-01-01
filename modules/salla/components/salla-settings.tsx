@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { disconnectSalla, linkClaimedStore, saveSallaSettings } from "../actions";
 import { DELAY_DAYS } from "../schemas";
 
-export type SallaSettingsValues = { linkId: string | null; delayDays: number; locale: Locale; autoSend: boolean };
+export type SallaSettingsValues = { linkId: string | null; delayDays: number; locale: Locale; autoSend: boolean; showReviews: boolean };
 
 /** Survey, delay, language and the on switch for a connected Salla store. */
 export function SallaSettingsForm({ settings, options }: { settings: SallaSettingsValues; options: { id: string; label: string }[] }) {
@@ -99,6 +99,19 @@ export function SallaSettingsForm({ settings, options }: { settings: SallaSettin
         )}
         {autoSend && settings.autoSend && <input type="hidden" name="consent" value="on" />}
         {state.fieldErrors?.consent && <p className="text-xs font-medium text-ember-700">{tv(state.fieldErrors.consent)}</p>}
+      </div>
+
+      <div className="flex flex-col gap-2 rounded-control border border-border p-4">
+        <label className="flex cursor-pointer items-start gap-3 text-sm font-semibold">
+          <input
+            type="checkbox"
+            name="showReviews"
+            defaultChecked={state.values ? state.values.showReviews === "on" : settings.showReviews}
+            className="mt-0.5 size-4 shrink-0 accent-ink"
+          />
+          {t("showReviews")}
+        </label>
+        <p className="ps-7 text-xs leading-relaxed text-ink-500">{t("showReviewsHelp")}</p>
       </div>
 
       <SubmitButton pending={pending} className="self-start">{t("save")}</SubmitButton>

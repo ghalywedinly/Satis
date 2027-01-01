@@ -282,5 +282,18 @@
     "removed": "Your reply is deleted.",
     "published": "Published on Satis Score",
     "view": "See it on your page"
+  },
+  "product": {
+    "title": "Customer reviews",
+    "ratings": "{count} verified ratings",
+    "oneRating": "1 verified rating",
+    "label": "Rated {score} out of 5 from {count} verified ratings",
+    "buyer": "Verified buyer",
+    "verified": "Verified by Satis",
+    "about": "Ratings come from customers who received this product, asked on WhatsApp after delivery.",
+    "outOf5": "out of 5",
+    "noComments": "No written reviews yet.",
+    "more": "Show more reviews",
+    "stars": "{count} stars"
   }
 }

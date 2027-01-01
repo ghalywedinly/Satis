@@ -41,6 +41,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
     { href: "/studies", label: "studies", group: "collect" },
     { href: "/locations", label: product === "software" ? "touchpoints" : "locations", group: "collect" },
     ...(hasFeature(product, "inAppWidget") ? [{ href: "/install", label: "install", group: "collect" } as const] : []),
+    ...(hasFeature(product, "productReviews") ? [{ href: "/product-reviews", label: "productReviews", group: "feedback" } as const] : []),
     ...(hasFeature(product, "whatsapp") ? [{ href: "/whatsapp", label: "whatsapp", group: "collect" } as const] : []),
     { href: "/team", label: "team", group: "setup" },
     ...(can(membership.role, "organization.edit") ? [{ href: "/settings", label: "settings", group: "setup" } as const] : []),

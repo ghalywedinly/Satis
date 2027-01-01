@@ -17,6 +17,8 @@ const FEATURES = {
   whatsapp: ["stores", "online"],
   /** Connect a Salla store: delivered orders get a WhatsApp rating request automatically. */
   salla: ["online"],
+  /** Customers rate each product they bought; the store's product pages show the reviews. */
+  productReviews: ["online"],
 } as const satisfies Record<string, readonly ProductLine[]>;
 
 export type Feature = keyof typeof FEATURES;

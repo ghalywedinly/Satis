@@ -36,5 +36,15 @@
   "publishName": "Your first name (optional)",
   "publishButton": "Publish my comment",
   "publishDone": "Your comment is published. Thank you.",
-  "publishError": "Couldn't publish your comment. Try again."
+  "publishError": "Couldn't publish your comment. Try again.",
+  "productsTitle": "Rate what you ordered",
+  "productsBody": "A tap for each product helps other customers choose.",
+  "productsRate": "Your rating for {product}",
+  "productsComment": "What did you think? (optional)",
+  "productsName": "Your first name (optional)",
+  "productsPublish": "Show my comments on {business}'s store with my first name",
+  "productsNote": "Your stars always count in the product's rating, without your name.",
+  "productsButton": "Send my ratings",
+  "productsDone": "Thanks, your ratings are saved.",
+  "productsError": "Couldn't save your ratings. Try again."
 }

@@ -50,3 +50,50 @@ export function readSallaEvent(payload: unknown): SallaEvent | null {
   const reference = order.reference_id != null ? String(order.reference_id).slice(0, 60) : null;
   return { kind: "order_done", merchantId, orderId, reference, phone: sallaPhone(order.customer ?? data.customer) };
 }
+
+export type SallaProduct = { product: string; name: string; image: string | null };
+
+type ItemLike = {
+  name?: unknown;
+  product_id?: unknown;
+  product?: { id?: unknown; name?: unknown; thumbnail?: unknown; image?: { url?: unknown } | unknown } | null;
+  thumbnail?: unknown;
+  images?: { image?: unknown; url?: unknown }[] | null;
+};
+
+const httpsUrl = (value: unknown): string | null => {
+  if (typeof value !== "string" || value.length > 500) return null;
+  try {
+    return new URL(value).protocol === "https:" ? value : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * The products in a Salla order (its `items`): Salla's product id, name and a picture. The same
+ * product bought twice is listed once; items without a product id (gift wrap, fees) are skipped.
+ * At most 20, in the order's own order.
+ */
+export function sallaOrderProducts(items: unknown): SallaProduct[] {
+  if (!Array.isArray(items)) return [];
+  const seen = new Set<string>();
+  const out: SallaProduct[] = [];
+  for (const raw of items as ItemLike[]) {
+    if (!raw || typeof raw !== "object") continue;
+    const id = String(raw.product_id ?? raw.product?.id ?? "");
+    const name = String(raw.name ?? raw.product?.name ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
+    if (!/^[0-9]{1,20}$/.test(id) || !name || seen.has(id)) continue;
+    seen.add(id);
+    const productImage = raw.product?.image;
+    const image =
+      httpsUrl(raw.product?.thumbnail) ??
+      httpsUrl(raw.thumbnail) ??
+      httpsUrl(productImage && typeof productImage === "object" ? (productImage as { url?: unknown }).url : productImage) ??
+      httpsUrl(raw.images?.[0]?.image) ??
+      httpsUrl(raw.images?.[0]?.url);
+    out.push({ product: id, name, image });
+    if (out.length === 20) break;
+  }
+  return out;
+}

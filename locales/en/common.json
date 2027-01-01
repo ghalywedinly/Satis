@@ -29,7 +29,8 @@
     },
     "score": "Satis Score",
     "install": "Install",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "productReviews": "Product reviews"
   },
   "actions": {
     "logIn": "Log in",

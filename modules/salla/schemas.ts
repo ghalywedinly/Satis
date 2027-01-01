@@ -9,6 +9,7 @@ export const sallaSettingsSchema = z
     locale: z.enum(["ar", "en"]),
     autoSend: z.enum(["on", ""]),
     consent: z.enum(["on", ""]),
+    showReviews: z.enum(["on", ""]),
   })
   .superRefine((v, ctx) => {
     if (v.autoSend === "on" && v.linkId === "") ctx.addIssue({ code: "custom", path: ["linkId"], message: "required" });

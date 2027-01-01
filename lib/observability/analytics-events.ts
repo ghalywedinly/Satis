@@ -31,4 +31,6 @@ export type AnalyticsEvent =
   | "widget_rule_saved"
   | "whatsapp_request_sent"
   | "salla_connected"
-  | "salla_settings_saved";
+  | "salla_settings_saved"
+  | "product_reviews_submitted"
+  | "product_reviews_viewed";
