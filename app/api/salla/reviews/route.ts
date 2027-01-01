@@ -38,11 +38,6 @@ export async function GET(request: Request) {
       ratings: reviews.ratings,
       score,
       stars: reviews.score,
-      // Shares of ratings with 5, 4, 3, 2 and 1 stars.
-      bars: reviews.distribution
-        .slice()
-        .reverse()
-        .map((n) => (reviews.ratings > 0 ? Math.round((n / reviews.ratings) * 100) : 0)),
       url: siteUrl(locale, "/"),
       text: {
         title: t("title"),
@@ -50,14 +45,10 @@ export async function GET(request: Request) {
         label: score === null ? t("title") : t("label", { score, count }),
         verified: t("verified"),
         about: t("about"),
-        outOf5: t("outOf5"),
         noComments: t("noComments"),
         more: t("more"),
-        stars: [5, 4, 3, 2, 1].map((n) => (n === 1 ? t("oneStar") : t("stars", { count: formatCount(locale, n) }))),
         aiLabel: t("aiLabel"),
         aiNote: t("aiNote"),
-        likes: t("likes"),
-        mentions: t("mentions"),
         prev: t("prev"),
         next: t("next"),
         seal: t("seal"),

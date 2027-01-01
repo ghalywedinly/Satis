@@ -291,17 +291,12 @@
     "buyer": "Verified buyer",
     "verified": "Verified by Satis",
     "about": "Ratings come from customers who received this product, asked on WhatsApp after delivery.",
-    "outOf5": "out of 5",
     "noComments": "No written reviews yet.",
     "more": "Show more reviews",
-    "stars": "{count} stars",
     "aiLabel": "Summarised by Satis AI",
     "aiNote": "From published reviews. Every rating counts in the score.",
-    "likes": "Customers like",
-    "mentions": "Some mention",
     "prev": "Previous reviews",
     "next": "Next reviews",
-    "seal": "Verified by Satis",
-    "oneStar": "1 star"
+    "seal": "Verified by Satis"
   }
 }
