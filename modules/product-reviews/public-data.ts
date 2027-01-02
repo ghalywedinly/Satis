@@ -56,3 +56,36 @@ export async function getProductReviews(merchantId: number, product: string, lim
     summary: ar && en ? { ar, en } : null,
   };
 }
+
+export type PublicStoreReviews = {
+  seal: "off" | "hero" | "section";
+  popups: boolean;
+  ratings: number;
+  score: number | null;
+  /** Rated orders, and those rated 4 or 5 on average. */
+  orders: number;
+  satisfied: number;
+  recent: { product: string; image: string | null; rating: number; name: string | null; comment: string; at: string }[];
+};
+
+/** What a Salla store shows on every page: the homepage seal and pop-up reviews. Null when both are off. */
+export async function getStoreReviews(merchantId: number): Promise<PublicStoreReviews | null> {
+  const supabase = createSupabaseAnonClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc("get_store_reviews", { p_merchant_id: merchantId });
+  if (error) {
+    reportError(error, { area: "product_reviews", action: "store" });
+    return null;
+  }
+  if (!data) return null;
+  const d = data as Partial<Omit<PublicStoreReviews, "score">> & { score?: number | string | null };
+  return {
+    seal: d.seal === "hero" || d.seal === "section" ? d.seal : "off",
+    popups: d.popups === true,
+    ratings: Number(d.ratings ?? 0),
+    score: d.score == null ? null : Number(d.score),
+    orders: Number(d.orders ?? 0),
+    satisfied: Number(d.satisfied ?? 0),
+    recent: Array.isArray(d.recent) ? d.recent : [],
+  };
+}

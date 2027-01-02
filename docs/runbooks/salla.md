@@ -54,7 +54,16 @@ later (sent through the WhatsApp setup in `docs/runbooks/whatsapp.md`).
     contain, and is rewritten when the number of published comments changes. When the Satis team
     hides a review, the summary is rewritten (or removed) at the next run; to remove it at once,
     delete the product's row in `product_review_summaries`.
-12. **Team page.** *Product reviews* (Online businesses) lists products by number of ratings over
+12. **Pop-ups and homepage seal.** In the Salla card, a manager can also turn on pop-up reviews
+    and choose where the Satis seal goes on the homepage: in the hero (a pill on the bottom edge
+    of the top banner) or as the second section (satisfied customers, average rating, verified
+    buyers). `salla.js` reads `/api/salla/store` on every page. Pop-ups show recent reviews
+    (4 or 5 stars, published, last 60 days) in the bottom corner: the first after 6 seconds, 3 at
+    most per page, never on the cart or checkout, and gone for the visit once closed. The seal
+    waits until 5 orders were rated. It goes after the theme's first block (`.s-block`, or the
+    first section in `main`); themes can place it with `<div data-satis-seal></div>`. Satisfied
+    customers are orders whose products were rated 4 or 5 on average.
+13. **Team page.** *Product reviews* (Online businesses) lists products by number of ratings over
     90 days, flags the ones customers love and the ones that need attention, and shows the latest
     reviews with their order number.
 
@@ -93,7 +102,8 @@ The Salla payloads here follow Salla's starter kits and SDKs (order `status.slug
 order event in the Salla Partners webhook log and confirm those fields are where
 `lib/salla/webhook.ts` reads them. For product reviews, check that the order's `items` carry the
 product id (`product.id` or `product_id`), name and picture where `sallaOrderProducts` looks,
-and that a product page on a Twilight theme shows the section (check another theme too).
+and that a product page on a Twilight theme shows the section (check another theme too). Check
+the homepage seal lands right after the top banner on Twilight and one other theme.
 
 ## Development and tests
 

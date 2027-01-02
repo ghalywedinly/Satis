@@ -298,5 +298,19 @@
     "prev": "Previous reviews",
     "next": "Next reviews",
     "seal": "Verified by Satis"
+  },
+  "store": {
+    "satisfied": "{count} satisfied customers",
+    "oneSatisfied": "1 satisfied customer",
+    "satisfiedLabel": "satisfied customers",
+    "ratingLabel": "average rating",
+    "verifiedLabel": "verified buyers",
+    "outOf5": "{score} out of 5",
+    "title": "Our customers' satisfaction, measured.",
+    "body": "Every rating comes from a customer who received their order, asked on WhatsApp by Satis.",
+    "seal": "Verified by Satis",
+    "buyer": "Verified buyer",
+    "close": "Close",
+    "popupLabel": "Recent review"
   }
 }

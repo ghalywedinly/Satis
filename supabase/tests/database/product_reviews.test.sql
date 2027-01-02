@@ -1,5 +1,5 @@
 begin;
-select plan(27);
+select plan(31);
 
 insert into auth.users (id, email) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', 'owner@example.com'),
@@ -185,6 +185,28 @@ select is(
   'المقاس مضبوط', 'the store shows the summary'
 );
 reset role;
+
+-- ───── Store-wide: seal and pop-ups ─────
+set local role anon;
+select is(public.get_store_reviews(2002), null, 'nothing store-wide until the store turns it on');
+reset role;
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-0000-0000-00000000000a');
+update public.salla_connections set store_seal = 'section', show_review_popups = true;
+reset role;
+select is((select store_seal from public.salla_connections where merchant_id = 2002), 'section', 'a manager chooses where the seal goes');
+set local role anon;
+select is(
+  (select jsonb_build_object('seal', r -> 'seal', 'ratings', r -> 'ratings', 'orders', r -> 'orders', 'satisfied', r -> 'satisfied', 'recent', jsonb_array_length(r -> 'recent'))
+   from public.get_store_reviews(2002) r),
+  '{"seal": "section", "ratings": 5, "orders": 4, "satisfied": 3, "recent": 3}'::jsonb,
+  'the store shows its satisfied customers and recent published reviews'
+);
+reset role;
+select throws_ok(
+  $$update public.salla_connections set store_seal = 'footer'$$,
+  '23514', null, 'the seal goes only in the hero or as a section'
+);
 
 update public.product_reviews set public_hidden_at = now() where product_ref = '501' and comment = 'مقاسه مضبوط';
 set local role service_role;

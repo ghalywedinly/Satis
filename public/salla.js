@@ -8,8 +8,12 @@
  * customers say, and the published reviews as cards that scroll sideways. Nothing shows until the store turns product reviews on in
  * Satis, or while a product has no ratings yet.
  *
+ * When the store turns them on, every page can also show pop-ups with recent reviews (never on the
+ * cart or checkout), and the homepage a Satis seal: a pill on the top banner ("hero") or a trust
+ * section right after it ("section").
+ *
  * Themes can choose where each part goes with empty elements:
- *   <div data-satis-summary></div>   <div data-satis-reviews></div>
+ *   <div data-satis-summary></div>   <div data-satis-reviews></div>   <div data-satis-seal></div>
  * Any other page can show one product's reviews with:
  *   <div data-satis-reviews data-store="123" data-product="456"></div>
  *
@@ -276,6 +280,172 @@
       .catch(function () {});
   }
 
+  // ───────── Store-wide: homepage seal and pop-up reviews ─────────
+
+  var STORE_CSS =
+    ":host{display:block;font:inherit;color:inherit;line-height:1.5;font-size:14px;--p:var(--color-primary,#0B0D12);--line:rgba(0,0,0,.1);--soft:rgba(0,0,0,.035);--muted:rgba(0,0,0,.55)}" +
+    "*{box-sizing:border-box}.stars{display:inline-flex;gap:2px}.num{font-weight:700;font-variant-numeric:tabular-nums}" +
+    "a,button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--p);outline-offset:2px;border-radius:8px}" +
+    // In the hero: a pill that sits on the bottom edge of the top banner.
+    ".pillwrap{display:flex;justify-content:center;padding:0 16px}" +
+    ".pill{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;background:#fff;color:#0B0D12;border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-decoration:none}" +
+    "[dir=rtl] .pill{padding:8px 10px 8px 18px}.pill .sep{width:1px;height:18px;background:var(--line)}.pill .dim{color:var(--muted);font-size:13px}" +
+    // Second section: the store's satisfaction in numbers.
+    ".trust{max-width:1200px;margin:0 auto;padding:40px 16px;text-align:center}" +
+    ".trust h2{margin:0;font-size:26px;font-weight:700}.trust .body{margin:8px auto 0;max-width:560px;color:var(--muted)}" +
+    ".stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}@media (max-width:640px){.stats{grid-template-columns:1fr}}" +
+    ".stat{background:var(--soft);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}" +
+    ".stat .big{font-size:34px;line-height:1.1;color:var(--p)}.stat .dim{color:var(--muted)}" +
+    ".by{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--muted);font-size:13px;text-decoration:none}.by b{color:inherit}" +
+    // Pop-up: a small card in the bottom corner.
+    ".pop{position:fixed;bottom:16px;inset-inline-start:16px;z-index:2147483000;width:min(340px,calc(100vw - 32px));background:#fff;color:#0B0D12;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:12px;display:flex;gap:12px;align-items:flex-start}" +
+    ".pop img,.pop .ph{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--soft);display:grid;place-items:center}" +
+    ".pop .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.pop .who{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}.pop .who b{color:#0B0D12}" +
+    ".pop .prod{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pop .row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}" +
+    ".pop p{margin:0;font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".x{background:none;border:0;padding:2px;cursor:pointer;color:var(--muted);line-height:0}.x:hover{color:#0B0D12}" +
+    ".pop{opacity:0;transform:translateY(8px);transition:opacity .2s ease-out,transform .2s ease-out}.pop.on{opacity:1;transform:none}" +
+    "@media (prefers-reduced-motion:reduce){.pop{transition:none;transform:none}}";
+  var CLOSE = ["M18 6 6 18", "m6 6 12 12"];
+
+  function storeMount(host, lang) {
+    var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+    var style = el("style");
+    style.textContent = STORE_CSS;
+    root.appendChild(style);
+    var box = el("div");
+    box.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    box.setAttribute("lang", lang);
+    root.appendChild(box);
+    return box;
+  }
+
+  function sealLink(d, cls) {
+    var a = el("a", cls);
+    a.href = d.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.title = d.text.body;
+    return a;
+  }
+
+  function heroSeal(d) {
+    var pill = sealLink(d, "pill");
+    add(pill, seal(28), stars(d.stars || 0, 14), el("span", "num", d.score), el("span", "sep"), el("span", "num", d.text.satisfied), el("span", "sep"), el("span", "dim", d.text.seal));
+    return add(el("div", "pillwrap"), pill);
+  }
+
+  function trustSection(d) {
+    var box = el("section", "trust");
+    box.setAttribute("aria-label", d.text.title);
+    var stat = function (big, label, extra) {
+      return add(el("div", "stat"), el("span", "num big", big), extra, el("span", "dim", label));
+    };
+    var stats = add(el("div", "stats"),
+      stat(d.text.satisfiedNumber, d.text.satisfiedLabel),
+      stat(d.score, d.text.ratingLabel, stars(d.stars || 0, 16)),
+      stat(d.text.verifiedNumber, d.text.verifiedLabel));
+    var by = add(sealLink(d, "by"), seal(24), el("b", null, d.text.seal));
+    add(box, el("h2", null, d.text.title), el("p", "body", d.text.body), stats, by);
+    return box;
+  }
+
+  // The homepage's top banner: the theme's first block, or a slot the theme placed.
+  function placeSeal(d, lang) {
+    var host = document.createElement("div");
+    host.setAttribute("data-satis-store", "");
+    var slot = document.querySelector("[data-satis-seal]");
+    if (slot) slot.appendChild(host);
+    else {
+      var hero = document.querySelector("main .s-block, .s-block, main > section, main > div > section");
+      if (!hero) return;
+      hero.insertAdjacentElement("afterend", host);
+      // In the hero: the pill overlaps the banner's bottom edge.
+      if (d.seal === "hero") {
+        host.style.position = "relative";
+        host.style.zIndex = "2";
+        host.style.marginTop = "-24px";
+        host.style.marginBottom = "8px";
+      }
+    }
+    storeMount(host, lang).appendChild(d.seal === "hero" ? heroSeal(d) : trustSection(d));
+  }
+
+  function popups(d, lang) {
+    var list = d.popups;
+    var KEY = "satis-popups";
+    var state;
+    try { state = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+    if (state.off || !list.length) return;
+    var host = document.createElement("div");
+    host.setAttribute("data-satis-store", "");
+    document.body.appendChild(host);
+    var box = storeMount(host, lang);
+    var shown = 0;
+    var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+    var timer;
+    function show() {
+      if (shown >= 3 || document.hidden) return;
+      var r = list[(state.i || 0) % list.length];
+      state.i = (state.i || 0) + 1;
+      save();
+      shown++;
+      var pop = el("div", "pop");
+      pop.setAttribute("role", "status");
+      pop.setAttribute("aria-label", d.text.popupLabel);
+      var pic;
+      if (r.image) {
+        pic = el("img");
+        pic.src = r.image;
+        pic.alt = "";
+        pic.loading = "lazy";
+      } else pic = add(el("span", "ph"), seal(30));
+      var who = add(el("span", "who"), seal(14), el("b", null, r.name), el("span", null, d.text.buyer));
+      var row = add(el("span", "row"), stars(r.rating, 12), el("span", null, r.at));
+      var txt = add(el("div", "txt"), who, el("span", "prod", r.product), row, el("p", null, r.comment));
+      var x = el("button", "x");
+      x.type = "button";
+      x.setAttribute("aria-label", d.text.close);
+      x.appendChild(icon(CLOSE, 16));
+      x.addEventListener("click", function () {
+        state.off = true;
+        save();
+        clearTimeout(timer);
+        box.textContent = "";
+      });
+      add(pop, pic, txt, x);
+      box.textContent = "";
+      box.appendChild(pop);
+      requestAnimationFrame(function () { pop.classList.add("on"); });
+      timer = setTimeout(function () {
+        pop.classList.remove("on");
+        timer = setTimeout(function () {
+          box.textContent = "";
+          timer = setTimeout(show, 18000);
+        }, 250);
+      }, 7000);
+    }
+    timer = setTimeout(show, 6000);
+  }
+
+  function renderStore(store, lang) {
+    var S = window.Salla;
+    var is = function (p) { return !!(S && S.url && S.url.is_page && S.url.is_page(p)); };
+    // Never on the cart or checkout.
+    if (is("cart") || is("checkout") || /\/(cart|checkout)(\/|$)/.test(location.pathname)) return;
+    var url = origin + "/api/salla/store?store=" + encodeURIComponent(store) + "&lang=" + lang;
+    fetch(url)
+      .then(function (r) {
+        if (!r.ok) throw new Error("off");
+        return r.json();
+      })
+      .then(function (d) {
+        if (d.seal !== "off" && (is("index") || document.querySelector("[data-satis-seal]")) && !document.querySelector("[data-satis-store]")) placeSeal(d, lang);
+        if (d.popups && d.popups.length) popups(d, lang);
+      })
+      .catch(function () {});
+  }
+
   function start() {
     var lang = (window.salla && salla.lang && salla.lang.locale) || document.documentElement.lang || "ar";
     lang = String(lang).slice(0, 2) === "en" ? "en" : "ar";
@@ -284,12 +454,15 @@
     for (var i = 0; i < manual.length; i++) {
       render(manual[i].getAttribute("data-store"), manual[i].getAttribute("data-product"), lang, { host: manual[i] });
     }
-    // Salla product pages.
     var S = window.salla;
-    if (!S || !S.config || !window.Salla || !Salla.url || !Salla.url.is_page("product.single")) return;
-    var store = S.config.get("store.id");
+    var store = S && S.config && S.config.get("store.id");
+    if (!store) return;
+    // Every page: the homepage seal and pop-up reviews, when the store turned them on.
+    renderStore(String(store), lang);
+    // Salla product pages.
+    if (!window.Salla || !Salla.url || !Salla.url.is_page("product.single")) return;
     var product = S.config.get("page.id");
-    if (store && product && !document.querySelector("[data-satis]")) render(String(store), String(product), lang, { summary: true });
+    if (product && !document.querySelector("[data-satis]")) render(String(store), String(product), lang, { summary: true });
   }
 
   if (window.salla && typeof salla.onReady === "function") salla.onReady(start);

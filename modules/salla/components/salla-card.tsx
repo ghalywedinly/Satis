@@ -32,7 +32,7 @@ export async function SallaCard({
   const supabase = await createSupabaseServerClient();
   const { data: connection } = await supabase
     .from("salla_connections")
-    .select("merchant_id, store_name, link_id, delay_days, locale, auto_send, show_product_reviews, last_event_at, consent_confirmed_at")
+    .select("merchant_id, store_name, link_id, delay_days, locale, auto_send, show_product_reviews, show_review_popups, store_seal, last_event_at, consent_confirmed_at")
     .eq("organization_id", organizationId)
     .maybeSingle();
   const { count: waiting } = connection
@@ -86,7 +86,7 @@ export async function SallaCard({
           {canManage ? (
             <SallaSettingsForm
               options={options}
-              settings={{ linkId: connection.link_id, delayDays: connection.delay_days, locale: connection.locale as Locale, autoSend: connection.auto_send, showReviews: connection.show_product_reviews }}
+              settings={{ linkId: connection.link_id, delayDays: connection.delay_days, locale: connection.locale as Locale, autoSend: connection.auto_send, showReviews: connection.show_product_reviews, reviewPopups: connection.show_review_popups, storeSeal: connection.store_seal }}
             />
           ) : (
             <p className="text-sm text-muted-foreground">{t("readOnly")}</p>

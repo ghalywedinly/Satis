@@ -14,7 +14,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { linkStore } from "./connections";
 import { sallaSettingsSchema } from "./schemas";
 
-export type SallaField = "linkId" | "delayDays" | "locale" | "autoSend" | "consent" | "showReviews";
+export type SallaField = "linkId" | "delayDays" | "locale" | "autoSend" | "consent" | "showReviews" | "reviewPopups" | "storeSeal";
 
 async function authorize(locale: Locale) {
   const user = await requireUser(locale);
@@ -27,7 +27,7 @@ async function authorize(locale: Locale) {
 export async function saveSallaSettings(locale: Locale, _prev: FormState<SallaField>, formData: FormData): Promise<FormState<SallaField>> {
   const auth = await authorize(locale);
   if (!auth) return { status: "error", formError: "forbidden" };
-  const fields: SallaField[] = ["linkId", "delayDays", "locale", "autoSend", "consent", "showReviews"];
+  const fields: SallaField[] = ["linkId", "delayDays", "locale", "autoSend", "consent", "showReviews", "reviewPopups", "storeSeal"];
   const raw = Object.fromEntries(fields.map((f) => [f, text(formData, f)])) as Record<SallaField, string>;
   const parsed = sallaSettingsSchema.safeParse(raw);
   if (!parsed.success) return { status: "error", fieldErrors: fieldErrorsFrom(parsed.error), values: raw };
@@ -36,12 +36,12 @@ export async function saveSallaSettings(locale: Locale, _prev: FormState<SallaFi
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("salla_connections")
-    .update({ link_id: v.linkId || null, delay_days: v.delayDays, locale: v.locale, auto_send: v.autoSend === "on", show_product_reviews: v.showReviews === "on" })
+    .update({ link_id: v.linkId || null, delay_days: v.delayDays, locale: v.locale, auto_send: v.autoSend === "on", show_product_reviews: v.showReviews === "on", show_review_popups: v.reviewPopups === "on", store_seal: v.storeSeal })
     .eq("organization_id", auth.organization.id)
     .select("id");
   if (error?.code === "23503") return { status: "error", fieldErrors: { linkId: "required" }, values: raw };
   if (error || !data?.length) return { status: "error", formError: error ? "generic" : "notFoundItem", values: raw };
-  captureServerEvent("salla_settings_saved", auth.user.id, { organization_id: auth.organization.id, auto_send: v.autoSend === "on", delay_days: v.delayDays, show_reviews: v.showReviews === "on" });
+  captureServerEvent("salla_settings_saved", auth.user.id, { organization_id: auth.organization.id, auto_send: v.autoSend === "on", delay_days: v.delayDays, show_reviews: v.showReviews === "on", review_popups: v.reviewPopups === "on", store_seal: v.storeSeal });
   refresh();
   return { status: "success" };
 }

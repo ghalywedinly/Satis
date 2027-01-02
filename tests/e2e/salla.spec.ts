@@ -103,8 +103,14 @@ test.describe("Salla stores", () => {
 
     await page.goto("/whatsapp");
     await page.getByLabel("اعرض تقييمات المنتجات في متجري على سلة").check();
+    await page.getByLabel("اعرض نوافذ التقييمات المنبثقة في متجري").check();
+    await page.getByRole("radio", { name: "القسم الثاني" }).check();
     await page.getByRole("button", { name: "احفظ الإعدادات" }).click();
     await expect(page.getByText("تم الحفظ.")).toBeVisible();
+
+    // Pop-ups show the published review; the seal waits until 5 orders were rated.
+    const storeWide = await (await page.request.get(`/api/salla/store?store=${merchant}&lang=ar`)).json();
+    expect(storeWide).toMatchObject({ seal: "off", popups: [{ name: "ريم", product: "فستان سهرة كحلي", rating: 4 }] });
 
     const dress = await (await api("7001")).json();
     expect(dress).toMatchObject({ ratings: 1, score: "4.0", reviews: [{ name: "ريم", comment: "القماش ممتاز والمقاس مضبوط" }] });

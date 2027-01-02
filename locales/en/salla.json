@@ -38,7 +38,25 @@
     "oneDay": "1 day after delivery",
     "twoDays": "2 days after delivery",
     "showReviews": "Show product reviews on my Salla store",
-    "showReviewsHelp": "After rating their order, customers rate each product they bought. Your product pages then show each product's rating and the comments customers agreed to publish, verified by Satis. Every rating counts, so the numbers stay honest."
+    "showReviewsHelp": "After rating their order, customers rate each product they bought. Your product pages then show each product's rating and the comments customers agreed to publish, verified by Satis. Every rating counts, so the numbers stay honest.",
+    "reviewPopups": "Show pop-up reviews on my store",
+    "reviewPopupsHelp": "A small pop-up in the corner of your store shows a recent review, like \"Reem rated the navy dress 5 stars\". Only reviews customers agreed to publish, a few per visit, never on the cart or checkout.",
+    "storeSeal": "Satis seal on my homepage",
+    "storeSealHelp": "Show shoppers how many customers are satisfied, verified by Satis.",
+    "storeSealOptions": {
+      "off": {
+        "label": "Don't show",
+        "help": "No seal on the homepage."
+      },
+      "hero": {
+        "label": "In the hero",
+        "help": "A compact seal at the bottom of your top banner."
+      },
+      "section": {
+        "label": "Second section",
+        "help": "A trust section right after your top banner, with your satisfied customers and rating."
+      }
+    }
   },
   "disconnect": {
     "button": "Disconnect",

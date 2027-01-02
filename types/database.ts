@@ -641,6 +641,8 @@ export type Database = {
           locale: Database["public"]["Enums"]["app_locale"];
           auto_send: boolean;
           show_product_reviews: boolean;
+          show_review_popups: boolean;
+          store_seal: "off" | "hero" | "section";
           consent_confirmed_by: string | null;
           consent_confirmed_at: string | null;
           last_event_at: string | null;
@@ -654,6 +656,8 @@ export type Database = {
           locale?: Database["public"]["Enums"]["app_locale"];
           auto_send?: boolean;
           show_product_reviews?: boolean;
+          show_review_popups?: boolean;
+          store_seal?: "off" | "hero" | "section";
           store_name?: string;
           organization_id?: string;
           last_event_at?: string | null;
@@ -908,6 +912,7 @@ export type Database = {
       get_review_products: { Args: { p_token: string }; Returns: Json };
       submit_product_reviews: { Args: { p_token: string; p_reviews: Json; p_name: string | null; p_publish: boolean }; Returns: number };
       get_product_reviews: { Args: { p_merchant_id: number; p_product: string; p_limit?: number }; Returns: Json | null };
+      get_store_reviews: { Args: { p_merchant_id: number }; Returns: Json | null };
       product_summaries_due: {
         Args: { p_limit?: number };
         Returns: { organization_id: string; product_ref: string; product_name: string | null; comments: number }[];

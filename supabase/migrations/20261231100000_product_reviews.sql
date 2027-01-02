@@ -9,12 +9,17 @@
 -- reviews. A comment is public only with the customer's consent. Only the Satis team can hide one
 -- (public_hidden_at, no grant), for abuse or personal details.
 --
--- The store shows them on its product pages (public/salla.js) once a manager turns it on.
+-- The store shows them on its product pages (public/salla.js) once a manager turns it on, and can
+-- add pop-ups with recent reviews and a Satis seal on its homepage.
 
 alter table public.whatsapp_requests add constraint whatsapp_requests_id_organization_key unique (id, organization_id);
 
 alter table public.salla_connections add column show_product_reviews boolean not null default false;
-grant update (show_product_reviews) on public.salla_connections to authenticated;
+-- Pop-ups with recent reviews on the store's pages.
+alter table public.salla_connections add column show_review_popups boolean not null default false;
+-- Where the Satis seal goes on the store's homepage: nowhere, in the hero, or as the second section.
+alter table public.salla_connections add column store_seal text not null default 'off' check (store_seal in ('off', 'hero', 'section'));
+grant update (show_product_reviews, show_review_popups, store_seal) on public.salla_connections to authenticated;
 
 -- ───────── The products in each order that was asked for a rating ─────────
 
@@ -256,12 +261,55 @@ as $$
   ) end;
 $$;
 
+-- What the store shows on every page: the seal (homepage) and recent reviews (pop-ups).
+-- Null unless the store turned one of them on. Satisfied customers are orders whose products were
+-- rated 4 or 5 on average. Pop-ups use only reviews the customer agreed to publish, from the last
+-- 60 days.
+create function public.get_store_reviews(p_merchant_id bigint)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with store as (
+    select organization_id, store_seal, show_review_popups from public.salla_connections
+    where merchant_id = p_merchant_id and (store_seal <> 'off' or show_review_popups)
+  ),
+  rated as (
+    select r.* from public.product_reviews r
+    join store s on s.organization_id = r.organization_id
+    where r.public_hidden_at is null
+  ),
+  orders as (
+    select request_id, avg(rating) as score from rated group by request_id
+  )
+  select case when exists (select 1 from store) then jsonb_build_object(
+    'seal', (select store_seal from store),
+    'popups', (select show_review_popups from store),
+    'ratings', (select count(*) from rated),
+    'score', (select round(avg(rating), 1) from rated),
+    'orders', (select count(*) from orders),
+    'satisfied', (select count(*) from orders where score >= 4),
+    'recent', case when (select show_review_popups from store) then (
+      select coalesce(jsonb_agg(jsonb_build_object('product', product_name, 'image', product_image, 'rating', rating, 'name', reviewer_name, 'comment', comment, 'at', submitted_at) order by submitted_at desc), '[]')
+      from (
+        select * from rated
+        where publish_consent and comment is not null and rating >= 4 and submitted_at > now() - interval '60 days'
+        order by submitted_at desc, id
+        limit 10
+      ) page
+    ) else '[]'::jsonb end
+  ) end;
+$$;
+
 revoke all on function
   public.get_review_products(text),
   public.submit_product_reviews(text, jsonb, text, boolean),
-  public.get_product_reviews(bigint, text, integer)
+  public.get_product_reviews(bigint, text, integer),
+  public.get_store_reviews(bigint)
 from public, anon, authenticated;
 grant execute on function public.get_review_products(text), public.submit_product_reviews(text, jsonb, text, boolean) to service_role;
 revoke all on function public.product_summaries_due(integer) from public, anon, authenticated;
 grant execute on function public.product_summaries_due(integer) to service_role;
-grant execute on function public.get_product_reviews(bigint, text, integer) to anon, authenticated, service_role;
+grant execute on function public.get_product_reviews(bigint, text, integer), public.get_store_reviews(bigint) to anon, authenticated, service_role;

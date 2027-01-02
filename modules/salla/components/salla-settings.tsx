@@ -14,9 +14,11 @@ import { formatNumber } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/routing";
 import { cn } from "@/lib/utils";
 import { disconnectSalla, linkClaimedStore, saveSallaSettings } from "../actions";
-import { DELAY_DAYS } from "../schemas";
+import { DELAY_DAYS, STORE_SEALS } from "../schemas";
 
-export type SallaSettingsValues = { linkId: string | null; delayDays: number; locale: Locale; autoSend: boolean; showReviews: boolean };
+type StoreSeal = (typeof STORE_SEALS)[number];
+
+export type SallaSettingsValues = { linkId: string | null; delayDays: number; locale: Locale; autoSend: boolean; showReviews: boolean; reviewPopups: boolean; storeSeal: StoreSeal };
 
 /** Survey, delay, language and the on switch for a connected Salla store. */
 export function SallaSettingsForm({ settings, options }: { settings: SallaSettingsValues; options: { id: string; label: string }[] }) {
@@ -113,6 +115,44 @@ export function SallaSettingsForm({ settings, options }: { settings: SallaSettin
         </label>
         <p className="ps-7 text-xs leading-relaxed text-ink-500">{t("showReviewsHelp")}</p>
       </div>
+
+      <div className="flex flex-col gap-2 rounded-control border border-border p-4">
+        <label className="flex cursor-pointer items-start gap-3 text-sm font-semibold">
+          <input
+            type="checkbox"
+            name="reviewPopups"
+            defaultChecked={state.values ? state.values.reviewPopups === "on" : settings.reviewPopups}
+            className="mt-0.5 size-4 shrink-0 accent-ink"
+          />
+          {t("reviewPopups")}
+        </label>
+        <p className="ps-7 text-xs leading-relaxed text-ink-500">{t("reviewPopupsHelp")}</p>
+      </div>
+
+      <fieldset className="flex flex-col gap-3 rounded-control border border-border p-4">
+        <legend className="px-1 text-sm font-semibold">{t("storeSeal")}</legend>
+        <p className="text-xs leading-relaxed text-ink-500">{t("storeSealHelp")}</p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {STORE_SEALS.map((option) => (
+            <label
+              key={option}
+              className="flex cursor-pointer flex-col gap-1 rounded-control border border-border p-3 text-sm transition-colors duration-[140ms] has-[:checked]:border-ink has-[:checked]:bg-zest-50 has-[:focus-visible]:shadow-focus"
+            >
+              <span className="flex items-center gap-2 font-semibold">
+                <input
+                  type="radio"
+                  name="storeSeal"
+                  value={option}
+                  defaultChecked={(state.values?.storeSeal ?? settings.storeSeal) === option}
+                  className="size-4 accent-ink"
+                />
+                {t(`storeSealOptions.${option}.label`)}
+              </span>
+              <span className="text-xs leading-relaxed text-ink-500">{t(`storeSealOptions.${option}.help`)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <SubmitButton pending={pending} className="self-start">{t("save")}</SubmitButton>
     </form>
