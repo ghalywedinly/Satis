@@ -375,14 +375,14 @@
     var list = d.popups;
     var KEY = "satis-popups";
     var state;
-    try { state = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+    try { state = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch { state = {}; }
     if (state.off || !list.length) return;
     var host = document.createElement("div");
     host.setAttribute("data-satis-store", "");
     document.body.appendChild(host);
     var box = storeMount(host, lang);
     var shown = 0;
-    var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+    var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked */ } };
     var timer;
     function show() {
       if (shown >= 3 || document.hidden) return;
